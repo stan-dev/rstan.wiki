@@ -112,7 +112,7 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
  
 * Searach for 'xcode', choose Xcode, and follow its steps to install Xcode (using all default options is fine for Stan).
 
-* Open Xcode once to accept the license agreement
+* Open Xcode once to accept the license agreement (don't forget this step!!)
 
 * Proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan).
 
