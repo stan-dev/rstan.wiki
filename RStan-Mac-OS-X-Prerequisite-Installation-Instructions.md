@@ -106,7 +106,7 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 <a name="step2_3"></a>
 #### Step 2.3.  Install Xcode
 
-##### For OS X 10.9 "Mavericks" or OS X 10.8 "Mountain Lion"
+##### For OS X 10.8 ("Mountain Lion") and higher
 
 * Open "App Store" application 
  
