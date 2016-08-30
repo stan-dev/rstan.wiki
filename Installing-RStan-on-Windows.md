@@ -1,7 +1,7 @@
 * [Prerequisites: R](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#r)
 * [Prerequisites: Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#toolchain)
 * [Prerequisites (optional): Configuration](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#configuration)
-* [Installation](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#Installing-RStan)
+* [Installation](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#installing-rstan)
 
 
 # Prerequisites 
