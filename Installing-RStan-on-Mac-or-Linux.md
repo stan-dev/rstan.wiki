@@ -1,0 +1,124 @@
+This page contains instructions for installing RStan for **Mac and Linux users only**. 
+Windows users should consult the separate instructions at [Installing RStan on Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows). 
+
+---------
+
+Jump to:
+* [Prerequisite: R](Installing-RStan-on-Mac-or-Linux#r)
+* [Prerequisite: Toolchain](Installing-RStan-on-Mac-or-Linux#toolchain)
+* [Prerequisite: Configuration](Installing-RStan-on-Mac-or-Linux#configuration)
+* [RStan Installation](Installing-RStan-on-Mac-or-Linux#installing-rstan)
+
+
+# Prerequisites 
+
+## R
+
+R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, the `rstan.package.skeleton` function will not download the needed files, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you have no excuse to not use the latest stable version of R, which is available from
+
+http://www.r-project.org/ 
+
+Follow the download link, then choose a mirror (we recommend http://cran.rstudio.com/ 
+because it redirects to the closest reliable mirror), then click on the link for your platform. 
+The Linux and Mac versions of the R command-line and GUI should install and work with the default 
+configurations.  
+
+
+#### RStudio
+
+Although it is not required, for most users we strongly recommend installing RStudio version 
+0.99.1259  or later from
+
+http://www.rstudio.com/products/rstudio/download/preview
+
+which has basic support for .stan file types and syntax highlighting for Stan 2.10.0 and higher.
+
+## Toolchain
+
+* For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
+* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
+
+## Configuration
+
+This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. 
+
+If you do not already have one, create a personal Makevars file as described at
+https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
+The code below should work to specify this file programmatically from the R GUI, the terminal using command R, 
+using the recommended RStudio application:
+
+```R
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!file.exists(dotR)) dir.create(dotR)
+M <- file.path(dotR, "Makevars")
+if (!file.exists(M)) file.create(M)
+cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function", 
+    file = M, sep = "\n", append = TRUE)
+```
+Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+
+If using g++ version 4.9 or higher (which is rare on a Mac), we recommend executing in R
+```R
+cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
+    file = M, sep = "\n", append = TRUE)
+```
+
+In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
+```R
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
+    file = M, sep = "\n", append = TRUE)
+```
+
+If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
+executing
+```R
+cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+    file = M, sep = "\n", append = TRUE)
+```
+
+You can verify that your configuration is correct by executing
+```R
+cat(readLines(M), sep = "\n")
+```
+You can also open the file at the path given by
+```R
+cat(M)
+```
+in a text editor.
+
+
+# Installing RStan
+
+You're finally ready to install RStan! 
+
+You can install RStan by following these steps in order:
+
+* Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
+
+* For source builds only (atypical on Mac), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R:
+```R
+Sys.setenv(MAKEFLAGS = "-j4") 
+```
+
+* Install the latest version of RStan and the packages it depends on and suggests from CRAN _exactly_ like this:
+```R
+# note: omit the 's' in 'https' if you cannot handle https downloads
+install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
+```
+Make sure not to omit `dependencies=TRUE`. 
+If this fails you can try to install the **rstan** package from source via
+```R
+install.packages("rstan", type = "source")
+```
+* **Restart** R after the installation and, before loading RStan, verify 
+that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
+
+* Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
+```R
+fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
+	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
+' )
+fx( 2L, 5 ) # should be 10
+```
+
+* Proceed to [How to Use RStan](https://github.com/stan-dev/rstan/wiki/How-to-Use-RStan)
