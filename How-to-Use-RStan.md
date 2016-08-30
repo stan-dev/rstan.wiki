@@ -7,7 +7,7 @@ If you have not already installed RStan you should do so before proceeding:
 
 The package name is **rstan** (all lowercase), so we can use `library("rstan")` to load the package. 
 ```R
-library(rstan) # observe startup messages
+library("rstan") # observe startup messages
 ```
 As the startup message says, if you are using **rstan** locally on a multicore machine
 and have plenty of RAM to estimate your model in parallel, at this point execute
@@ -135,7 +135,7 @@ convergence, Rhat=1).
 
 
 In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
-the data to be in an R dump file. In the case we have this file, rstan provides
+the data to be in an R dump file. In the case we have this file, **rstan** provides
 function `read_rdump` to read all the data into an R list.  For example, if we
 have a file named "8schools.rdump" that contains the following text in our
 working directory. 
@@ -204,11 +204,11 @@ You can run many of the BUGS examples and some others that we have created in St
 ```R
 model <- stan_demo()
 ```
-and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where rstan was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
+and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where **rstan** was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
 
 ### More Help
 
-More details about RStan can be found in the documentation including the vignette of package rstan. 
+More details about RStan can be found in the documentation including the vignette of package **rstan**. 
 For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
 and S4 class `stanfit`.  
 And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
