@@ -1,12 +1,14 @@
-This page contains instructions for installing RStan for Windows users. 
-Mac and Linux users should use the separate instructions at [Installing RStan on Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux). 
+This page contains instructions for installing RStan for **Windows users only**. 
+Mac and Linux users should consult the separate instructions at [Installing RStan on Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux). 
 
 ---------
 
-* [Prerequisites: R](Installing-RStan-on-Windows#r)
-* [Prerequisites: Toolchain](Installing-RStan-on-Windows#toolchain)
-* [Prerequisites (optional): Configuration](Installing-RStan-on-Windows#configuration)
-* [Installation](Installing-RStan-on-Windows#installing-rstan)
+Jump to:
+* [Prerequisite: R](Installing-RStan-on-Windows#r)
+* [Prerequisite: Toolchain](Installing-RStan-on-Windows#toolchain)
+* [Prerequisite: Configuration](Installing-RStan-on-Windows#configuration)
+* [RStan Installation](Installing-RStan-on-Windows#installing-rstan)
+
 
 # Prerequisites 
 
