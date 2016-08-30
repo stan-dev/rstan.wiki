@@ -1,7 +1,7 @@
 If you have not already installed RStan you should do so before proceeding: 
 
-* [RStan installation for Mac and Linux users](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)
-* [RStan installation for Windows users](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
+* [Installing RStan on Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
+* [Installing RStan on Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
 
 #### Loading the package
 
