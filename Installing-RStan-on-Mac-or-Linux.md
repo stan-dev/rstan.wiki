@@ -14,28 +14,24 @@ Jump to:
 
 ## R
 
-R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, the `rstan.package.skeleton` function will not download the needed files, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you have no excuse to not use the latest stable version of R, which is available from
+R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, the `rstan.package.skeleton` function will not download the needed files, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you should absolutely be using the latest stable version of R, which is available from
 
-http://www.r-project.org/ 
+* http://www.r-project.org/ 
 
-Follow the download link, then choose a mirror (we recommend http://cran.rstudio.com/ 
+Follow the download link, then choose a mirror (we recommend https://cloud.r-project.org/ 
 because it redirects to the closest reliable mirror), then click on the link for your platform. 
-The Linux and Mac versions of the R command-line and GUI should install and work with the default 
-configurations.  
-
+The Linux and Mac versions should install and work with the default configurations.  
 
 #### RStudio
 
-Although it is not required, for most users we strongly recommend installing RStudio version 
-0.99.1259  or later from
+Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/#Desktop) which has basic support for .stan file 
+types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio version >= 0.99.1259).
 
-http://www.rstudio.com/products/rstudio/download/preview
-
-which has basic support for .stan file types and syntax highlighting for Stan 2.10.0 and higher.
+* [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
 
 ## Toolchain
 
-* For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
+* For Mac, see [RStan Mac OS X C++ Toolchain](https://github.com/stan-dev/rstan/wiki/https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions#step-2--install-c-toolchain).
 * For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
 
 ## Configuration
