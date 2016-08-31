@@ -1,146 +1,33 @@
-<wiki:toc max_depth="3" /> 
+RStan is the R (http://www.r-project.org/) interface for Stan. For more information on Stan and its modeling language, see:
 
-&nbsp;
+  * [Stan Home Page](http://mc-stan.org/)
+
 ### Latest Version: _2.11.1_  &nbsp; <small>(24 June 2016)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan.
 
-### Introduction 
+### Installation
 
-RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
+To install RStan follow the link for your platform:
 
-  * [Prerequisites for installing RStan](RStan-Getting-Started#prerequisites)
-  * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
-  * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
+  * [Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
+  * [Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
 
-For more information on Stan and its modeling language, see:
+If you follow the installation instructions but installation is not successful you can get help on the Stan users mailing list: 
 
-  * [Stan Home Page](http://mc-stan.org/)
-
-
-### Prerequisites 
-
-#### R
-
-R version 3.0.2 or later is required (if you are on a Mac, you may need to reinstall various things if you subsequently upgraded Xcode), although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, the `rstan.package.skeleton` function will not download the needed files, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you have no excuse to not use the latest stable version of R, which is available from
-
-http://www.r-project.org/ 
-
-Follow the download link, then choose a mirror (we recommend http://cran.rstudio.com/ 
-because it redirects to the closest reliable mirror), then
-click on the link for your platform (Windows, Linux, or Mac).  For Windows,
-there is an additional step of choosing the "base" package before the download.
-
-The Linux and Mac versions of the R command-line and GUI should install and
-work with the default configurations.  
-
-#### RStudio
-
-Although it is not required, for most users we strongly recommend installing RStudio version 
-0.99.1259  or later from
-
-http://www.rstudio.com/products/rstudio/download/preview
-
-which has basic support for .stan file types and syntax highlighting for Stan 2.10.0 and higher.
-
-#### Toolchain
-
-* For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
-* For Windows, see [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
-* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
-
-#### Configuration
-
-This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. If you do not already have one, create a personal Makevars file as described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation
-The following should work to specify this file programatically, after you open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
-
-```R
-dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, "Makevars")
-if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function", 
-    file = M, sep = "\n", append = TRUE)
-```
-Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
-
-If using g++ version 4.9 or higher (which is rare on a Mac), we recommend executing in R
-```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
-```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-Starting with R version 3.3.x, it is possible to download Rtools for Windows that uses g++ 4.9.x, which supports the C++11 standard. Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++. 
-
-Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher), then you need
-to execute the following once
-```R
-cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-
-If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
-executing
-```R
-cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-You can verify that your configuration is correct by executing
-```R
-cat(readLines(M), sep = "\n")
-```
-and if not, opening the file whose path is
-```R
-cat(M)
-```
-with a text editor.
-
-### How to Install RStan
-
-* Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
-
-* For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
-```R
-Sys.setenv(MAKEFLAGS = "-j4") 
-```
-
-* You can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
-```R
-# omit the 's' in 'https' if you cannot handle https downloads
-install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies=TRUE)
-```
-If all else fails, you can try to install rstan from source via
-```R
-install.packages("rstan", type = "source")
-```
-
-* **Restart** You may well need to restart R after the installation and verify that no objects created by an older version of RStan are (perhaps auto-)loaded into R before loading the rstan package as follows.
-
-* Verify that your toolchain works by executing in R
-```R
-fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
-	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
-' )
-fx( 2L, 5 ) # should be 10
-```
+  * [Stan users mailing list](https://groups.google.com/forum/#!forum/stan-users)
 
 ### How to Use RStan
 
-#### Load rstan
-The package name is rstan, so we need to use `library(rstan)` to load the package. 
+The rest of this document assumes that you have already installed RStan by following the instructions at one of links above. 
+
+#### Loading the package
+
+The package name is **rstan** (all lowercase), so we can use `library("rstan")` to load the package. 
 ```R
-library(rstan) # observe startup messages
+library("rstan") # observe startup messages
 ```
-As the startup message says, if you are using rstan locally on a multicore machine
+As the startup message says, if you are using **rstan** locally on a multicore machine
 and have plenty of RAM to estimate your model in parallel, at this point execute
 ```R
 rstan_options(auto_write = TRUE)
@@ -266,7 +153,7 @@ convergence, Rhat=1).
 
 
 In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
-the data to be in an R dump file. In the case we have this file, rstan provides
+the data to be in an R dump file. In the case we have this file, **rstan** provides
 function `read_rdump` to read all the data into an R list.  For example, if we
 have a file named "8schools.rdump" that contains the following text in our
 working directory. 
@@ -335,11 +222,11 @@ You can run many of the BUGS examples and some others that we have created in St
 ```R
 model <- stan_demo()
 ```
-and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where rstan was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
+and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where **rstan** was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
 
 ### More Help
 
-More details about RStan can be found in the documentation including the vignette of package rstan. 
+More details about RStan can be found in the documentation including the vignette of package **rstan**. 
 For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
 and S4 class `stanfit`.  
 And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
