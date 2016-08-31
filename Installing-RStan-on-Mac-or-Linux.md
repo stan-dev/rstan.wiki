@@ -117,4 +117,4 @@ fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
 fx( 2L, 5 ) # should be 10
 ```
 
-* Proceed to [How to Use RStan](https://github.com/stan-dev/rstan/wiki/How-to-Use-RStan)
+* Proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
