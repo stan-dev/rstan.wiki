@@ -1,22 +1,18 @@
-This is the home of the RStan Wiki.  There are pages for users and developers.
+This is the home of the RStan Wiki. There are pages for users and developers.
 
 ### Users
 
 * [RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) 
 <br />
-Instructions for installing and using the latest stable version of RStan, with links to R doc.
+Instructions for installing and using the latest stable version of RStan on Mac, Linux, and Windows
 
-* [Install Rtools for Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
+* [Documentation] (http://mc-stan.org/documentation)
 <br />
-You may need to install compilers, etc. on Windows
+Stan language manual, example models, case studies and tutorials
 
 * [How to Build RStan from Source] (https://github.com/stan-dev/rstan/wiki/How-to-build-rstan-package%3F)
 <br />
 In case you want to build the latest (potentially unstable) version from the source
-
-* [Example Models] (https://github.com/stan-dev/rstan/wiki/Example-Models)
-<br />
-How to do various examples with RStan
 
 ### Developers
 
@@ -25,4 +21,4 @@ How to do various examples with RStan
 Instructions on how the RStan repository incorporates the Stan repository on GitHub
 
 * [Where do I create a new issue?](https://github.com/stan-dev/stan/wiki/Where-do-I-create-a-new-issue) 
-Information on how the Stan repositories tie together.
+Information on how the Stan repositories tie together
