@@ -46,8 +46,8 @@ environmental variables to compile a Stan program.
 
 When installing version of Rtools you downloaded, pay careful attention during the step where 
 you can edit the system `PATH`. As shown in the image below, check the box for this 
-option (we don't need to manually edit `PATH` by typing anything, just check the box). 
-This will allow the C++ compiler included in Rtools to be used by R.
+option (you don't need to type anything, just check the box). This will allow the C++ 
+compiler included in Rtools to be used by R.
 
 ![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
 
@@ -64,13 +64,12 @@ to `c:\\Rtools` then you should see something like this:
 [1] "c:\\\\Rtools\\\\bin;c:\\\\Rtools\\\\gcc-4.6.3\\\\bin;...
 ```
 In the example output above, the first few are `c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin`.
-If Rtools is installed to `c:\\Rtools` and these two do no appear you should make sure you followed 
-the instructions in the **Install Rtools** section above. One option is to reinstall Rtools and 
-another option is to edit system `PATH` manually (or using some other tool). For simplicity, 
+If Rtools is installed to `c:\\Rtools` (or in some cases `C:\RBuildTools...`) and these 
+two do no appear you should make sure you followed the instructions in the **Install Rtools** 
+section above. If you followed the instructions without success one option is to reinstall Rtools 
+and another option is to edit system `PATH` manually (or using some other tool). For simplicity, 
 we suggest reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
 above) during the installation. 
-
-In some cases this PATH might be `C:\RBuildTools...`
 
 * Check that `g++` can be really called from R. For example, we 
 can see the version of gcc in R as follows. 
@@ -156,7 +155,7 @@ install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=T
 ```
 Make sure not to omit `dependencies=TRUE`. If this fails you can try to install the **rstan** package from source via
 ```R
-# note: replace the '4' with the number cores you want to devote to the build
+# note: replace the '4' with the number of cores you want to devote to the build
 Sys.setenv(MAKEFLAGS = "-j4") 
 install.packages("rstan", type = "source")
 ```
