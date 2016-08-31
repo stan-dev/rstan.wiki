@@ -21,4 +21,5 @@ In case you want to build the latest (potentially unstable) version from the sou
 Instructions on how the RStan repository incorporates the Stan repository on GitHub
 
 * [Where do I create a new issue?](https://github.com/stan-dev/stan/wiki/Where-do-I-create-a-new-issue) 
+<br />
 Information on how the Stan repositories tie together
