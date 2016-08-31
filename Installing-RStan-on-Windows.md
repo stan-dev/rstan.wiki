@@ -98,9 +98,11 @@ using the recommended RStudio application:
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
+if (!file.exists(dotR)) 
+  dir.create(dotR)
 M <- file.path(dotR, "Makevars")
-if (!file.exists(M)) file.create(M)
+if (!file.exists(M)) 
+  file.create(M)
 cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function", 
     file = M, sep = "\n", append = TRUE)
 ```
@@ -114,7 +116,7 @@ cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs",
 
 Starting with R version 3.3.x, it is possible to download Rtools for Windows that uses g++ 4.9.x, which supports the C++11 standard. Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++. 
 
-Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher), then you need
+Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher) then you need
 to execute the following once
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
