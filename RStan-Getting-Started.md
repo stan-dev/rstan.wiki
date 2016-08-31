@@ -8,7 +8,7 @@ Almost all install instructions below are for the aforementioned version of RSta
 
 ### Installation
 
-To install RStan follow the link for your platform:
+To install RStan follow the link to the instructions for your platform:
 
   * [Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
   * [Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
