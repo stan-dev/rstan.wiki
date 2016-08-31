@@ -1,6 +1,6 @@
-RStan is the R (http://www.r-project.org/) interface for Stan. For more information on Stan and its modeling language, see:
+RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website:
 
-  * [Stan Home Page](http://mc-stan.org/)
+  * [mc-stan.org](http://mc-stan.org/)
 
 ### Latest Version: _2.11.1_  &nbsp; <small>(24 June 2016)</small>
 
