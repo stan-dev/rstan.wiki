@@ -11,6 +11,7 @@ Instructions for installing and using the latest stable version of RStan on Mac,
 Stan language manual, example models, case studies and tutorials
 
 * [Stan users mailing list](https://groups.google.com/forum/#!forum/stan-users)
+<br />
 Get help with Stan from developers and other users
 
 * [How to Build RStan from Source] (https://github.com/stan-dev/rstan/wiki/How-to-build-rstan-package%3F)
