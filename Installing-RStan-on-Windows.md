@@ -149,7 +149,11 @@ You can install RStan by following these steps in order:
 # note: omit the 's' in 'https' if you cannot handle https downloads
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
-Make sure not to omit `dependencies=TRUE`. If this fails you can try to install the **rstan** package from source via
+Make sure not to omit `dependencies=TRUE`. 
+
+* We are currently in a transitional period. If the previous line fails, see the [transitional instructions](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods). 
+
+* If all else fails you can try to install the **rstan** package from source via
 ```R
 # note: replace the '4' with the number of cores you want to devote to the build
 Sys.setenv(MAKEFLAGS = "-j4") 
