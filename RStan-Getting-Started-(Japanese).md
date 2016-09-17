@@ -1,11 +1,11 @@
 <wiki:toc max_depth="3" />
-## RStanをはじめよう
+# RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.12.1_ <small>(12 September)</small>
+## Latest Version: _2.12.1_ <small>(12 September)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
-### 導入
+## 導入
 
 RStanはStanを[R](http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
 
@@ -17,9 +17,9 @@ Stanやその文法のさらなる情報が欲しい場合は以下の公式Web�
 
   * [mc-stan.org](http://mc-stan.org/)
 
-### RStanをインストールする前準備
+## RStanをインストールする前準備
 
-#### R
+### R
 
 Rのバージョンは3.0.2かそれ以降が必要です（Macの場合、もしXcodeをアップグレードしているとRのほか、様々なライブラリの再インストールが必要になるかもしれません）。しかし、RStanは3.2.0より前のバージョンだと何らかの点でうまく動かないことが知られています（ggplot2でのプロットが失敗するでしょう。また、`rstan.package.skeleton`関数が必要なファイルをダウンロードしないなど）。バージョン3.0.2というのは、最新のRが用意できないようなリモートサーバーで作業するために必要なバージョンです。RStanはRの最新の安定板とdevelop版でテストしています。もし、あなたが管理者権限を持っているなら、特にRStanのワークショップに参加する場合、Rの最新版を使わない理由はありません。最新版のRは以下から入手できます。
 
@@ -29,21 +29,54 @@ https://www.r-project.org/
 
 LinuxとMacの場合はRのコマンドラインとGUIをインストールしましょう。デフォルトの設定のままで大丈夫です。
 
-#### RStudio
+### RStudio
+必須ではありませんが、ほとんどのユーザには[RStudio](https://www.rstudio.com/products/rstudio/#Desktop)をインストールすることを強くオススメします。.stanファイル（Stanのモデルを書くファイル）に完璧ではありませんが対応しており、（もしRStudioのバージョンが0.99.1259以降なら）Stan 2.10以降の文法にあわせてシンタックスハイライトもされます。
 
-必須ではありませんが、ほとんどのユーザにはRStudioのバージョン0.99.1259かそれ以降をインストールすることを強くオススメします。
+- [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
 
-https://www.rstudio.com/products/rstudio/download/preview
-
-.stanファイル（Stanのモデルを書くファイル）に完璧ではありませんが対応しており、Stan 2.10以降の文法にあわせてシンタックスハイライトもされます。
-
-#### C++コンパイラ
+### C++コンパイラ
+この節ではWindowsの場合に、C++コンパイラをインストールする方法を以下で説明します。
 
 * Macの場合、[RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions) を見てください。
-* Windowsの場合、[How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows) を見てください。
 * Linuxの場合、使っているディストリビューションのパッケージマネージャーを使ってビルドに必要なものと最近のg++かclang++をインストールしてください。
 
-#### コンパイルの設定
+RtoolsはRとうまく連携できるC++コンパイラを提供します。Rtoolsは主にGNU makeとGNU gccとUNIXライクなプラットフォームで一般的に使われるコマンド群を含みます。
+
+#### Rtoolsのダウンロード
+Rtoolsを http://cran.r-project.org/bin/windows/Rtools/ からインストールできます。もし、インストールしたRのバージョンが`3.3.x`ならば、Rtools33.exeをダウンロードして実行してください。もし、バージョンが3.2.xかそれより下ならば、Rtools33.exeを使わないで、インストールしたRのバージョンにあったなかで最も新しい「frozen」になっているRtoolsを選んでください。もし、複数のバージョンのRを使いたいならば、複数のバージョンのRtoolsを入れて使うことも可能です。しかし、Stanのプログラムをコンパイルするために何らかの環境変数をいじる必要があるでしょう。
+
+#### Rtoolsのインストール
+Rtoolsをインストールする際に、環境変数`PATH`を編集するステップに注意してください。以下の画像で示したように、このオプションにチェックを入れましょう（何もタイプする必要はありません。ただチェックするだけです）。こうすることで、RからC++コンパイラを使えるようになります。
+
+![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
+
+#### RからRtoolsが使えるか確認する
+* 新しくRを起動します。
+* `Sys.getenv("PATH")`を実行して、環境変数`PATH`にRtoolsが含まれているかチェックします。もし、Rtoolsを`c:\\Rtools`にインストールした場合、以下のような出力が見えるはずです。
+
+```text
+> Sys.getenv('PATH')
+[1] "c:\\\\Rtools\\\\bin;c:\\\\Rtools\\\\gcc-4.6.3\\\\bin;...
+```
+上の出力の例では、はじめの方が`c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin`となっています。もし、Rtoolsを`c:\\Rtools`にインストールして、これら2つが出てこなかったら、上の**Rtoolsのインストール**の節に書いてあることにきちんと従ったか確かめてください。もし、うまくいかなかったら、選択肢は二つあります。一つ目はRtoolsを再インストールすることで、もう一つは環境変数`PATH`を手動で編集することです。簡単なので、前者の方をまずはオススメします。
+
+* Rから本当に`g++`を呼び出せるかチェックします。例えば、以下のようにしてRからgccのバージョンを見ることができます。
+
+```
+> system('g++ -v')
+Using built-in specs.
+COLLECT_GCC=c:\Rtools\GCC-46~1.3\bin\G__~1.EXE
+COLLECT_LTO_WRAPPER=c:/rtools/gcc-46~1.3/bin/../libexec/gcc/i686-w64-mingw32/4.6.3/lto-wrapper.exe
+Target: i686-w64-mingw32
+Configured with: /data/gannet/ripley/Sources/mingw-test3/src/gcc/configure --host=i686-w64-mingw32 --build=x86_64-linux-gnu --target=i686-w64-mingw32 --with-sysroot=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --prefix=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --with-gmp=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpfr=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpc=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --disable-shared --enable-static --enable-targets=all --enable-languages=c,c++,fortran --enable-libgomp --enable-sjlj-exceptions --enable-fully-dynamic-string --disable-nls --disable-werror --enable-checking=release --disable-win32-registry --disable-rpath --disable-werror CFLAGS='-O2 -mtune=core2 -fomit-frame-pointer' LDFLAGS=
+Thread model: win32
+gcc version 4.6.3 20111208 (prerelease) (GCC)
+
+> system('where make')
+c:\Rtools\bin\make.exe
+```
+
+### コンパイルの設定
 
 この小節に書いてあることは必須ではありません、やらなくてもRStanは動くからです。でも設定することを強くオススメします。もし個人のMakevarsファイルをまだ持っていないなら[このリンク先](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation)に従って作りましょう。
 以下の手順はRを起動して、そのMakevarsファイルをRで作る例です（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
@@ -57,12 +90,6 @@ cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused
     file = M, sep = "\n", append = TRUE)
 ```
 ひとつ注意があります。Rのパッケージの中にはコンパイルの設定が平凡な場合だけをテストしているものがあって、上で設定したようにコンパイルの最適化レベルを3にすると、そういうパッケージをソースからインストールする時に不具合がでるかもしれません。
-
-もしg++のバージョンが4.9かそれ以降ならば（Macでは珍しいですが）、以下をR上で実行することをオススメします。
-```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
-    file = M, sep = "\n", append = TRUE)
-```
 
 さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
 ```R
@@ -95,7 +122,7 @@ cat(readLines(M), sep = "\n")
 cat(M)
 ```
 
-### RStanのインストールの仕方
+## RStanのインストールの仕方
 やっとRStanをインストールする準備ができました！以下のステップに順に従うとRStanをインストールできます。
 
 - Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
@@ -127,9 +154,9 @@ fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
 fx( 2L, 5 ) # 10になるはずです
 ```
 
-### RStanの使い方
+## RStanの使い方
 
-#### rstanのload
+### rstanのload
 パッケージ名は「rstan」（すべて小文字）です、だから `library(rstan)` でrstanをloadする必要があります。
 ```R
 library(rstan) # スタートアップのメッセージが表示される
@@ -141,7 +168,7 @@ options(mc.cores = parallel::detectCores())
 ```
 これらのoptionはそれぞれ、再コンパイルをしなくてすむようにコンパイル後のStanプログラムをハードディスクに保存すること、複数のマルコフ連鎖を並列で実行することを指定しています。
 
-#### 例 1: Eight Schools
+### 例 1: Eight Schools
 
 これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
@@ -255,7 +282,7 @@ source('8schools.rdump')
 fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
 ```
 
-#### 例 2: Rats
+### 例 2: Rats
 
 Ratsの例も人気のある例です。 例えば、[ここ](http://www.openbugs.net/Examples/Rats.html)に[OpenBUGS](http://www.openbugs.net)バージョンがあり、オリジナルはGelfand _et al_ (1990)です。30匹のラットの体重を1週間ごと5週間にわたって記録したデータです。データは以下の表のようになっており、体重を記録した日付を表すのに`x`を使っています。この例を試すのにリンク先のデータとモデルのコードを使うことができます（[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)と[rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan)）。
 
@@ -287,7 +314,7 @@ T <- ncol(y)
 rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
-#### 例 3: 何でも！
+### 例 3: 何でも！
 
 開発チームがBUGS example（WinBUGSに付属している例）の大部分やその他のモデルをStanで作成しており、以下を実行することで試すことができます。
 ```R
@@ -295,7 +322,7 @@ model <- stan_demo()
 ```
 このあとはモデルの例をポップアップで出てきたリストから選んでいきます。はじめて`stan_demo()`を呼ぶときは、これらの例をダウンロードするかどうかを聞いてきます。option 1を選んでrstanがインストールされたディレクトリに保存するようにしましょう。そうすると、またいつか実行する時に再ダウンロードしなくてもすみます。含まれる`model`オブジェクトは`stanfit`クラスのインスタンスなので、それらに対して、　`print`・`plot`・`pairs`・`extract`を呼び出すことができます。
 
-### さらなるヘルプ
+## さらなるヘルプ
 
 RStanに関するさらなる詳細はrstanパッケージのvignetteに含まれるドキュメントで見ることができます。例えば、`help(stan)`や`help("stanfit-class")`を使うことで`stan`関数やS4クラスである`stanfit`のヘルプを見ることができます。
 StanのサンプラーやオプティマイザーやStanの文法に関する詳細を知りたい時には<a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a>を見てください。
@@ -309,7 +336,7 @@ StanのサンプラーやオプティマイザーやStanの文法に関する詳
   * C++コンパイラのバージョン。もし`gcc`を使っているならば`g++ -v`で得ることができます。
   * R上で`sessionInfo`関数で得ることができるRに関する情報
 
-### References
+## References
 
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition.
   * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.8.0/stan-reference-2.8.0.pdf).
