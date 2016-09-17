@@ -1,6 +1,6 @@
 <wiki:toc max_depth="3" />
 # RStanをはじめよう
-この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
+この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
 ## Latest Version: _2.12.1_ <small>(12 September)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
@@ -76,51 +76,11 @@ gcc version 4.6.3 20111208 (prerelease) (GCC)
 c:\Rtools\bin\make.exe
 ```
 
-### コンパイルの設定
+#### コンパイル設定のカスタマイズ（熟練者だけ）
+以下は必須ではありません。やらなくてもRStanは動くからです。しかし、コンパイル設定のカスタマイズを行うと速度向上が期待できます。
 
-この小節に書いてあることは必須ではありません、やらなくてもRStanは動くからです。でも設定することを強くオススメします。もし個人のMakevarsファイルをまだ持っていないなら[このリンク先](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation)に従って作りましょう。
-以下の手順はRを起動して、そのMakevarsファイルをRで作る例です（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
-
-```R
-dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, "Makevars")
-if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function",
-    file = M, sep = "\n", append = TRUE)
-```
-ひとつ注意があります。Rのパッケージの中にはコンパイルの設定が平凡な場合だけをテストしているものがあって、上で設定したようにコンパイルの最適化レベルを3にすると、そういうパッケージをソースからインストールする時に不具合がでるかもしれません。
-
-さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
-```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
-    file = M, sep = "\n", append = TRUE)
-```
-
-Rのバージョン3.3.xを使うと、C++11をサポートしているg++ 4.9.xに対応したWindows用Rtoolsをダウンロードして使うことができます。今のところStanではg++ 4.6とそれより前のバージョンではC++11をサポートしていません。しかし、g++の4.6よりあとのバージョンとclang++の最近のバージョンを使うとStanでもC++11は使えるとは思います。
-
-C++11を使うかどうかに関わらず、もしRtools33（かそれ以降）を使うなら、以下を一度実行する必要があります。
-（訳注：もしRtoolsを`C:\Rtools`にインストールした場合は不要です。Cドライブ直下でないところにインストールした場合、以下のように`.Rprofile`で`BINPREF`を定義する、もしくはWindowsの環境変数を直接編集して設定する、もしくは`(Rのインストールフォルダ)\etc\x64\Makeconf`の19行目あたりの`BINPREF`を編集する必要があります）
-```R
-cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-
-もしg++のversion 6かそれ以上を使う場合、 Stanに関係がない警告が出力されるのを止めたいと思うかもしれません。それには次を実行します。
-```R
-cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-以下を実行することで、設定が正しいか確かめることができます。
-```R
-cat(readLines(M), sep = "\n")
-```
-もし正しくなければ、ファイルのパスを以下で確かめて、そのファイルをテキストエディタで開いて編集することもできます。
-```R
-cat(M)
-```
+- Windowsの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#configuration)を見てください。
+- MacかLinuxの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux#configuration)を見てください。
 
 ## RStanのインストール方法
 やっとRStanをインストールする準備ができました！以下のステップに順に従うとRStanをインストールできます。
