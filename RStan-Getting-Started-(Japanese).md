@@ -122,7 +122,7 @@ cat(readLines(M), sep = "\n")
 cat(M)
 ```
 
-## RStanのインストールの仕方
+## RStanのインストール方法
 やっとRStanをインストールする準備ができました！以下のステップに順に従うとRStanをインストールできます。
 
 - Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
@@ -154,7 +154,7 @@ fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
 fx( 2L, 5 ) # 10になるはずです
 ```
 
-## RStanの使い方
+## RStanの使用方法
 
 ### rstanのload
 パッケージ名は「rstan」（すべて小文字）です、だから `library(rstan)` でrstanをloadする必要があります。
