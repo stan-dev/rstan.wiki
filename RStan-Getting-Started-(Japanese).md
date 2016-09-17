@@ -1,22 +1,21 @@
 <wiki:toc max_depth="3" />
 ## RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.10.1_ <small>(24 June 2016)</small>
+### Latest Version: _2.12.1_ <small>(12 September)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
 ### 導入
 
-RStanはStanをR (http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
+RStanはStanを[R](http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
 
   * [RStanをインストールする前準備](#rstanをインストールする前準備)
   * [RStanのインストールの仕方](#rstanのインストールの仕方)
   * [RStanの使い方](#rstanの使い方)
 
-Stanやその文法のさらなる情報が欲しい時は以下を参照してください:
+Stanやその文法のさらなる情報が欲しい場合は以下の公式Webサイトを見てください:
 
-  * [Stan Home Page](http://mc-stan.org/)
-
+  * [mc-stan.org](http://mc-stan.org/)
 
 ### RStanをインストールする前準備
 
@@ -32,11 +31,11 @@ LinuxとMacの場合はRのコマンドラインとGUIをインストールし�
 
 #### RStudio
 
-必須ではありませんが、ほとんどのユーザにはRStudioのバージョン0.99.441かそれ以降をインストールすることをオススメします。
+必須ではありませんが、ほとんどのユーザにはRStudioのバージョン0.99.1259かそれ以降をインストールすることを強くオススメします。
 
-https://www.rstudio.com/products/rstudio/
+https://www.rstudio.com/products/rstudio/download/preview
 
-.stanファイル（Stanのモデルを書くファイル）にも完璧ではありませんが対応しています。
+.stanファイル（Stanのモデルを書くファイル）に完璧ではありませんが対応しており、Stan 2.10以降の文法にあわせてシンタックスハイライトもされます。
 
 #### C++コンパイラ
 
@@ -97,22 +96,24 @@ cat(M)
 ```
 
 ### RStanのインストールの仕方
+やっとRStanをインストールする準備ができました！以下のステップに順に従うとRStanをインストールできます。
 
-* Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
+- Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
+- rstanパッケージの最新版とそれが依存しているパッケージを以下のように明示的に指定してCRANからインストールします。
 
-* ソースからビルドする場合だけ（OS XやWindowsでは珍しいと思いますが）、ビルドに何コア使うか指定します。例えば4コア使いたいならば、以下をR上で実行します。
-```R
-Sys.setenv(MAKEFLAGS = "-j4")
-```
-
-* rstanパッケージの最新版とそれが依存しているパッケージを以下のように明示的に指定してインストールします。
 ```R
 # もしhttpsを使ったダウンロードに対応していないならば、httpsの「s」を取って実行してください
-install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies = TRUE)
+install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
 ```
 
-それでもうまくいかない場合、ソースからインストールすることを試してもよいかもしれません。
+`dependencies=TRUE`を省略しないでください。
+
+- Stanがちょうどバージョンアップをしている最中（StanのリリースはされたけどCRANのrstanのバイナリの最新版ができあがっていない状態）の場合には、上記の`install.packages`関数を実行する代わりに[ここ](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods)を読んでインストールする必要があります。
+- それでもうまくいかない場合、ソースからインストールすることを試してもよいかもしれません。
+
 ```R
+# 注：以下の「4」をビルドに使いたいコア数に置き換えてください
+Sys.setenv(MAKEFLAGS = "-j4")
 install.packages("rstan", type = "source")
 ```
 
@@ -129,7 +130,7 @@ fx( 2L, 5 ) # 10になるはずです
 ### RStanの使い方
 
 #### rstanのload
-パッケージ名は「rstan」です、だから `library(rstan)` でrstanをloadする必要があります。
+パッケージ名は「rstan」（すべて小文字）です、だから `library(rstan)` でrstanをloadする必要があります。
 ```R
 library(rstan) # スタートアップのメッセージが表示される
 ```
