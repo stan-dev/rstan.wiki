@@ -32,7 +32,7 @@ types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio versi
 ## Toolchain
 
 * For Mac, see [RStan Mac OS X C++ Toolchain](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions#step-2--install-c-toolchain).
-* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.  The package libssl-dev is required as well.
+* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.  The package libssl-dev (up to version 1.0; version 1.1 brakes package PKI) is required as well.
 
 ## Configuration
 
