@@ -266,7 +266,7 @@ Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
 
 
 ```R
-y <- read.table('https://raw.github.com/wiki/stan-dev/rstan/rats.txt', header = TRUE)
+y <- as.matrix(read.table('https://raw.github.com/wiki/stan-dev/rstan/rats.txt', header = TRUE))
 x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
