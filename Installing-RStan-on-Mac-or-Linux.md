@@ -82,7 +82,6 @@ cat(M)
 ```
 in a text editor.
 
-
 # Installing RStan
 
 You're finally ready to install RStan! 
@@ -106,6 +105,11 @@ If this fails you can try to install the **rstan** package from source via
 ```R
 install.packages("rstan", type = "source")
 ```
+* Should you use a non-standard compiler for your system (e.g. gcc6 on Mac which defaults to clang), then you need to install RStan **and** Rcpp from source with
+```R
+install.packages(c("Rcpp", "rstan"), type = "source")
+```
+
 * **Restart** R after the installation and, before loading RStan, verify 
 that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
 
