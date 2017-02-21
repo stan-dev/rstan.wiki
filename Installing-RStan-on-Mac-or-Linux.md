@@ -40,7 +40,7 @@ This subsection is optional in the sense that RStan should work without it. Neve
 
 If you do not already have one, create a personal Makevars file as described at
 https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
-The code below should work to specify this file programmatically from the R GUI, the terminal using command R, 
+The code below should work to specify this file programmatically from the R GUI, the terminal using command R, or
 using the recommended RStudio application:
 
 ```R
