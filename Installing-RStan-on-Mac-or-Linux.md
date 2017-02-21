@@ -14,7 +14,7 @@ Jump to:
 
 ## R
 
-R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, the `rstan.package.skeleton` function will not download the needed files, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you should absolutely be using the latest stable version of R, which is available from
+R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (e.g., plots based on ggplot2 will fail). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you should absolutely be using the latest stable version of R, which is available from
 
 * http://www.r-project.org/ 
 
