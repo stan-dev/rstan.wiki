@@ -161,7 +161,7 @@ working directory.
 ```R
 J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
-sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
+sigma <- c(15, 10, 16, 11,  9, 11, 10, 18)
 ```
 
 Then we can read the data from "8schools.rdump" as follows. 
