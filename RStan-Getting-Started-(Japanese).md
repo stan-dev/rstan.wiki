@@ -1,4 +1,3 @@
-<wiki:toc max_depth="3" />
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
 ## Latest Version: _2.14.1_ <small>(28 December 2016)</small>
@@ -230,7 +229,7 @@ convergence, Rhat=1).
 ```R
 J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
-sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
+sigma <- c(15, 10, 16, 11,  9, 11, 10, 18)
 ```
 そうすると以下のように "8schools.rdump" からデータを読み込むことができます。
 ```R
