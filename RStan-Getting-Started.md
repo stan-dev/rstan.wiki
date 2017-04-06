@@ -70,7 +70,7 @@ model {
 
 In this model, we let `theta` be transformed parameters of `mu` and `eta`
 instead of directly declaring `theta` as parameters. By parameterizing this
-way, the sampler will run more efficiently. Assuming we have 
+way, the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). Assuming we have 
 [`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
 file in our working directory, we can prepare the data 
 and fit the model as the following R code shows. 
