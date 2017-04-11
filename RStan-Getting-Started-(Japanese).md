@@ -1,6 +1,6 @@
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
-## Latest Version: _2.14.1_ <small>(28 December 2016)</small>
+## Latest Version: _2.14.2_ <small>(19 March 2017)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
@@ -158,7 +158,7 @@ model {
 }
 ```
 
-このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意をしてモデルをフィッティングさせることができます。
+このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます（詳しい説明は[こちら](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)を参照してください）。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意をしてモデルをフィッティングさせることができます。
 
 ```R
 schools_dat <- list(J = 8,
@@ -265,7 +265,7 @@ Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
 
 
 ```R
-y <- as.matrix(read.table('https://raw.github.com/wiki/stan-dev/rstan/rats.txt', header = TRUE))
+y <- read.table('https://raw.github.com/wiki/stan-dev/rstan/rats.txt', header = TRUE)
 x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
