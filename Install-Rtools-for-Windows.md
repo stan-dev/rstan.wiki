@@ -36,7 +36,7 @@ Open a new R session.
 Execute `Sys.getenv("PATH")` as the following to see if Rtools is
 included in system `PATH`. In the following output, the first few are 
 `c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin` if Rtools is installed 
-to `c:\\Rtools`. If these two do no appear, check if installing Rtools had
+to `c:\\Rtools`. If these two do not appear, check if installing Rtools had
 followed the above instruction. 
 One way is to reinstall Rtools and the other way is to edit system `PATH`
 manually (or using some other tool). For simplicity, we suggest reinstalling
