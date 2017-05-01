@@ -43,10 +43,11 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
-First, we specify this model in a file called `8schools.stan` as follows
-(it can be found [here](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)):
+We start by writing a Stan program for the model and saving it 
+in a new file `8schools.stan`.
 
-```text
+```stan
+// saved as 8schools.stan
 data {
   int<lower=0> J; // number of schools 
   real y[J]; // estimated treatment effects
@@ -70,9 +71,8 @@ model {
 
 In this model, we let `theta` be transformed parameters of `mu` and `eta`
 instead of directly declaring `theta` as parameters. By parameterizing this
-way, the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). Assuming we have 
-[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
-file in our working directory, we can prepare the data 
+way, the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). Assuming we have the
+`8schools.stan` file in our working directory, we can prepare the data 
 and fit the model as the following R code shows. 
 
 ```R
