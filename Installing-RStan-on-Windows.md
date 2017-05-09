@@ -103,7 +103,7 @@ if (!file.exists(dotR))
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) 
   file.create(M)
-cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function", 
+cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function", 
     file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
