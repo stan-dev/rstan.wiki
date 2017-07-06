@@ -86,7 +86,8 @@ fit <- stan(file = '8schools.stan', data = schools_dat,
 
 We can also specify a Stan model using a character string by 
 using argument `model_code` of function `stan` instead. However,
-this is not recommended.
+this is not recommended, as using a file allows you to use print
+statements and to dereference line numbers in error messages.
 
 The object `fit`, returned from function `stan` is an S4 object of class
 `stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
