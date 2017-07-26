@@ -38,9 +38,9 @@ types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio versi
 
 This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. 
 
-If you do not already have one, create a personal Makevars file as described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
-The code below should work to specify this file programmatically from the R GUI, the terminal using command R, or
+If you do not already have one, create a personal Makevars file. This file is described at
+https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation but the below R commands will create it and the directory it is in if needed.
+Run the following code in the R GUI, the terminal using command R, or
 using the recommended RStudio application:
 
 ```R
