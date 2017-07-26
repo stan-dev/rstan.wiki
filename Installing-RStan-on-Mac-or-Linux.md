@@ -76,11 +76,10 @@ You can verify that your configuration is correct by executing
 ```R
 cat(readLines(M), sep = "\n")
 ```
-You can also open the file at the path given by
+The following command will give the path to where the configuration file is if you want to edit it.
 ```R
 cat(M)
 ```
-in a text editor.
 
 # Installing RStan
 
