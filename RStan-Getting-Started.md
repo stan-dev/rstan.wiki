@@ -73,12 +73,15 @@ In this model, we let `theta` be transformed parameters of `mu` and `eta`
 instead of directly declaring `theta` as parameters. By parameterizing this
 way, the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). Assuming we have the
 `8schools.stan` file in our working directory, we can prepare the data 
-and fit the model as the following R code shows. 
+in R with: 
 
 ```R
 schools_dat <- list(J = 8, 
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
+```
+And we can get a fit with the following R command. Note that the argument to `file = ` should point to where the file is on your file system unless you have put it in the working directory of R in which case the below will work. 
+```R
 
 fit <- stan(file = '8schools.stan', data = schools_dat, 
             iter = 1000, chains = 4)
