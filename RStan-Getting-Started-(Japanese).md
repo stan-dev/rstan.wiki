@@ -131,9 +131,9 @@ options(mc.cores = parallel::detectCores())
 
 これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
-はじめに、このモデルを`8schools.stan`という名前で保存します。中身は以下の通りです（ファイルは[ここ](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)で見ることができます）。
+はじめに、モデルをStanプログラムで書いて`8schools.stan`という名前で保存します。中身は以下の通りです（ファイルは[ここ](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)で見ることができます）。
 
-```text
+```stan
 data {
   int<lower=0> J;         // 学校の数
   real y[J];              // 推定されている教育の効果
@@ -158,20 +158,24 @@ model {
 }
 ```
 
-このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます（詳しい説明は[こちら](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)を参照してください）。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意をしてモデルをフィッティングさせることができます。
+このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます（詳しい説明は[こちら](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)を参照してください）。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意することができ、
 
 ```R
 schools_dat <- list(J = 8,
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
+```
 
+以下のRコードでモデルをフィッティングさせることができます。
+
+```R
 fit <- stan(file = '8schools.stan', data = schools_dat,
             iter = 1000, chains = 4)
 ```
 
-`stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。
+`stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。なぜなら、ファイルを使えば`print`文が使えたり、エラーメッセージの中の行番号を参考にすることができるからです。
 
-`stan`関数から返された`fit`オブジェクトは`stanfit`クラスのS4オブジェクトです。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://www.r-project.org/conferences/useR-2004/Keynotes/Leisch.pdf)です。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
 特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`と`as.matrix`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
@@ -193,32 +197,32 @@ m <- as.matrix(fit)
 
 ```text
 > print(fit, digits = 1)
-Inference for Stan model: schools_code.
+Inference for Stan model: 8schools.
 4 chains, each with iter=1000; warmup=500; thin=1;
 post-warmup draws per chain=500, total post-warmup draws=2000.
 
-         mean se_mean  sd  2.5%  25%  50%  75% 97.5% n_eff Rhat
-mu        7.9     0.2 4.9  -2.1  4.5  7.9 11.0  17.8   422    1
-tau       6.3     0.3 5.0   0.2  2.5  5.2  8.9  18.7   214    1
-eta[1]    0.4     0.0 0.9  -1.5 -0.2  0.4  1.0   2.1   928    1
-eta[2]    0.0     0.0 0.9  -1.8 -0.6  0.0  0.5   1.8  1640    1
-eta[3]   -0.2     0.0 1.0  -2.1 -0.8 -0.2  0.4   1.8  1243    1
-eta[4]    0.0     0.0 0.9  -1.7 -0.6  0.0  0.6   1.7  1421    1
-eta[5]   -0.3     0.0 0.9  -2.0 -1.0 -0.4  0.3   1.5   883    1
-eta[6]   -0.2     0.0 0.9  -2.0 -0.8 -0.2  0.4   1.6   926    1
-eta[7]    0.4     0.0 0.9  -1.4 -0.2  0.4  0.9   2.1   969    1
-eta[8]    0.1     0.0 1.0  -1.8 -0.6  0.1  0.7   2.0  1365    1
-theta[1] 11.4     0.3 8.1  -1.4  5.9 10.3 15.2  30.6   574    1
-theta[2]  7.7     0.2 6.1  -3.7  3.9  7.8 11.4  19.5   762    1
-theta[3]  5.8     0.3 7.9 -12.1  1.8  6.5 10.5  19.9   715    1
-theta[4]  8.0     0.2 6.5  -5.4  3.9  8.1 12.3  20.2   977    1
-theta[5]  5.0     0.3 6.7 -10.3  1.3  5.7  9.5  16.5   667    1
-theta[6]  6.0     0.2 6.6  -8.4  2.0  6.2 10.2  18.6   976    1
-theta[7] 10.8     0.3 6.8  -1.1  6.2 10.2 14.9  26.0   596    1
-theta[8]  8.6     0.3 7.9  -6.1  4.0  8.1 12.6  27.7   629    1
-lp__     -5.0     0.1 2.6 -10.7 -6.6 -4.8 -3.1  -0.5   367    1
+          mean se_mean  sd  2.5%   25%   50%   75% 97.5% n_eff Rhat
+mu         8.2     0.2 5.4  -1.9   4.8   8.1  11.3  19.3   480    1
+tau        6.8     0.3 6.2   0.3   2.5   5.2   9.2  21.7   425    1
+eta[1]     0.4     0.0 1.0  -1.5  -0.3   0.4   1.0   2.2  2000    1
+eta[2]     0.0     0.0 0.8  -1.7  -0.6   0.0   0.5   1.7  2000    1
+eta[3]    -0.2     0.0 1.0  -2.1  -0.9  -0.2   0.4   1.7  2000    1
+eta[4]    -0.1     0.0 0.9  -1.8  -0.7  -0.1   0.5   1.7  2000    1
+eta[5]    -0.4     0.0 0.9  -2.1  -1.0  -0.4   0.2   1.4  2000    1
+eta[6]    -0.2     0.0 0.9  -1.9  -0.8  -0.2   0.4   1.5  1731    1
+eta[7]     0.3     0.0 0.9  -1.4  -0.2   0.4   0.9   2.0  1507    1
+eta[8]     0.0     0.0 0.9  -1.9  -0.6   0.0   0.7   1.8  1988    1
+theta[1]  11.5     0.3 8.8  -2.4   5.9  10.1  15.6  32.9   977    1
+theta[2]   7.8     0.1 6.2  -4.7   4.1   7.9  11.6  20.3  2000    1
+theta[3]   6.1     0.2 7.7 -11.2   2.1   6.4  10.5  20.2  2000    1
+theta[4]   7.6     0.1 6.5  -4.9   3.8   7.8  11.4  21.3  2000    1
+theta[5]   5.0     0.1 6.6  -9.3   1.2   5.6   9.3  16.7  2000    1
+theta[6]   6.2     0.2 6.7  -8.2   2.2   6.5  10.5  18.5  2000    1
+theta[7]  10.8     0.2 7.0  -1.3   6.1  10.1  15.1  26.8  2000    1
+theta[8]   8.7     0.2 8.2  -7.3   3.9   8.4  12.8  27.2  1446    1
+lp__     -39.5     0.1 2.6 -45.1 -41.2 -39.4 -37.7 -35.1   590    1
 
-Samples were drawn using NUTS2 at Fri Apr 12 22:09:54 2013.
+Samples were drawn using NUTS(diag_e) at Fri May  5 10:41:43 2017.
 For each parameter, n_eff is a crude measure of effective sample size,
 and Rhat is the potential scale reduction factor on split chains (at
 convergence, Rhat=1).
