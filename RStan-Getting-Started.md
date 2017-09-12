@@ -242,7 +242,7 @@ it is important to provide enough information such as the following:
   * necessary R code 
   * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` function
   * version of the C++ compiler, for example, using `g++ -v` to obtain this if `gcc` is used
-  * information about R by using function `sessionInfo` in R 
+  * information about R by using function `sessionInfo()` in R 
 
 ### References
   
