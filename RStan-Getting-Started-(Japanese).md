@@ -1,3 +1,7 @@
+(Translation: Kentaro Matsuura)
+
+***
+
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
 ## Latest Version: _2.16.2_ <small>(3 July 2017)</small>
