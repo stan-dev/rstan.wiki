@@ -1,7 +1,6 @@
 (Translation: Virgile Baudrot)
 
-***
-
+<br>
 
 RStan est une interface [R](http://www.r-project.org/) à Stan. Pour plus d'informations sur Stan, et son langage de modélisation, vous pouvez visister le site web :
 
