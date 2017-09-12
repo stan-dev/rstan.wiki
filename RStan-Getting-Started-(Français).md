@@ -1,3 +1,8 @@
+(Translation: Virgile Baudrot)
+
+***
+
+
 RStan est une interface [R](http://www.r-project.org/) à Stan. Pour plus d'informations sur Stan, et son langage de modélisation, vous pouvez visister le site web :
 
   * [mc-stan.org](http://mc-stan.org/)
