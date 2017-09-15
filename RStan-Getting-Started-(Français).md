@@ -2,13 +2,13 @@
 
 <br>
 
-RStan est une interface [R](http://www.r-project.org/) à Stan. Pour plus d'informations sur Stan, et son langage de modélisation, vous pouvez visister le site web :
+RStan est une interface [R](http://www.r-project.org/) à Stan. Pour plus d'informations sur Stan, et son langage de modélisation, vous pouvez visiter le site web :
 
   * [mc-stan.org](http://mc-stan.org/)
 
 ### Dernière Version : _2.16.2_  &nbsp; <small>(19 Juillet 2017)</small>
 
-La quasi totalité des instructions ci-dessoute sont pour la version de RStan mentionnée ci-dessus.
+La quasi totalité des instructions ci-dessous sont pour la version de RStan mentionnée ci-dessus.
 
 ### Installation
 
@@ -49,7 +49,7 @@ ainsi que (ii) d'exécuter plusieurs chaînes de Markov en parallèle.
 #### Exemple 1: Eight Schools
 
 C'est un exemple de la Section 5.5. de Gelman _et al_ (2003), qui a étudié les effets
-de l'entraînement au sein de huit écoles. Pour simplifier, nous appelerons cet
+de l'entraînement au sein de huit écoles. Pour simplifier, nous appellerons cet
 exemple "eight schools".
 
 Nous commençons par écrire un programme Stan pour le model et le sauvons dans
