@@ -109,6 +109,8 @@ install.packages("rstan", type = "source")
 install.packages(c("Rcpp", "rstan"), type = "source")
 ```
 
+* Should building from source still fail, try building as superuser, i e by invoking `sudo R` and repeating the commands above.
+
 * **Restart** R after the installation and, before loading RStan, verify 
 that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
 
