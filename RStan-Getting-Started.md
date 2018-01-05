@@ -2,7 +2,7 @@ RStan is the [R](http://www.r-project.org/) interface to Stan. For more informat
 
   * [mc-stan.org](http://mc-stan.org/)
 
-### Latest Version: _2.16.2_  &nbsp; <small>(3 July 2017)</small>
+### Latest Version: _2.17.2_  &nbsp; <small>(4 Jan 2018)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan.
 
