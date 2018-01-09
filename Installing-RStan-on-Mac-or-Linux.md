@@ -78,12 +78,11 @@ cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations",
     file = M, sep = "\n", append = TRUE)
 ```
 
-You can check your current configuration by executing
+If you're still in the same session,  you can check your current configuration by executing
 ```R
 cat(readLines(M), sep = "\n")
 ```
-
-If you're still in the same session, to see the path to your configuration file,
+To see the path to your configuration file,
 just run the following command:
 ```R
 cat(M)
