@@ -75,7 +75,7 @@ you should add the following to your Makevars file:
 cat("\nCC=clang",
     "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
     file = M, sep = "\n", append = TRUE)
-``
+```
 
 #### If you're using g++ 
 
