@@ -36,7 +36,12 @@ types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio versi
 
 ## Configuration
 
-This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. 
+#### Create or edit file `~/.R/Makevars`
+
+In order to run a c++ compiler, R uses a hidden directory in your user home (login) directory named `.R` called `Makevars` which contains compiler directives.
+ This file is described in
+[the R Admin Manual's customization section](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation).
+If you don't already have one, you should create the directory and/or file.
 
 If you do not already have one, create a personal Makevars file. This file is described at
 https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
@@ -46,28 +51,41 @@ as well as a `.R` directory in your home directory, as needed.
 You can run these commands from within the R GUI, the R terminal application,
 or RStudio. We recommend using RStudio.
 
-The first 4 commands create a personal Makevars file.  The variable `M` is set
-to the path to this file.  All subsequent `cat` commands add lines to this file:
+The following commands create a personal Makevars file.  The variable `M` is set
+to the path to this file, and is referenced in subsequent commands:
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function", 
+```
+
+Configure compiler flags:
+
+```R
+cat("\nCXXFLAGS=-O3 -mtune=native -march=native",
+    "CXXFLAGS= -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
     file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+
+#### Mac OS X using clang++
+
+The c++ compiler from xcode is clang++.  Unless you've installed another compiler,
+you should add the following to your Makevars file:
+
+```R
+cat("\nCC=clang",
+    "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
+    file = M, sep = "\n", append = TRUE)
+``
+
+#### If you're using g++ 
 
 If using g++ version 4.9 or higher (which is rare on a Mac), in addition to the above commands,
 we recommend executing the following:
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
-```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
     file = M, sep = "\n", append = TRUE)
 ```
 
@@ -77,6 +95,8 @@ executing
 cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
     file = M, sep = "\n", append = TRUE)
 ```
+
+#### Checking your work
 
 If you're still in the same session,  you can check your current configuration by executing
 ```R
