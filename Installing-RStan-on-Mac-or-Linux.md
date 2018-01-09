@@ -43,9 +43,6 @@ In order to run a c++ compiler, R uses a hidden directory in your user home (log
 [the R Admin Manual's customization section](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation).
 If you don't already have one, you should create the directory and/or file.
 
-If you do not already have one, create a personal Makevars file. This file is described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
-
 The following set of R commands will create your personal Makevars file,
 as well as a `.R` directory in your home directory, as needed.
 You can run these commands from within the R GUI, the R terminal application,
