@@ -87,7 +87,7 @@ just run the following command:
 ```R
 cat(M)
 ```
-Otherwise, you can check whether or not this file exists as follows:
+If you're in a new session, you should first set up the file path and check whether it exists:
 ```
 M <- file.path(file.path(Sys.getenv("HOME"), ".R"), "Makevars");
 file.exists(M)
