@@ -115,22 +115,30 @@ file.exists(M)
 
 You're finally ready to install RStan! 
 
-You can install RStan by following these steps in order:
 
-* Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
+## Installing the RStan package and dependencies
 
-* For source builds only (atypical on Mac), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R:
-```R
-Sys.setenv(MAKEFLAGS = "-j4") 
-```
+First you must install RStan and the packages it depends on and suggest from CRAN.
 
-* Install the latest version of RStan and the packages it depends on and suggests from CRAN _exactly_ like this:
+* The RStudio Application provides the top toolbar option "Tools", first menu item "Install Packages" which will install RStan and dependencies from CRAN.
+
+* The R GUI and R command line applications, type the following _exactly_ like this:
 ```R
 # note: omit the 's' in 'https' if you cannot handle https downloads
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
 Make sure not to omit `dependencies=TRUE`. 
-If this fails you can try to install the **rstan** package from source via
+
+## Building from source
+
+* For source builds, you may set the number of processes to use for the build to the number of cores on your machine you want to devote to the build. The default is 1, so using more cores will speed up the build process.  For example, to use 4 processes, execute the following in R:
+```R
+Sys.setenv(MAKEFLAGS = "-j4") 
+```
+
+* Install the latest version of RStan and the packages it depends on and suggests from CRAN.
+
+* Compile the downloaded source locally:
 ```R
 install.packages("rstan", type = "source")
 ```
@@ -140,6 +148,8 @@ install.packages(c("Rcpp", "rstan"), type = "source")
 ```
 
 * Should building from source still fail, try building as superuser, i e by invoking `sudo R` and repeating the commands above.
+
+## Checking your install
 
 * **Restart** R after the installation and, before loading RStan, verify 
 that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
