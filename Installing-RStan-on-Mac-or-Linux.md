@@ -39,10 +39,15 @@ types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio versi
 This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. 
 
 If you do not already have one, create a personal Makevars file. This file is described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation but the below R commands will create it and the directory it is in if needed.
-Run the following code in the R GUI, the terminal using command R, or
-using the recommended RStudio application:
+https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
 
+The following set of R commands will create your personal Makevars file,
+as well as a `.R` directory in your home directory, as needed.
+You can run these commands from within the R GUI, the R terminal application,
+or RStudio. We recommend using RStudio.
+
+The first 4 commands create a personal Makevars file.  The variable "M" is set
+to the path to this file.  All subsequent `cat` commands add lines to this file:
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
@@ -53,7 +58,8 @@ cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
 
-If using g++ version 4.9 or higher (which is rare on a Mac), we recommend executing in R
+If using g++ version 4.9 or higher (which is rare on a Mac), in addition to the above commands,
+we recommend executing the following:
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
     file = M, sep = "\n", append = TRUE)
@@ -72,14 +78,22 @@ cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations",
     file = M, sep = "\n", append = TRUE)
 ```
 
-You can verify that your configuration is correct by executing
+You can check your current configuration by executing
 ```R
 cat(readLines(M), sep = "\n")
 ```
-The following command will give the path to where the configuration file is if you want to edit it.
+
+If you're still in the same session, to see the path to your configuration file,
+just run the following command:
 ```R
 cat(M)
 ```
+Otherwise, you can check whether or not this file exists as follows:
+```
+M <- file.path(file.path(Sys.getenv("HOME"), ".R"), "Makevars");
+file.exists(M)
+```
+
 
 # Installing RStan
 
