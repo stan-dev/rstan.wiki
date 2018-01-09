@@ -46,7 +46,7 @@ as well as a `.R` directory in your home directory, as needed.
 You can run these commands from within the R GUI, the R terminal application,
 or RStudio. We recommend using RStudio.
 
-The first 4 commands create a personal Makevars file.  The variable "M" is set
+The first 4 commands create a personal Makevars file.  The variable `M` is set
 to the path to this file.  All subsequent `cat` commands add lines to this file:
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
