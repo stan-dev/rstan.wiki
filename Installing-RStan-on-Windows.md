@@ -111,9 +111,15 @@ Be advised that setting the optimization level to 3 may prevent some other R pac
 Starting with R version 3.3.x, it is possible to download Rtools for Windows that uses g++ 4.9.x, which supports the C++11 standard. Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++. 
 
 Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher) then you need
-to execute the following once
+to execute the following once.  Depending on where Rtools is installed, you need to execute one of the following two commands.  If Rtools is installed in `c:\\Rtools`:
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
+    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
+    sep = "\n", append = TRUE)
+```
+If Rtools is installed in `C:\RBuildTools...` then this command is:
+```R
+cat('Sys.setenv(BINPREF = "C:/RBuildTools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
     sep = "\n", append = TRUE)
 ```
