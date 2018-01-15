@@ -35,4 +35,9 @@ Error in stanc(file = file, model_code = model_code, model_name = model_name,  :
   c++ exception (unknown reason)
 ```
 
-you will have to install from source. See: [How to Build RStan from Source](https://github.com/stan-dev/rstan/wiki/How-to-build-rstan-package%3F)
+you will have to install from source.  If you have followed the Stan installation instructions and your toolchain is correctly installed, from within R, the command to install from source is:
+```
+install.packages("rstan", type="source", repos='http://cran.us.r-project.org');
+```
+(where the `repos` argument should be set to the closest/fastest CRAN mirror according to your location).
+
