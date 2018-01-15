@@ -25,3 +25,14 @@ In case you want to build the latest (potentially unstable) version from the sou
 
 * [How to Work with the Stan Submodule on GitHub](https://github.com/stan-dev/rstan/wiki/How-to-work-with-the-stan-submodule-in-rstan-repo%3F) 
 * [Where do I create a new issue?](https://github.com/stan-dev/stan/wiki/Where-do-I-create-a-new-issue) 
+
+### Troubleshooting
+
+The CRAN binaries don't always work as downloaded, especially for the Mac OS. If attempts to compile a model file result in an error message of the following form:
+
+```
+Error in stanc(file = file, model_code = model_code, model_name = model_name,  : 
+  c++ exception (unknown reason)
+```
+
+you will have to install from source. See: [How to Build RStan from Source](https://github.com/stan-dev/rstan/wiki/How-to-build-rstan-package%3F)
