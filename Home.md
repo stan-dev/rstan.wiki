@@ -39,5 +39,5 @@ you will have to install from source.  If you have followed the Stan installatio
 ```
 install.packages("rstan", type="source", repos='http://cran.us.r-project.org');
 ```
-(where the `repos` argument should be set to the closest/fastest CRAN mirror according to your location).
+(Note: the `repos` argument should be set to the closest/fastest CRAN mirror according to your location).
 
