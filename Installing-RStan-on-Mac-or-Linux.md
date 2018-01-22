@@ -38,7 +38,7 @@ types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio versi
 
 #### Create or edit file `~/.R/Makevars`
 
-In order to run a c++ compiler, R uses a hidden directory in your user home (login) directory named `.R` called `Makevars` which contains compiler directives.
+R uses a configuration file called `Makevars` in a hidden directory in your user home (login) directory named `.R`, which contains compiler directives.
  This file is described in
 [the R Admin Manual's customization section](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation).
 If you don't already have one, you should create the directory and/or file.
@@ -82,7 +82,7 @@ cat("\nCC=clang",
 If using g++ version 4.9 or higher (which is rare on a Mac), in addition to the above commands,
 we recommend executing the following:
 ```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
+cat("\nCXXFLAGS+=-flto -Wno-unused-local-typedefs", 
     file = M, sep = "\n", append = TRUE)
 ```
 
@@ -128,6 +128,15 @@ First you must install RStan and the packages it depends on and suggest from CRA
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
 Make sure not to omit `dependencies=TRUE`. 
+
+If you are using Ubuntu, you can install a binary version of rstan with
+```
+# Add marutter's c2d4u repository, (and rrutter for CRAN builds too)
+sudo add-apt-repository -y "ppa:marutter/rrutter"
+sudo add-apt-repository -y "ppa:marutter/c2d4u"
+sudo apt-get update
+sudo apt-get install r-cran-rstan
+```
 
 ## Building from source
 
