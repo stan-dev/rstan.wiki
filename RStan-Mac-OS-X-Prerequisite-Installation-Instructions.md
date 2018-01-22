@@ -77,7 +77,7 @@ the following in R:
 
 If you already have a C++ compiler and GNU-compatible version make installed that you are happy with, proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan). 
 
-The simplest way to install a complete C++ toolchain for Mac OS is to use an official Xcode release from Apple. 
+Although it is [possible](http://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/) to install a FOSS C++ toolchain that supports openMP, Stan does not support openMP yet. So, the simplest way to install a complete C++ toolchain for Mac OS is to use an official Xcode release from Apple. 
 
 <a name="step2_1"></a>
 #### Step 2.1  Determine which version of OS X you are running
