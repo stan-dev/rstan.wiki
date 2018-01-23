@@ -2,7 +2,7 @@ RStan is the [R](http://www.r-project.org/) interface to Stan. For more informat
 
   * [mc-stan.org](http://mc-stan.org/)
 
-### Latest Version: _2.17.2_  &nbsp; <small>(4 Jan 2018)</small>
+### Latest Version: _2.17.3_  &nbsp; <small>(20 Jan 2018)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan.
 
@@ -15,7 +15,7 @@ To install RStan follow the link to the instructions for your platform:
 
 If you follow the installation instructions but installation is not successful you can get help on the Stan users mailing list: 
 
-  * [Stan users mailing list](https://groups.google.com/forum/#!forum/stan-users)
+  * [Stan Discourse Forum](http://discourse.mc-stan.org/)
 
 ### How to Use RStan
 
@@ -91,7 +91,7 @@ using argument `model_code` of function `stan` instead. However,
 this is not recommended, as using a file allows you to use print
 statements and to dereference line numbers in error messages.
 
-The object `fit`, returned from function `stan` is an [S4 object](https://www.r-project.org/conferences/useR-2004/Keynotes/Leisch.pdf) of class
+The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
 `stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
 fitted result so we can use the following code to check out the results in `fit`. 
 `print` provides a summary for the parameter of the model as well
@@ -101,7 +101,7 @@ For more methods and details of class `stanfit`, see the help of class `stanfit`
 In particular, we can use `extract` function on `stanfit` objects to 
 obtain the samples. `extract` extracts samples from the stanfit
 object as a list of arrays for parameters of interest, or just an array. 
-In addition, S3 functions `as.array` and `as.matrix` are defined 
+In addition, S3 functions `as.array`, `as.matrix`, and `as.data.frame` are defined 
 for `stanfit` object (using `help("as.array.stanfit")` to check
 out the help document in R). 
 
@@ -116,9 +116,10 @@ mu <- la$mu
 ### return an array of three dimensions: iterations, chains, parameters 
 a <- extract(fit, permuted = FALSE) 
 
-### use S3 functions as.array (or as.matrix) on stanfit objects
+### use S3 functions on stanfit objects
 a2 <- as.array(fit)
 m <- as.matrix(fit)
+d <- as.data.frame(fit)
 ```
 
 ```text
