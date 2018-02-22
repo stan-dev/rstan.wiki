@@ -1,10 +1,6 @@
-(Translation: Kentaro Matsuura)
-
-<br>
-
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
-## Latest Version: _2.16.2_ <small>(3 July 2017)</small>
+## Latest Version: _2.17.3_ <small>(20 Jan 2018)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
@@ -179,9 +175,9 @@ fit <- stan(file = '8schools.stan', data = schools_dat,
 
 `stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。なぜなら、ファイルを使えば`print`文が使えたり、エラーメッセージの中の行番号を参考にすることができるからです。
 
-`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://www.r-project.org/conferences/useR-2004/Keynotes/Leisch.pdf)です。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
-特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`と`as.matrix`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
+特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`・`as.matrix`・`as.data.frame`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
 ```R
 print(fit)
@@ -194,9 +190,10 @@ mu <- la$mu
 ### iterations, chains, parametersの3次元arrayを返す
 a <- extract(fit, permuted = FALSE)
 
-### stanfitオブジェクトにS3関数のas.array（やas.matrix）を使う
+### stanfitオブジェクトにS3関数を使う
 a2 <- as.array(fit)
 m <- as.matrix(fit)
+d <- as.data.frame(fit)
 ```
 
 ```text
@@ -294,7 +291,7 @@ model <- stan_demo()
 RStanに関するさらなる詳細はrstanパッケージのvignetteに含まれるドキュメントで見ることができます。例えば、`help(stan)`や`help("stanfit-class")`を使うことで`stan`関数やS4クラスである`stanfit`のヘルプを見ることができます。
 StanのサンプラーやオプティマイザーやStanの文法に関する詳細を知りたい時には<a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a>を見てください。
 
-さらに、Stanの使い方を議論したい場合には[Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)に例を投稿したり、(R)Stanについて質問してもよいでしょう。助けが必要な時は、以下に関する十分な情報もあわせて記述することが重要です。
+さらに、Stanの使い方を議論したい場合には[Stan Discourse Forum](http://discourse.mc-stan.org/)に例を投稿したり、(R)Stanについて質問してもよいでしょう。助けが必要な時は、以下に関する十分な情報もあわせて記述することが重要です。
 
   * Stanのモデルコード
   * データ
