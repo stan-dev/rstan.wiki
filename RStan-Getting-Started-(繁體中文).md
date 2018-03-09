@@ -170,7 +170,7 @@ fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
 ```
  
 
-#### Example 2: 鼠群 （Rats） - 成長分析
+#### 範例二: 鼠群 （Rats） - 成長分析
 
 鼠群也是一個著名的範例。這個例子同樣也在[OpenBUGS](http://www.openbugs.net)的[範例](http://www.openbugs.net/Examples/Rats.html)中使用過，其主要是Gelfand等人於1990年所發表的研究，針對30隻大鼠於五週內的成長紀錄。
 以下的表格表示了老鼠的代號，`x`表示資料紀錄時的觀測天數。我們可以由連結內的資料[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)及Stan模式原始碼[rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan)來進行範例演練。
@@ -203,7 +203,7 @@ T <- ncol(y)
 rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
-#### Example 3: 所以範例
+#### 範例三: 所有範例
 
 您可以執行以下由Stan所內建的函式來演練所有的BUGS範例
 
@@ -214,14 +214,14 @@ model <- stan_demo()
 從彈出的列表清單中選擇一個範例模型來練習。在第一次使用`stan_demo()`時，它會先詢問您是否要下載這些範例。您必須選擇選第一項來將這些範例儲存在**rstan**所安裝的目錄下，因此這些範例檔案在之後就可以直接讀取使用而不須要重複下載。
 前面所描述的`model`會儲存所選擇的`stanfit`參考範例，模擬之後就可以接著使用`print`、`plot`、`pairs`以及`extract`等等函式來進行資料分析。
 
-### More Help
+### 更多輔助內容
 
 更多關於RStan的細節資料可以參考在**rstan**套件中的示範（vignette）文件。例如，使用`help(stan)`及`help("stanfit-class")`來檢視`stan`函式以及`stanfit`這個分類中的所有介紹。
 同樣的，也可以參考 <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a>關於Stan抽樣、最佳化及Stan程式語言的詳細內容。
 另外，Stan的社群論壇[Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)可以用來討論Stan的使用、張貼範例以及關於(R)Stan的問題詢問。
 當您有需要時，建議能提供充足的資訊如下：
   * Stan模式的原始碼 
-  * 資料 
+  * 研究資料（data） 
   * 必要的R原始碼 
   * 當使用`stan`時所出現的所有錯誤訊息，可以由`verbose=TRUE`及`cores=1`來顯示
   * c++編譯器的版本。例如，使用`g++ -v`來測試`gcc`是否能正常使用
