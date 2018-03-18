@@ -10,8 +10,8 @@ RStan은 Stan의 [R](http://www.r-project.org/) 인터페이스이다. Stan과 S
 
 사용자의 OS에 맞는 RStan 설치 방법은 다음 링크를 참조 바란다.
 
-  * [Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
-  * [Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
+  * [Mac or Linux(영문)](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
+  * [Windows(영문)](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
 
 자신에게 맞는 설치 방법을 다 따라하고도 제대로 설치가 되지 않는다면, Stan 사용자 메일링 리스트에서 도움을 받을 수 있다.
 
