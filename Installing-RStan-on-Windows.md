@@ -115,7 +115,7 @@ cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
     sep = "\n", append = TRUE)
 ```
-If Rtools is installed in `C:\RBuildTools...` then this command is (note that you may had to adjust if version numbers are nested, e.g 3.4 is installed under `C:\RBuildTools\3.4\...`):
+If Rtools is installed in `C:\RBuildTools...` then this command is (note that you may have to adjust if version numbers are nested, e.g 3.4 is installed under `C:\RBuildTools\3.4\...`):
 ```R
 cat('Sys.setenv(BINPREF = "C:/RBuildTools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
