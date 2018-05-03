@@ -18,7 +18,8 @@ because it redirects to the closest reliable mirror), then click on the link for
 The Linux and Mac versions should install and work with the default configurations.  
 </details>
 
-<details><summary>R RStudio (recommended)</summary>
+<details><summary>RStudio (recommended)</summary>
+
 Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/#Desktop) which has basic support for .stan file 
 types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio version >= 0.99.1259).
 
@@ -115,7 +116,7 @@ cat(readLines(MAKEVARS), sep = "\n")
 You're finally ready to install RStan! Choose one of these options:
 
 
-<details><summary>Install RStan binary (recommended for Mac) </summary>
+<details><summary>Install RStan Mac binary (recommended for Mac users) </summary>
 
 Run the following `install.packages` command including 
 the `repos` and `dependencies` arguments:
