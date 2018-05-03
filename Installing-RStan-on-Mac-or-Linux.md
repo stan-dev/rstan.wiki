@@ -3,16 +3,11 @@ Windows users should consult the separate instructions at [Installing RStan on W
 
 ---------
 
-Jump to:
-* [Prerequisite: R](Installing-RStan-on-Mac-or-Linux#r)
-* [Prerequisite: Toolchain](Installing-RStan-on-Mac-or-Linux#toolchain)
-* [Prerequisite: Configuration](Installing-RStan-on-Mac-or-Linux#configuration)
-* [RStan Installation](Installing-RStan-on-Mac-or-Linux#installing-rstan)
+## Prerequisite: R
 
+Click the arrows for details. If you already have recent R and RStudio installations, skip ahead to the **C++ toolchain** section.
 
-# Prerequisites 
-
-## R
+<details><summary>R</summary>
 
 R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (e.g., plots based on ggplot2 will fail). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you should absolutely be using the latest stable version of R, which is available from
 
@@ -21,114 +16,122 @@ R version 3.0.2 or later is required, although RStan is known to not work in som
 Follow the download link, then choose a mirror (we recommend https://cloud.r-project.org/ 
 because it redirects to the closest reliable mirror), then click on the link for your platform. 
 The Linux and Mac versions should install and work with the default configurations.  
+</details>
 
-#### RStudio
-
+<details><summary>R RStudio (recommended)</summary>
 Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/#Desktop) which has basic support for .stan file 
 types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio version >= 0.99.1259).
 
 * [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
 
-## Toolchain
+</details>
 
-* For Mac, see [RStan Mac OS X C++ Toolchain](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions#step-2--install-c-toolchain).
+## Prerequisite:  C++ toolchain and configuration
+
+<details><summary>Toolchain</summary> 
+
+* For Mac, we recommend using the [macOS R toolchain installer](https://github.com/coatless/r-macos-rtools#how-do-i-use-the-installer). Otherwise, to do the steps manually yourself see [RStan Mac OS X C++ Toolchain](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions#step-2--install-c-toolchain).
+
 * For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.  The package libssl-dev (up to version 1.0; version 1.1 brakes package PKI) is required as well.
+</details>
 
-## Configuration
 
-#### Create or edit file `~/.R/Makevars`
+<details><summary>Configuration for clang++ (Mac)</summary> 
 
-R uses a configuration file called `Makevars` in a hidden directory in your user home (login) directory named `.R`, which contains compiler directives.
- This file is described in
-[the R Admin Manual's customization section](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation).
-If you don't already have one, you should create the directory and/or file.
+R uses a configuration file called [`Makevars`](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation) which contains compiler directives and lives in a hidden directory `.R` in the user home (login) directory. 
 
-The following set of R commands will create your personal Makevars file,
-as well as a `.R` directory in your home directory, as needed.
-You can run these commands from within the R GUI, the R terminal application,
-or RStudio. We recommend using RStudio.
+Running the following code chunk in R will create your personal Makevars file
+as well as a `.R` directory in your home directory (if needed) and then configure 
+the compiler flags. This assumes that your toolchain is the one installed in the previous step.
 
-The following commands create a personal Makevars file.  The variable `M` is set
-to the path to this file, and is referenced in subsequent commands:
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, "Makevars")
-if (!file.exists(M)) file.create(M)
+MAKEVARS <- file.path(dotR, "Makevars")
+if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
+
+cat(
+  "\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined -Wno-unknown-pragmas",
+  "\nCC=clang",
+  "CXX=clang++ -arch x86_64 -ftemplate-depth-256"
+  file = MAKEVARS, 
+  sep = "\n", 
+  append = TRUE
+)
+
+# print the contents to the console 
+cat(readLines(MAKEVARS), sep = "\n")
 ```
 
-Configure compiler flags:
+(Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.)
+</details>
+
+<details><summary>Configuration for g++ (Linux) </summary> 
+
+Running the following code chunk in R will create your personal Makevars file
+as well as a `.R` directory in your home directory (if needed) and set some 
+appropriate compiler flags for Stan. 
 
 ```R
-cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
-    file = M, sep = "\n", append = TRUE)
-```
-Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!file.exists(dotR)) dir.create(dotR)
+MAKEVARS <- file.path(dotR, "Makevars")
+if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
-#### Mac OS X using clang++
-
-The c++ compiler from xcode is clang++.  Unless you've installed another compiler,
-you should add the following to your Makevars file:
-
-```R
-cat("\nCC=clang",
-    "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
-    file = M, sep = "\n", append = TRUE)
+cat(
+  "\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
+  file = MAKEVARS, 
+  sep = "\n", 
+  append = TRUE
+)
 ```
 
-#### If you're using g++ 
+Linux users can also use clang++, but if using g++ these extra instructions may apply:
 
-If using g++ version 4.9 or higher (which is rare on a Mac), in addition to the above commands,
-we recommend executing the following:
-```R
-cat("\nCXXFLAGS+=-flto -Wno-unused-local-typedefs", 
-    file = M, sep = "\n", append = TRUE)
-```
+* For version 4.9 or higher of g++, in addition to the above commands, we recommend executing the following:
+    ```R
+    cat("\nCXXFLAGS+=-flto -Wno-unused-local-typedefs", 
+        file = MAKEVARS, sep = "\n", append = TRUE)
+    ```
 
-If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
+* If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
 executing
+    ```R
+    cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+        file = MAKEVARS, sep = "\n", append = TRUE)
+    ```
+
+To print the resulting contents of the Makevars file you can execute
+
 ```R
-cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
-    file = M, sep = "\n", append = TRUE)
+cat(readLines(MAKEVARS), sep = "\n")
 ```
 
-#### Checking your work
-
-If you're still in the same session,  you can check your current configuration by executing
-```R
-cat(readLines(M), sep = "\n")
-```
-To see the path to your configuration file,
-just run the following command:
-```R
-cat(M)
-```
-If you're in a new session, you should first set up the file path and check whether it exists:
-```
-M <- file.path(file.path(Sys.getenv("HOME"), ".R"), "Makevars");
-file.exists(M)
-```
+</details>
 
 
-# Installing RStan
+## Installing RStan
 
-You're finally ready to install RStan! 
+You're finally ready to install RStan! Choose one of these options:
 
 
-## Installing the RStan package and dependencies
+<details><summary>Install RStan binary (recommended for Mac) </summary>
 
-First you must install RStan and the packages it depends on and suggest from CRAN.
+Run the following `install.packages` command including 
+the `repos` and `dependencies` arguments:
 
-* The RStudio Application provides the top toolbar option "Tools", first menu item "Install Packages" which will install RStan and dependencies from CRAN.
-
-* The R GUI and R command line applications, type the following _exactly_ like this:
 ```R
 # note: omit the 's' in 'https' if you cannot handle https downloads
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
-Make sure not to omit `dependencies=TRUE`. 
 
-If you are using Ubuntu, you can install a binary version of rstan with
+Make sure not to omit `dependencies=TRUE`. 
+</details>
+
+<details><summary>Install RStan binary (Ubuntu only) </summary>
+
+Ubuntu users can install a binary version of RStan with
+
 ```
 # Add marutter's c2d4u repository, (and rrutter for CRAN builds too)
 sudo add-apt-repository -y "ppa:marutter/rrutter"
@@ -137,37 +140,49 @@ sudo apt-get update
 sudo apt-get install r-cran-rstan
 ```
 
-## Building from source
+</details>
 
-* For source builds, you may set the number of processes to use for the build to the number of cores on your machine you want to devote to the build. The default is 1, so using more cores will speed up the build process.  For example, to use 4 processes, execute the following in R:
+<details><summary>Building from source (Linux or Mac) </summary> 
+
+For Mac users we recommend installing the binary version (instructions above), but it is possible to install RStan 
+from source. For most Linux users installing from source will be necessary.
+
+For source builds, you may set the number of processes to use for the build to the number of cores on your machine you want to devote to the build. The default is 1, so using more cores will speed up the build process.  For example, to use 4 processes, execute the following in R:
+
 ```R
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Install the latest version of RStan and the packages it depends on and suggests from CRAN.
+Compile the downloaded source locally:
 
-* Compile the downloaded source locally:
 ```R
 install.packages("rstan", type = "source")
 ```
-* Should you use a non-standard compiler for your system (e.g. gcc6 on Mac which defaults to clang), then you need to install RStan **and** Rcpp from source with
+
+Should you use a non-standard compiler for your system (e.g. gcc6 on Mac which defaults to clang), then you need to install RStan **and** Rcpp from source with
+
 ```R
 install.packages(c("Rcpp", "rstan"), type = "source")
 ```
 
-* Should building from source still fail, try building as superuser, i e by invoking `sudo R` and repeating the commands above.
+Should building from source still fail try building as superuser, i.e., 
+by invoking `sudo R` and repeating the commands above.
+</details>
 
-## Checking your install
 
-* **Restart** R after the installation and, before loading RStan, verify 
-that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
+## Checking your installation
 
-* Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
+1. **Restart** R after the installation and, before loading RStan, verify 
+that no objects created by an older version of RStan are (perhaps auto-)loaded into R.
+
+2. Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
+
 ```R
 fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
 	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
 ' )
+
 fx( 2L, 5 ) # should be 10
 ```
 
-* Proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
+3. Proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
