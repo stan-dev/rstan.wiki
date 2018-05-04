@@ -87,7 +87,22 @@ c:\Rtools\bin\make.exe
 
 ## Configuration
 
-This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. 
+If you use Rtools33 (or higher) then you need to execute the following once.  Depending on where Rtools is installed, you need to execute one of the following two commands.  If Rtools is installed in `c:\\Rtools`:
+```R
+cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
+    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
+    sep = "\n", append = TRUE)
+```
+If Rtools is installed in `C:\RBuildTools...` then this command is (note that you may have to adjust if version numbers are nested, e.g 3.4 is installed under `C:\RBuildTools\3.4\...`):
+```R
+cat('Sys.setenv(BINPREF = "C:/RBuildTools/3.4/mingw_$(WIN)/bin/")',
+    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
+    sep = "\n", append = TRUE)
+```
+
+# Optional Configuration
+
+This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is recommended to obtain maximum performance when using RStan. 
 
 If you do not already have one, create a personal Makevars file as described at
 https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
@@ -105,40 +120,6 @@ cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
     file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
-
-Starting with R version 3.3.x, it is possible to download Rtools for Windows that uses g++ 4.9.x, which supports the C++11 standard. Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++. 
-
-Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher) then you need
-to execute the following once.  Depending on where Rtools is installed, you need to execute one of the following two commands.  If Rtools is installed in `c:\\Rtools`:
-```R
-cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-If Rtools is installed in `C:\RBuildTools...` then this command is (note that you may have to adjust if version numbers are nested, e.g 3.4 is installed under `C:\RBuildTools\3.4\...`):
-```R
-cat('Sys.setenv(BINPREF = "C:/RBuildTools/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-
-If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
-executing
-```R
-cat("\nCXXFLAGS += -flto -Wno-ignored-attributes -Wno-deprecated-declarations", 
-    file = M, sep = "\n", append = TRUE)
-```
-
-You can verify that your configuration is correct by executing
-```R
-cat(readLines(M), sep = "\n")
-```
-You can also open the file at the path given by
-```R
-cat(M)
-```
-in a text editor.
-
 
 # Installing RStan
 
