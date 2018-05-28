@@ -50,7 +50,7 @@ if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 cat(
   "\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined -Wno-unknown-pragmas",
   "\nCC=clang",
-  "CXX=clang++ -arch x86_64 -ftemplate-depth-256"
+  "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
   file = MAKEVARS, 
   sep = "\n", 
   append = TRUE
