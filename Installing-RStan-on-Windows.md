@@ -87,7 +87,7 @@ c:\Rtools\bin\make.exe
 
 ## Configuration
 
-If you use Rtools33 (or higher) then you need to execute the following once.  Depending on where Rtools is installed, you need to execute one of the following two commands.  If Rtools is installed in `c:\\Rtools`:
+If you use Rtools33 (or higher) then you need to execute the following once.  Depending on where Rtools is installed, you need to execute **one and only one** of the following two commands.  If Rtools is installed in `c:\\Rtools`:
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
