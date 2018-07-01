@@ -1,6 +1,6 @@
 This page contains instructions for installing RStan for **Windows users only**. 
-Mac and Linux users should consult the separate instructions at [Installing RStan on Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux). 
-
+Mac and Linux users should consult the separate instructions at [Installing RStan on Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux).
+If you are using Windows >= 10 but trying to install RStan inside Windows Subsystem for Linux (WSL), then you should instead use the aforementioned link / instructions for Linux.
 ---------
 
 Jump to:
