@@ -14,7 +14,7 @@ Jump to:
 
 ## R
 
-R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (plots based on ggplot2 will fail, etc.). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you have no excuse to not use the latest stable version of R, which is available from
+R version 3.4.0 or later is required, which is available from
 
 * http://www.r-project.org/ 
 
@@ -59,14 +59,13 @@ compiler included in Rtools to be used by R.
 to `c:\\Rtools` then you should see something like this:
 ```text
 > Sys.getenv('PATH')
-[1] "c:\\\\Rtools\\\\bin;c:\\\\Rtools\\\\gcc-4.6.3\\\\bin;...
+[1] "c:\\\\Rtools\\\\bin;...
 ```
-In the example output above, the first few are `c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin`.
 If Rtools is installed to `c:\\Rtools` (or in some cases `C:\RBuildTools...`) and these 
-two do no appear you should make sure you followed the instructions in the **Install Rtools** 
-section above. If you followed the instructions without success one option is to reinstall Rtools 
+do no appear you should make sure you followed the instructions in the **Install Rtools** 
+section above. If you followed the instructions without success one option is to remove and reinstall Rtools 
 and another option is to edit system `PATH` manually (or using some other tool). For simplicity, 
-we suggest reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
+we suggest removing and reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
 above) during the installation. 
 
 * Check that `g++` can be really called from R. For example, we 
@@ -87,7 +86,7 @@ c:\Rtools\bin\make.exe
 
 ## Configuration
 
-If you use Rtools33 (or higher) then you need to execute the following once.  Depending on where Rtools is installed, you need to execute **one and only one** of the following two commands.  If Rtools is installed in `c:\\Rtools`:
+You need to execute the following once.  Depending on where Rtools is installed, you need to execute **one and only one** of the following two commands.  If Rtools is installed in `c:\\Rtools`:
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
@@ -131,7 +130,6 @@ You can install RStan by following these steps in order:
 
 * Install the latest version of RStan and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
-# note: omit the 's' in 'https' if you cannot handle https downloads
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
 Make sure not to omit `dependencies=TRUE`. 
