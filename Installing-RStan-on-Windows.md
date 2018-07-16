@@ -73,13 +73,13 @@ can see the version of gcc in R as follows.
 ```
 > system('g++ -v')
 Using built-in specs.
-COLLECT_GCC=c:\Rtools\GCC-46~1.3\bin\G__~1.EXE
-COLLECT_LTO_WRAPPER=c:/rtools/gcc-46~1.3/bin/../libexec/gcc/i686-w64-mingw32/4.6.3/lto-wrapper.exe
-Target: i686-w64-mingw32
-Configured with: /data/gannet/ripley/Sources/mingw-test3/src/gcc/configure --host=i686-w64-mingw32 --build=x86_64-linux-gnu --target=i686-w64-mingw32 --with-sysroot=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --prefix=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --with-gmp=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpfr=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpc=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --disable-shared --enable-static --enable-targets=all --enable-languages=c,c++,fortran --enable-libgomp --enable-sjlj-exceptions --enable-fully-dynamic-string --disable-nls --disable-werror --enable-checking=release --disable-win32-registry --disable-rpath --disable-werror CFLAGS='-O2 -mtune=core2 -fomit-frame-pointer' LDFLAGS=
-Thread model: win32
-gcc version 4.6.3 20111208 (prerelease) (GCC)
-
+COLLECT_GCC=c:\RBUILD~1\3.4\mingw_64\bin\G__~1.EXE
+COLLECT_LTO_WRAPPER=c:/RBUILD~1/3.4/mingw_64/bin/../libexec/gcc/x86_64-w64-mingw32/4.9.3/lto-wrapper.exe
+Target: x86_64-w64-mingw32
+Configured with: 
+...
+Thread model: posix
+gcc version 4.9.3 (x86_64-posix-seh, Built by MinGW-W64 project) 
 > system('where make')
 c:\Rtools\bin\make.exe
 ```
