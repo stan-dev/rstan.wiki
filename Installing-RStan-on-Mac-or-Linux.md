@@ -10,7 +10,7 @@ If you already have recent R and RStudio installations (and are not using RStan 
 
 <details><summary><strong>R installation and version requirements</strong></summary>
 
-R version 3.0.2 or later is required, although RStan is known to not work in some respects for versions of R less than 3.2.0 (e.g., plots based on ggplot2 will fail). The minimal requirement of R version 3.0.2 or later is intended to allow RStan to mostly work on remote servers that may not be able to upgrade to a more recent version of R. RStan is barely tested on anything but the latest stable version of R and the develop version of R. If you have administrative rights to the computer you are using --- including especially anyone who may be participating in a conference workshop involving RStan --- you should absolutely be using the latest stable version of R, which is available from
+R version 3.4.0 or later is required, which is available from
 
 * http://www.r-project.org/ 
 
@@ -123,7 +123,6 @@ cat(readLines(MAKEVARS), sep = "\n")
 For Mac users RStan can be installed by running the following line in R:
 
 ```R
-# note: omit the 's' in 'https' if you cannot handle https downloads
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
 ```
 Make sure not to omit `dependencies=TRUE`.
