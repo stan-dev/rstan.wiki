@@ -62,7 +62,7 @@ to `c:\\Rtools` then you should see something like this:
 [1] "c:\\\\Rtools\\\\bin;...
 ```
 If Rtools is installed to `c:\\Rtools` (or in some cases `C:\RBuildTools...`) and these 
-do no appear you should make sure you followed the instructions in the **Install Rtools** 
+do not appear you should make sure you followed the instructions in the **Install Rtools** 
 section above. If you followed the instructions without success one option is to remove and reinstall Rtools 
 and another option is to edit system `PATH` manually (or using some other tool). For simplicity, 
 we suggest removing and reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
