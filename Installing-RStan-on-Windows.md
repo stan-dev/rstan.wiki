@@ -68,8 +68,7 @@ and another option is to edit system `PATH` manually (or using some other tool).
 we suggest removing and reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
 above) during the installation. 
 
-* Check that `g++` can be really called from R. For example, we 
-can see the version of gcc in R as follows. 
+* Check that `g++` can be called from R. For example, we can see the version of gcc in R as follows. 
 ```
 > system('g++ -v')
 Using built-in specs.
@@ -83,6 +82,7 @@ gcc version 4.9.3 (x86_64-posix-seh, Built by MinGW-W64 project)
 > system('where make')
 c:\Rtools\bin\make.exe
 ```
+If you do not see any output from the system call, remove and reinstall Rtools as above.
 
 ## Configuration
 
