@@ -104,7 +104,12 @@ cat('Sys.setenv(BINPREF = "C:/RBuildTools/3.4/mingw_$(WIN)/bin/")',
 This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is recommended to obtain maximum performance when using RStan. 
 
 If you do not already have one, create a personal Makevars file as described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
+https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation. Edit the Makevars file to include the following line:
+```
+CXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function
+```
+Be advised that setting the optimization level to 3 (CXXFLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+
 The code below should work to create or edit this file programmatically from R:
 
 ```R
@@ -117,11 +122,9 @@ if (!file.exists(M))
 cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function", 
     file = M, sep = "\n", append = TRUE)
 ```
-The Makevars file will now contain the line.
-```
-CXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function
-```
-Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+
+
+
 
 # Installing RStan
 
