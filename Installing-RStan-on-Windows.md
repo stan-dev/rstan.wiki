@@ -105,8 +105,7 @@ This subsection is optional in the sense that RStan should work without it. Neve
 
 If you do not already have one, create a personal Makevars file as described at
 https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation.
-The code below should work to specify this file programmatically from the R GUI, the terminal using command R, 
-using the recommended RStudio application:
+The code below should work to create or edit this file programmatically from R:
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
@@ -117,6 +116,10 @@ if (!file.exists(M))
   file.create(M)
 cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function", 
     file = M, sep = "\n", append = TRUE)
+```
+The Makevars file will now contain the line.
+```
+CXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
 
