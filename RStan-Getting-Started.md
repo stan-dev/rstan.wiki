@@ -43,8 +43,8 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
-We start by writing a Stan program for the model and saving it 
-in a new file `8schools.stan`.
+We start by writing a Stan program for the model and saving it in a new file 
+`8schools.stan`. Be sure to include a carriage return after the final closing brace.
 
 ```stan
 // saved as 8schools.stan
@@ -98,11 +98,11 @@ fitted result so we can use the following code to check out the results in `fit`
 as the log-posterior with name `lp__` (see the following example output).
 For more methods and details of class `stanfit`, see the help of class `stanfit`. 
 
-In particular, we can use `extract` function on `stanfit` objects to 
+In particular, we can use the `extract` function on `stanfit` objects to 
 obtain the samples. `extract` extracts samples from the stanfit
 object as a list of arrays for parameters of interest, or just an array. 
 In addition, S3 functions `as.array`, `as.matrix`, and `as.data.frame` are defined 
-for `stanfit` object (using `help("as.array.stanfit")` to check
+for `stanfit` objects (using `help("as.array.stanfit")` to check
 out the help document in R). 
 
 ```R
@@ -173,7 +173,7 @@ Then we can read the data from "8schools.rdump" as follows.
 schools_dat <- read_rdump('8schools.rdump')
 ```
 
-The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can omit the `data` argument and `stan` will search the calling environment for objects that have the same names as in the data block of 8schools.stan. That is, 
+The R dump file actually can be sourced into the global environment using function `source` in R. In this case, we can omit the `data` argument and `stan` will search the calling environment for objects that have the same names as in the data block of 8schools.stan. That is, 
 ```R
 source('8schools.rdump') 
 fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
