@@ -146,8 +146,8 @@ Make sure not to omit `dependencies=TRUE`.
 Sys.setenv(MAKEFLAGS = "-j4") 
 install.packages("rstan", type = "source")
 ```
-* **Restart** R after the installation and, before loading RStan, verify 
-that no objects created by an older version of RStan are (perhaps auto-)loaded into R 
+* **Restart** R after the installation but do not load the rstan package. Verify 
+that no objects created by an older version of RStan are (perhaps auto-)loaded into R .
 
 * Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
 ```R
