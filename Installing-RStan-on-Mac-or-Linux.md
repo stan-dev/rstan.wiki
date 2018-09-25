@@ -129,7 +129,7 @@ Make sure not to omit `dependencies=TRUE`.
 
 Linux users can pick one of two options:
 
-<details><summary><strong>Install RStan binary (Ubuntu)</strong></summary>
+<details><summary><strong>Install RStan binary (Debian or Ubuntu)</strong></summary>
 
 Ubuntu users can install a binary version of RStan with
 
@@ -139,6 +139,11 @@ sudo add-apt-repository -y "ppa:marutter/rrutter"
 sudo add-apt-repository -y "ppa:marutter/c2d4u"
 sudo apt-get update
 sudo apt-get install r-cran-rstan
+```
+
+Other Debian-based distributions may be able to do (as root)
+```
+apt-get install r-cran-rstan
 ```
 
 </details>
