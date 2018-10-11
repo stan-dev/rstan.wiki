@@ -23,8 +23,9 @@ The rest of this document assumes that you have already installed RStan by follo
 
 #### Loading the package
 
-The package name is **rstan** (all lowercase), so we can use `library("rstan")` to load the package. 
+The package name is **rstan** (all lowercase), so we can use `library("rstan")` to load the package, which for the moment requires you to specify that the C++14 standard should be used to compile Stan programs.
 ```R
+Sys.setenv(USE_CXX14 = 1)
 library("rstan") # observe startup messages
 ```
 As the startup message says, if you are using **rstan** locally on a multicore machine
