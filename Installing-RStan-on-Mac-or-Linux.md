@@ -48,9 +48,9 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined -Wno-unknown-pragmas",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined -Wno-unknown-pragmas",
   "\nCC=clang",
-  "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
+  "CXX14=clang++ -arch x86_64 -ftemplate-depth-256",
   file = MAKEVARS, 
   sep = "\n", 
   append = TRUE
@@ -87,7 +87,8 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
+  "CXX14 = g++", # could also you clang++ but your compiler may have a version number postfix
   file = MAKEVARS, 
   sep = "\n", 
   append = TRUE
@@ -98,14 +99,14 @@ Linux users can also use clang++, but if using g++ these extra instructions may 
 
 * For version 4.9 or higher of g++, in addition to the above commands, we recommend executing the following:
     ```R
-    cat("\nCXXFLAGS+=-flto -Wno-unused-local-typedefs", 
+    cat("\nCXX14FLAGS+=-flto -Wno-unused-local-typedefs", 
         file = MAKEVARS, sep = "\n", append = TRUE)
     ```
 
 * If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
 executing
     ```R
-    cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+    cat("\nCXX14FLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
         file = MAKEVARS, sep = "\n", append = TRUE)
     ```
 
