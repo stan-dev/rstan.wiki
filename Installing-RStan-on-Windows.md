@@ -112,11 +112,11 @@ M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) 
   file.create(M)
 cat("\nCXX14FLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
-    "CXX14 = g++",
+    "CXX14 = g++ -std=c++1y",
     file = M, sep = "\n", append = TRUE)
 ```
 
-Be advised that setting the optimization level to 3 (CXXFLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+Be advised that setting the optimization level to 3 (CXXFLAGS=-O3) and using the C++14 standard (-std=c++1y) may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
 
 # Installing RStan
 
