@@ -29,10 +29,10 @@ cat("\nR_VERSION := $(shell Rscript --vanilla -e 'cat(R.version[[7L]])')",
     file = M, sep = "\n", append = TRUE)
 ```
 
-Then do
+Then start the pre-release of R 3.6.0 and do
 ```
 install.packages("rstan", dependencies = TRUE)
 ```
-and use Stan as normal, including via packages such as **brms**.
+to use Stan as normal, including via packages such as **brms**.
 
 If you want to change your RStudio to use the 3.6.0 pre-release of R, open RStudio and go to Tools -> Global Options and then click on the Change button in the upper right and select [64 bit] C:\Program Files\R\R-testing . Then click through the OK buttons and restart RStudio. You would follow a similar process to switch back to a previous version of R.
