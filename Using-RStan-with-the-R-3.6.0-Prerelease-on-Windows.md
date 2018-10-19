@@ -22,7 +22,10 @@ if (!file.exists(M))
   file.create(M)
 cat("\nR_VERSION := $(shell Rscript --vanilla -e 'cat(R.version[[7L]])')",
     "ifeq ($(shell expr $(R_VERSION) \\>= 6.0), 1)",
-    "\tCXX14 = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -std=c++14",
+    "\tCC    = C:\\\\rtools40\\\\mingw64\\\\bin\\\\gcc -m$(WIN)",
+    "\tCXX   = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -m$(WIN)",
+    "\tCXX11 = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -m$(WIN)",
+    "\tCXX14 = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -m$(WIN)",
     "\tCXX14FLAGS = -O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs",
     "\tCXX14FLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations -Wno-attributes -march=native -mtune=native",
     "endif",
@@ -31,8 +34,20 @@ cat("\nR_VERSION := $(shell Rscript --vanilla -e 'cat(R.version[[7L]])')",
 
 Then start the pre-release of R 3.6.0 and do
 ```
-install.packages("rstan", dependencies = TRUE)
+Sys.setenv(MAKEFLAGS = parallel::detectCores())
+install.packages("rstan", dependencies = TRUE, INSTALL_opts="--no-multiarch")
 ```
-to use Stan as normal, including via packages such as **brms**.
-
+to use Stan as normal, including via packages such as **brms**. Installing **rstanarm** is a bit more involved because it depends on packages that rely on external libraries that have to be installed via _pacman_. To do so, first click on Start -> Rtools40 -> Rtools Bash to open a shell. Then in that shell, execute
+```
+pacman -Sy
+pacman -Sy mingw-w64-{i686,x86_64}-{curl,glpk,libxml2,nlopt}
+```
+and press Y to accept any prompts. Then, in R, execute
+```
+install.packages("remotes", dependencies = TRUE, INSTALL_opts="--no-multiarch")
+local_build_tools <- pkgbuild::with_build_tools
+remotes::install_github("r-windows/RCurl", INSTALL_opts="--no-multiarch")
+Sys.setenv(LIB_XML = "/mingw${WIN}")
+install.packages("rstanarm", dependencies = TRUE, INSTALL_opts="--no-multiarch")
+```
 If you want to change your RStudio to use the 3.6.0 pre-release of R, open RStudio and go to Tools -> Global Options and then click on the Change button in the upper right and select [64 bit] C:\Program Files\R\R-testing . Then click through the OK buttons and restart RStudio. You would follow a similar process to switch back to a previous version of R.
