@@ -46,6 +46,7 @@ and press Y to accept any prompts. Then, in R, execute
 ```
 install.packages("remotes", dependencies = TRUE, INSTALL_opts="--no-multiarch")
 local_build_tools <- pkgbuild::with_build_tools
+Sys.setenv(LOCAL_CPPFLAGS = "-I/mingw$(WIN)/include/libxml2")
 remotes::install_github("r-windows/RCurl", INSTALL_opts="--no-multiarch")
 Sys.setenv(LIB_XML = "/mingw${WIN}")
 install.packages("rstanarm", dependencies = TRUE, INSTALL_opts="--no-multiarch")
