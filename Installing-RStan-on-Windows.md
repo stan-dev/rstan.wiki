@@ -119,7 +119,7 @@ M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) 
   file.create(M)
 cat("\nCXX14FLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
-    "CXX14 = g++ -std=c++1y",
+    "CXX14 = $(BINPREF)g++ -m$(WIN) -std=c++1y",
     "CXX11FLAGS=-O3 -Wno-unused-variable -Wno-unused-function"
     file = M, sep = "\n", append = TRUE)
 ```
