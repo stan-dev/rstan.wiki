@@ -75,6 +75,8 @@ and you must __checkmark__ it
 mingw_32 or mingw_64 in it
 [[/screenshots/07-Path.png|Path]]
 
+Other programs may have added additional lines to your PATH that are unrelated to Rtools, which are fine as long as the directory containing Rtools is on the first line.
+
 7. Verify your selections and click Install. 
 
 You will have to wait a few minutes for it to finish.
