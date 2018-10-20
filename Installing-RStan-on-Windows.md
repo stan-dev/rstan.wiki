@@ -23,31 +23,19 @@ Follow the download link, then choose a mirror (we recommend https://cloud.r-pro
 
 #### RStudio
 
-Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/#Desktop) which has basic support for .stan file 
-types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio version >= 0.99.1259).
-
-* [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
+Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/download/preview/) version >= 1.2, which great support for Stan.
 
 ## Toolchain
 
-Rtools provides a toolchain for Windows that works well with R. It mainly includes GNU make, GNU gcc, and other utilities 
-commonly used on UNIX-ish platforms. 
+Rtools provides a toolchain for Windows that works well with R. It mainly includes GNU make, GNU gcc, and other utilities commonly used on UNIX-ish platforms.
 
 #### Download Rtools
 
-You can download Rtools from http://cran.r-project.org/bin/windows/Rtools/. Choose the most recent "frozen" version 
-that supports the version of R you have installed. If you have more than one version of R, 
-it is possible to have more than one version of Rtools, but you may have to adjust some
-environmental variables to compile a Stan program.
+Download Rtools35.exe from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of RTools installed, you should uninstall it first. If you have more than one version of R, it is possible to have more than one version of Rtools, but you may have to adjust some environmental variables to compile a Stan program.
 
-#### Install Rtools   
+#### Rtools Installer Steps
 
-When installing version of Rtools you downloaded, pay careful attention during the step where 
-you can edit the system `PATH`. As shown in the image below, check the box for this 
-option (you don't need to type anything, just check the box). This will allow the C++ 
-compiler included in Rtools to be used by R.
 
-![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
 
 #### Verify that Rtools can be used in R
 
