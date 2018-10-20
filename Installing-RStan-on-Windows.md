@@ -63,7 +63,7 @@ where `C:\path\to\your\Rtools` is whatever you selected in this step, as mention
 "Tools for building R packages from source"
 [[/screenshots/04-Options.png|Options]]
 
-5. Add rtools to system PATH. Initially this boxed will be _unchecked_ 
+5. Add rtools to system PATH. Initially this box will be _unchecked_ 
 [[/screenshots/05-Tasks.png|Tasks]] 
 
 and you must __checkmark__ it
