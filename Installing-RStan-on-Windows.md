@@ -109,7 +109,6 @@ If this returns anything other than 10, then go back to the previous section and
 ## Configuration
 
 The code below should work to create or edit a personal Makevars [file](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation) programmatically from R:
-
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) 
@@ -122,7 +121,6 @@ cat("\nCXX14FLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
     "CXX11FLAGS=-O3 -Wno-unused-variable -Wno-unused-function"
     file = M, sep = "\n", append = TRUE)
 ```
-
 Be advised that setting the optimization level to 3 (CXX1*FLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the default optimization level of 2.
 
 # Installing RStan
@@ -133,11 +131,17 @@ You can install RStan by following these steps in order:
 
 * Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
 
+* Uninstall any existing RStan by executing
+```R
+remove.packages("rstan")
+if (file.exists(".RData")) file.remove(".RData")
+```
+* Restart R
 * Install the latest version of RStan and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-Make sure not to omit `dependencies = TRUE`. 
+Make sure not to omit `dependencies = TRUE`. Otherwise, compiling Stan programs will not work. 
 
 * If all else fails you can try to install the **rstan** package from source via
 ```R
