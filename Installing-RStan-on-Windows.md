@@ -31,66 +31,63 @@ Rtools provides a toolchain for Windows that works well with R. It mainly includ
 
 #### Download Rtools
 
-Download Rtools35.exe from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of RTools installed, you should uninstall it first. If you have more than one version of R, it is possible to have more than one version of Rtools, but you may have to adjust some environmental variables to compile a Stan program.
+Download Rtools35.exe from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of Rtools installed, you should uninstall it first. If you have more than one version of R, it is possible to have more than one version of Rtools, but you may have to adjust some environmental variables to compile a Stan program.
 
 #### Rtools Installer Steps
 
+1. Choose a language. We recommend English because that is what the screenshots below are in
+[[/screenshots/01-Language.png|Language]]
+2. Scroll through this information, particularly if you are planning to install Rtools to a different directory 
+[[/screenshots/02-License.png|Information]]
+3. Choose a directory. We recommend accepting the default C:\Rtools (note capitalization)
+[[/screenshots/03-Directory.png|Directory]]
 
+If you do not accept the default C:\Rtools , then you must subsequently execute in R
+```R
+cat('Sys.setenv(BINPREF = "C:\path\to\your\Rtools\mingw_$(WIN)\bin\")',
+    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
+    sep = "\n", append = TRUE)
+```
+where `C:\path\to\your\Rtools` is whatever you selected in this step, as mentioned in Step 2 toward the end.
 
+4. Select option. We recommend accepting the default "Tools for building R packages from source"
+[[/screenshots/04-Options.png|Options]]
+5. Add rtools to system PATH. Initially this boxed will be _unchecked_ and you must __checkmark__ it
+[[/screenshots/05-Tasks.png|Tasks]] [[/screenshots/06-Checkmark.png|Checkmark]]
+6. Edit your PATH by deleting anything that refers to a directory with mingw_32 or mingw_64 in it
+[[/screenshots/07-Path.png|Path]]
+7. Verify your selections and click Install. You will have to wait a few minutes for it to finish.
+[[/screenshots/08-Install.png|Install]]
+ 
 #### Verify that Rtools can be used in R
 
 * Close your current R session.
 
 * Open a new R session.
 
-* Execute `Sys.getenv("PATH")` and check that Rtools is included in system `PATH`. If Rtools is installed 
-to `c:\\Rtools` then you should see something like this:
-```text
-> Sys.getenv('PATH')
-[1] "c:\\\\Rtools\\\\bin;...
+* Install the __pkgbuild__ R package if you do not already have it via
+```R
+install.packages("pkgbuild")
 ```
-If Rtools is installed to `c:\\Rtools` (or in some cases `C:\RBuildTools...`) and these 
-do not appear you should make sure you followed the instructions in the **Install Rtools** 
-section above. If you followed the instructions without success one option is to remove and reinstall Rtools 
-and another option is to edit system `PATH` manually (or using some other tool). For simplicity, 
-we suggest removing and reinstalling Rtools and make sure `PATH` is edited (by checking the box as described 
-above) during the installation. 
 
-* Check that `g++` can be called from R. For example, we can see the version of gcc in R as follows. 
+* Check that __pkgbuild__ believes your Rtools installation is correct
+```R
+pkgbuild::has_build_tools(debug = TRUE)
 ```
-> system('g++ -v')
-Using built-in specs.
-COLLECT_GCC=c:\RBUILD~1\3.4\mingw_64\bin\G__~1.EXE
-COLLECT_LTO_WRAPPER=c:/RBUILD~1/3.4/mingw_64/bin/../libexec/gcc/x86_64-w64-mingw32/4.9.3/lto-wrapper.exe
-Target: x86_64-w64-mingw32
-Configured with: 
-...
-Thread model: posix
-gcc version 4.9.3 (x86_64-posix-seh, Built by MinGW-W64 project) 
-> system('where make')
-c:\Rtools\bin\make.exe
+If this returns FALSE, then go back to the previous section and install Rtools correctly.
+
+* Verify that your toolchain works by executing the code below in R:
+```R
+fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
+	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
+' )
+fx( 2L, 5 ) # should be 10
 ```
-If you do not see any output from the system call, remove and reinstall Rtools as above.
+If this returns anything other than 10, then go back to the previous section and install Rtools correctly.
 
 ## Configuration
 
-You need to execute the following once.  Depending on where Rtools is installed, you need to execute **one and only one** of the following two commands.  If Rtools is installed in `c:\\Rtools`:
-```R
-cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-If Rtools is installed in `C:\RBuildTools...` then this command is (note that you may have to adjust if version numbers are nested, e.g 3.4 is installed under `C:\RBuildTools\3.4\...`):
-```R
-cat('Sys.setenv(BINPREF = "C:/RBuildTools/3.4/mingw_$(WIN)/bin/")',
-    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
-    sep = "\n", append = TRUE)
-```
-
-If you do not already have one, create a personal Makevars file as described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation. 
-
-The code below should work to create or edit this file programmatically from R:
+The code below should work to create or edit a personal Makevars [file](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation) programmatically from R:
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
@@ -101,10 +98,11 @@ if (!file.exists(M))
   file.create(M)
 cat("\nCXX14FLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
     "CXX14 = g++ -std=c++1y",
+    "CXX11FLAGS=-O3 -Wno-unused-variable -Wno-unused-function"
     file = M, sep = "\n", append = TRUE)
 ```
 
-Be advised that setting the optimization level to 3 (CXXFLAGS=-O3) and using the C++14 standard (-std=c++1y) may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+Be advised that setting the optimization level to 3 (CXX1*FLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the default optimization level of 2.
 
 # Installing RStan
 
@@ -116,25 +114,15 @@ You can install RStan by following these steps in order:
 
 * Install the latest version of RStan and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
-install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies=TRUE)
+install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-Make sure not to omit `dependencies=TRUE`. 
+Make sure not to omit `dependencies = TRUE`. 
 
 * If all else fails you can try to install the **rstan** package from source via
 ```R
 # note: replace the '4' with the number of cores you want to devote to the build
 Sys.setenv(MAKEFLAGS = "-j4") 
 install.packages("rstan", type = "source")
-```
-* **Restart** R after the installation but do not load the rstan package. Verify 
-that no objects created by an older version of RStan are (perhaps auto-)loaded into R .
-
-* Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
-```R
-fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
-	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
-' )
-fx( 2L, 5 ) # should be 10
 ```
 
 * Proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
