@@ -21,11 +21,7 @@ The Linux and Mac versions should install and work with the default configuratio
 
 <details><summary>RStudio (recommended)</summary>
 
-Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/#Desktop) which has basic support for .stan file 
-types and syntax highlighting for Stan 2.10.0 and higher (if using RStudio version >= 0.99.1259).
-
-* [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
-
+Although it is not required, for most users we strongly recommend installing [RStudio](https://www.rstudio.com/products/rstudio/download/preview/) version >= 1.2, which has great support for Stan.
 </details>
 
 ### Prerequisite:  C++ toolchain and configuration
@@ -48,7 +44,7 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined -Wno-unknown-pragmas",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-unknown-pragmas",
   "\nCC=clang",
   "CXX14=clang++ -arch x86_64 -ftemplate-depth-256",
   file = MAKEVARS, 
@@ -72,7 +68,6 @@ Notes:
 #### Toolchain
 
 For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++. 
-The package libssl-dev (up to version 1.0; version 1.1 brakes package PKI) is required as well.
 
 #### Config
 
@@ -87,7 +82,7 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-macro-redefined",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function",
   "CXX14 = g++", # could also you clang++ but your compiler may have a version number postfix
   file = MAKEVARS, 
   sep = "\n", 
@@ -97,16 +92,9 @@ cat(
 
 Linux users can also use clang++, but if using g++ these extra instructions may apply:
 
-* For version 4.9 or higher of g++, in addition to the above commands, we recommend executing the following:
+* If using g++, in addition to the above commands, we recommend executing the following:
     ```R
-    cat("\nCXX14FLAGS+=-flto -Wno-unused-local-typedefs", 
-        file = MAKEVARS, sep = "\n", append = TRUE)
-    ```
-
-* If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
-executing
-    ```R
-    cat("\nCXX14FLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+    cat("\nCXX14FLAGS+=-flto -Wno-unused-local-typedefs -Wno-ignored-attributes -Wno-deprecated-declarations", 
         file = MAKEVARS, sep = "\n", append = TRUE)
     ```
 
@@ -118,6 +106,27 @@ cat(readLines(MAKEVARS), sep = "\n")
 
 </details>
 
+### Checking your toolchain
+
+1. Start R and install the __pkgbuild__ package if you do not already have it
+```R
+install.packages("pkgbuild")
+```
+and check that __pkgbuild__ believes your toolchain is working
+```R
+pkgbuild::has_build_tools(debug = TRUE)
+```
+If this returns FALSE, then go back to the previous section and install a toolchain correctly.
+
+2. Verify that your toolchain works by executing the code below in R:
+```R
+fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
+	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
+' )
+
+fx( 2L, 5 ) # should be 10
+```
+If this returns anything other than 10, then go back to the previous section and install a toolchain correctly.
 
 ### Installing RStan
 
@@ -163,35 +172,14 @@ Sys.setenv(MAKEFLAGS = "-j4")
 Compile the downloaded source locally:
 
 ```R
-install.packages("rstan", type = "source")
-```
-
-Should you use a non-standard compiler for your system (e.g. gcc6 on Mac which defaults to clang), then you need to install RStan **and** Rcpp from source with
-
-```R
 install.packages(c("Rcpp", "rstan"), type = "source")
 ```
+
 
 Should building from source still fail try building as superuser, i.e., 
 by invoking `sudo R` and repeating the commands above.
 </details>
 
-
-### Checking your installation
-
-1. **Restart** R after the installation and, before loading RStan, verify 
-that no objects created by an older version of RStan are (perhaps auto-)loaded into R.
-
-2. Verify that your toolchain works by executing the code below in R and checking that it returns the value `10`:
-
-```R
-fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
-	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
-' )
-
-fx( 2L, 5 ) # should be 10
-```
-
-3. Proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
+Then proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
 
 If you run into an error during installation please visit the [Stan Forums](http://discourse.mc-stan.org/).
