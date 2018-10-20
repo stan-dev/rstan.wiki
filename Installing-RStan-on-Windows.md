@@ -65,7 +65,9 @@ where `C:\path\to\your\Rtools` is whatever you selected in this step, as mention
 
 5. Add rtools to system PATH. Initially this boxed will be _unchecked_ 
 [[/screenshots/05-Tasks.png|Tasks]] 
+
 and you must __checkmark__ it
+
 [[/screenshots/06-Checkmark.png|Checkmark]]
 
 6. Edit your PATH by deleting anything that refers to a directory with 
