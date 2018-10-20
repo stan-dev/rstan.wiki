@@ -35,11 +35,14 @@ Download Rtools35.exe from http://cran.r-project.org/bin/windows/Rtools/. If you
 
 #### Rtools Installer Steps
 
-1. Choose a language. We recommend English because that is what the screenshots below are in
+1. Choose a language. 
+We recommend English because that is what the screenshots below are in
 [[/screenshots/01-Language.png|Language]]
-2. Scroll through this information, particularly if you are planning to install Rtools to a different directory 
+2. Scroll through this information, 
+particularly if you are planning to install Rtools to a different directory 
 [[/screenshots/02-License.png|Information]]
-3. Choose a directory. We recommend accepting the default C:\Rtools (note capitalization)
+3. Choose a directory. 
+We recommend accepting the default C:\Rtools (note capitalization)
 [[/screenshots/03-Directory.png|Directory]]
 
 If you do not accept the default C:\Rtools , then you must subsequently execute in R
@@ -50,13 +53,18 @@ cat('Sys.setenv(BINPREF = "C:\path\to\your\Rtools\mingw_$(WIN)\bin\")',
 ```
 where `C:\path\to\your\Rtools` is whatever you selected in this step, as mentioned in Step 2 toward the end.
 
-4. Select option. We recommend accepting the default "Tools for building R packages from source"
+4. Select option. We recommend accepting the default 
+"Tools for building R packages from source"
 [[/screenshots/04-Options.png|Options]]
-5. Add rtools to system PATH. Initially this boxed will be _unchecked_ and you must __checkmark__ it
-[[/screenshots/05-Tasks.png|Tasks]] [[/screenshots/06-Checkmark.png|Checkmark]]
-6. Edit your PATH by deleting anything that refers to a directory with mingw_32 or mingw_64 in it
+5. Add rtools to system PATH. Initially this boxed will be _unchecked_ 
+[[/screenshots/05-Tasks.png|Tasks]] 
+and you must __checkmark__ it
+[[/screenshots/06-Checkmark.png|Checkmark]]
+6. Edit your PATH by deleting anything that refers to a directory with 
+mingw_32 or mingw_64 in it
 [[/screenshots/07-Path.png|Path]]
-7. Verify your selections and click Install. You will have to wait a few minutes for it to finish.
+7. Verify your selections and click Install. 
+You will have to wait a few minutes for it to finish.
 [[/screenshots/08-Install.png|Install]]
  
 #### Verify that Rtools can be used in R
