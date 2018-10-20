@@ -43,7 +43,7 @@ We recommend English because that is what the screenshots below are in
 2. Scroll through this information, 
 
 particularly if you are planning to install Rtools to a different directory 
-[[/screenshots/02-License.png|Information]]
+[[/screenshots/02-Information.png|Information]]
 
 3. Choose a directory. 
 
