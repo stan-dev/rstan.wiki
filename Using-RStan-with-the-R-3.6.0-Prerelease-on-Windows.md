@@ -35,7 +35,8 @@ cat("\nR_VERSION := $(shell Rscript --vanilla -e 'cat(R.version[[7L]])')",
 Then start the pre-release of R 3.6.0 and do
 ```
 Sys.setenv(MAKEFLAGS = parallel::detectCores())
-install.packages("rstan", dependencies = TRUE, INSTALL_opts="--no-multiarch")
+install.packages(c("Rcpp", "RcppEigen", "BH", "StanHeaders", "rstan"), 
+                 INSTALL_opts = "--no-multiarch")
 ```
 to use Stan as normal, including via packages such as **brms**. Installing **rstanarm** is a bit more involved because it depends on packages that rely on external libraries that have to be installed via _pacman_. To do so, first click on Start -> Rtools40 -> Rtools Bash to open a shell. Then in that shell, execute
 ```
