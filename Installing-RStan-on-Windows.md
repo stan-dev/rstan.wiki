@@ -52,7 +52,7 @@ We recommend accepting the default C:\Rtools (note capitalization)
 
 If you do not accept the default C:\Rtools , then you must subsequently execute in R
 ```R
-cat('Sys.setenv(BINPREF = "C:\path\to\your\Rtools\mingw_$(WIN)\bin\")',
+cat('Sys.setenv(BINPREF = "C:/path/to/your/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
     sep = "\n", append = TRUE)
 ```
