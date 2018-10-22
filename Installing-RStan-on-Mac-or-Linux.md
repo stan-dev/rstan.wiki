@@ -82,7 +82,7 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function -std=c++11",
   "CXX14 = g++", # could also you clang++ but your compiler may have a version number postfix
   file = MAKEVARS, 
   sep = "\n", 
