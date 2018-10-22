@@ -44,7 +44,7 @@ MAKEVARS <- file.path(dotR, "Makevars")
 if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
-  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-unknown-pragmas",
+  "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-unknown-pragmas -std=c++11",
   "\nCC=clang",
   "CXX14=clang++ -arch x86_64 -ftemplate-depth-256",
   file = MAKEVARS, 
