@@ -115,7 +115,7 @@ The code below should work to create or edit a personal Makevars [file](https://
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) 
   dir.create(dotR)
-M <- file.path(dotR, "Makevars")
+M <- file.path(dotR, "Makevars.win")
 if (!file.exists(M)) 
   file.create(M)
 cat("\nCXX14FLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
