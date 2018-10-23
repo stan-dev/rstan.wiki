@@ -27,7 +27,8 @@ cat("\nR_VERSION := $(shell Rscript --vanilla -e 'cat(R.version[[7L]])')",
     "\tCXX11 = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -m$(WIN)",
     "\tCXX14 = C:\\\\rtools40\\\\mingw64\\\\bin\\\\g++ -m$(WIN)",
     "\tCXX14FLAGS = -O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs",
-    "\tCXX14FLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations -Wno-attributes -march=native -mtune=native",
+    "\tCXX14FLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations -Wno-attributes 
+    "\tCXX14FLAGS += -march=native -mtune=native -DSTAN_THREADS",
     "endif",
     file = M, sep = "\n", append = TRUE)
 ```
