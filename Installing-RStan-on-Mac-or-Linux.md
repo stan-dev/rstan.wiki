@@ -45,8 +45,10 @@ if (!file.exists(MAKEVARS)) file.create(MAKEVARS)
 
 cat(
   "\nCXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function  -Wno-unknown-pragmas",
-  "\nCC=clang",
+  "CC=clang",
   "CXX14=clang++ -arch x86_64 -ftemplate-depth-256",
+  if (!file.exists("/usr/include/stdlib.h"))
+    "CPPFLAGS = -isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include",
   file = MAKEVARS, 
   sep = "\n", 
   append = TRUE
