@@ -120,7 +120,7 @@ pkgbuild::has_build_tools(debug = TRUE)
 ```
 If this returns FALSE, then go back to the previous section and install a toolchain correctly.
 
-2. Verify that your toolchain works by executing the code below in R:
+2. Verify that your toolchain works. If the `inline` package is not installed yet, install it with `install.packages("inline")`. Then executing the code below in R:
 ```R
 fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
 	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
