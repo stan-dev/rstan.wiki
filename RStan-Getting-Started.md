@@ -33,7 +33,7 @@ Otherwise,
 * If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
 * If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Open that link in a web browser.
 * If you use a Mac, a link will appear but do not click on it. Instead go here.
-* If you use Linux, then go here.
+* If you use Linux (including Windows Subsystem for Linux), then go here.
 
 If you follow the above instructions but are not successful you can get help from the [Stan Discourse Forum](http://discourse.mc-stan.org/) but be sure to tell us what your operating system is, whether you use RStudio, and what is the output when you try the above.
 
