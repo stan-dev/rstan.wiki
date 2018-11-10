@@ -13,19 +13,19 @@ For more information about this effort, see Part III of https://jeroen.github.io
 
 Start the pre-release of R 3.6.0 and do
 ```
-Sys.setenv(MAKEFLAGS = parallel::detectCores())
+Sys.setenv(MAKEFLAGS = paste0("-j", parallel::detectCores()))
 install.packages("remotes", INSTALL_opts = "--no-multiarch")
 remotes::install_github("r-lib/pkgbuild", ref = "bde0758", INSTALL_opts = "--no-multiarch")
+cat("CXX14 = g++ -std=gnu++14 -m$(WIN) -O3", file = "~/.R/Makevars.win", sep = "\n", append = TRUE)
 install.packages("rstan", INSTALL_opts = "--no-multiarch")
 ```
-to use Stan as normal, including via packages such as **brms**. Installing **rstanarm** is a bit more involved because it depends on packages that rely on external libraries that have to be installed via _pacman_. To do so, first click on Start -> Rtools40 -> Rtools Bash to open a shell. Then in that shell, execute
+to use Stan as normal, including via packages such as **brms**. Installing **rstanarm** is a bit more involved because it depends on packages that rely on external libraries that have to be installed via _pacman_. To do so, first click on Start -> Rtools40 (beta X) -> Rtools Bash to open a shell. Then in that shell, execute
 ```
 pacman -Sy
 pacman -S mingw-w64-{i686,x86_64}-{curl,glpk,libxml2,nlopt}
 ```
 and press Y to accept any prompts. Then, in R, execute
 ```
-local_build_tools <- pkgbuild::with_build_tools
 Sys.setenv(LOCAL_CPPFLAGS = "-I/mingw$(WIN)/include/libxml2")
 remotes::install_github("r-windows/RCurl", INSTALL_opts="--no-multiarch")
 Sys.setenv(LIB_XML = "/mingw${WIN}")
