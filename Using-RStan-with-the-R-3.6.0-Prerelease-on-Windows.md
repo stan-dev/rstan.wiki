@@ -16,7 +16,8 @@ Start the pre-release of R 3.6.0 and do
 Sys.setenv(MAKEFLAGS = paste0("-j", parallel::detectCores()))
 install.packages("remotes", INSTALL_opts = "--no-multiarch")
 remotes::install_github("r-lib/pkgbuild", ref = "bde0758", INSTALL_opts = "--no-multiarch")
-cat("CXX14 = g++ -std=gnu++14 -m$(WIN) -O3", file = "~/.R/Makevars.win", sep = "\n", append = TRUE)
+dir.create("~/.R", showWarnings = FALSE)
+cat("CXX14 = g++ -std=gnu++14 -m$(WIN) -O3", file = "~/.R/Makevars.win", append = TRUE)
 install.packages("rstan", INSTALL_opts = "--no-multiarch")
 ```
 to use Stan as normal, including via packages such as **brms**. Installing **rstanarm** is a bit more involved because it depends on packages that rely on external libraries that have to be installed via _pacman_. To do so, first click on Start -> Rtools40 (beta X) -> Rtools Bash to open a shell. Then in that shell, execute
