@@ -1,42 +1,90 @@
-RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website:
+RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website at http://mc-stan.org/
 
-  * [mc-stan.org](http://mc-stan.org/)
+### Latest Version: _2.18.2_  &nbsp; <small>(09 Nov 2018)</small>
 
-### Latest Version: _2.17.4_  &nbsp; <small>(01 Oct 2018)</small>
+Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. If necessary you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
-Almost all install instructions below are for the aforementioned version of RStan.
+In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com/products/rstudio/download/preview/) version 1.2.x or later because it has great support for Stan.
 
-### Installation
+### Installation of RStan
 
-To install RStan follow the link to the instructions for your platform:
+To be on the safe side, it is sometimes necessary to remove any existing RStan via
+```R
+remove.packages("rstan")
+if (file.exists(".RData")) file.remove(".RData")
+```
+Then, restart R.
 
-  * [Mac or Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
-  * [Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
+In most cases, you can simply type (exactly like this)
+```R
+install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
+```
+However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go here.
 
-If you follow the installation instructions but installation is not successful you can get help on the Stan users mailing list: 
+### Checking the C++ Toolchain
 
-  * [Stan Discourse Forum](http://discourse.mc-stan.org/)
+In RStudio (preferably) or otherwise in R, execute once
+```R
+pkgbuild::has_build_tools(debug = TRUE)
+```
+to check your C++ toolchain using the pkgbuild package that gets installed when you install RStan. If this line ultimately returns `TRUE`, then your C++ toolchain is properly installed and you can jump to the next section.
+
+Otherwise,
+* If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
+* If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Open that link in a web browser.
+* If you use a Mac, a link will appear but do not click on it. Instead go here.
+* If you use Linux, then go here.
+
+If you follow the above instructions but are not successful you can get help from the [Stan Discourse Forum](http://discourse.mc-stan.org/) but be sure to tell us what your operating system is, whether you use RStudio, and what is the output when you try the above.
+
+### Configuration of the C++ Toolchain
+
+This step is optional, but it can result in compiled Stan programs that execute much faster than they otherwise would. Simply paste the following into R once
+
+```R
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!file.exists(dotR)) dir.create(dotR)
+M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
+if (!file.exists(M)) file.create(M)
+cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
+    if( grepl("^darwin", R.version$os)) 
+      "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256",
+    if (.Platform$OS.type == "windows")
+      "CXX11FLAGS=-O3 -march=native -mtune=native",
+    file = M, sep = "\n", append = TRUE)
+```
+However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in rare cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. If you ever need to change anything with your C++ toolchain configuration, you can execute
+```R
+M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
+file.edit(M)
+```
 
 ### How to Use RStan
 
-The rest of this document assumes that you have already installed RStan by following the instructions at one of links above. 
+The rest of this document assumes that you have already installed RStan by following the instructions  above. 
 
 #### Loading the package
 
-The package name is **rstan** (all lowercase), so we can use `library("rstan")` to load the package, which for the moment requires you to specify that the C++14 standard should be used to compile Stan programs.
+The package name is **rstan** (all lowercase), so we start by executing
 ```R
-Sys.setenv(USE_CXX14 = 1)
 library("rstan") # observe startup messages
 ```
 As the startup message says, if you are using **rstan** locally on a multicore machine
 and have plenty of RAM to estimate your model in parallel, at this point execute
 ```R
-rstan_options(auto_write = TRUE)
 options(mc.cores = parallel::detectCores())
 ```
-These options respectively allow you to automatically save a bare version of a compiled
-Stan program to the hard disk so that it does not need to be recompiled and to execute
-multiple Markov chains in parallel.
+In addition, you should follow the second startup message that says to execute
+```R
+rstan_options(auto_write = TRUE)
+```
+which allows you to automatically save a bare version of a compiled Stan program to the hard disk so that it does not need to be recompiled (unless you change it).
+
+Finally, if you use Windows, there will be a third startup message saying to execute
+```R
+Sys.setenv(LOCAL_CPPFLAGS = '-march=native')
+```
+which is not necessary if you followed the C++ toolchain configuration advice in the previous section.
 
 #### Example 1: Eight Schools
 
@@ -44,36 +92,33 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
-We start by writing a Stan program for the model and saving it in a new file 
-`8schools.stan`. Be sure to include a carriage return after the final closing brace.
+We start by writing a Stan program for the model in a text file. If you are using RStudio version 1.2.x or greater, click on File -> New File -> Stan File . Otherwise, open your favorite text editor. Either way, paste in the following and save your work to a file called `8schools.stan` in R's working directory (which can be seen by executing `getwd()`)
 
 ```stan
 // saved as 8schools.stan
 data {
-  int<lower=0> J; // number of schools 
-  real y[J]; // estimated treatment effects
-  real<lower=0> sigma[J]; // s.e. of effect estimates 
+  int<lower=0> J;         // number of schools 
+  real y[J];              // estimated treatment effects
+  real<lower=0> sigma[J]; // standard error of effect estimates 
 }
 parameters {
-  real mu; 
-  real<lower=0> tau;
-  real eta[J];
+  real mu;                // population treatment effect
+  real<lower=0> tau;      // standard deviation in treatment effects
+  vector[J] eta[J];       // unscaled deviation from mu by school
 }
 transformed parameters {
-  real theta[J];
-  for (j in 1:J)
-    theta[j] = mu + tau * eta[j];
+  vector[J] theta = mu + tau * eta;        // school treatment effects
 }
 model {
-  target += normal_lpdf(eta | 0, 1);
-  target += normal_lpdf(y | theta, sigma);
+  target += normal_lpdf(eta | 0, 1);       // prior log-density
+  target += normal_lpdf(y | theta, sigma); // log-likelihood
 }
-```
 
-In this model, we let `theta` be transformed parameters of `mu` and `eta`
-instead of directly declaring `theta` as parameters. By parameterizing this
-way, the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). We can prepare the data 
-in R with: 
+```
+Be sure that your Stan programs ends in a blank line without any characters including spaces and comments.
+
+In this Stan program, we let `theta` be a transformation of `mu` and `eta`
+instead of directly declaring `theta` as parameters, which allows the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). We can prepare the data (which typically is a named list) in R with: 
 
 ```R
 schools_dat <- list(J = 8, 
@@ -83,14 +128,8 @@ schools_dat <- list(J = 8,
 And we can get a fit with the following R command. Note that the argument to `file = ` should point to where the file is on your file system unless you have put it in the working directory of R in which case the below will work. 
 ```R
 
-fit <- stan(file = '8schools.stan', data = schools_dat, 
-            iter = 1000, chains = 4)
+fit <- stan(file = '8schools.stan', data = schools_dat)
 ```
-
-We can also specify a Stan model using a character string by 
-using argument `model_code` of function `stan` instead. However,
-this is not recommended, as using a file allows you to use print
-statements and to dereference line numbers in error messages.
 
 The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
 `stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
@@ -122,64 +161,6 @@ a2 <- as.array(fit)
 m <- as.matrix(fit)
 d <- as.data.frame(fit)
 ```
-
-```text
-> print(fit, digits = 1)
-Inference for Stan model: 8schools.
-4 chains, each with iter=1000; warmup=500; thin=1; 
-post-warmup draws per chain=500, total post-warmup draws=2000.
-
-          mean se_mean  sd  2.5%   25%   50%   75% 97.5% n_eff Rhat
-mu         8.2     0.2 5.4  -1.9   4.8   8.1  11.3  19.3   480    1
-tau        6.8     0.3 6.2   0.3   2.5   5.2   9.2  21.7   425    1
-eta[1]     0.4     0.0 1.0  -1.5  -0.3   0.4   1.0   2.2  2000    1
-eta[2]     0.0     0.0 0.8  -1.7  -0.6   0.0   0.5   1.7  2000    1
-eta[3]    -0.2     0.0 1.0  -2.1  -0.9  -0.2   0.4   1.7  2000    1
-eta[4]    -0.1     0.0 0.9  -1.8  -0.7  -0.1   0.5   1.7  2000    1
-eta[5]    -0.4     0.0 0.9  -2.1  -1.0  -0.4   0.2   1.4  2000    1
-eta[6]    -0.2     0.0 0.9  -1.9  -0.8  -0.2   0.4   1.5  1731    1
-eta[7]     0.3     0.0 0.9  -1.4  -0.2   0.4   0.9   2.0  1507    1
-eta[8]     0.0     0.0 0.9  -1.9  -0.6   0.0   0.7   1.8  1988    1
-theta[1]  11.5     0.3 8.8  -2.4   5.9  10.1  15.6  32.9   977    1
-theta[2]   7.8     0.1 6.2  -4.7   4.1   7.9  11.6  20.3  2000    1
-theta[3]   6.1     0.2 7.7 -11.2   2.1   6.4  10.5  20.2  2000    1
-theta[4]   7.6     0.1 6.5  -4.9   3.8   7.8  11.4  21.3  2000    1
-theta[5]   5.0     0.1 6.6  -9.3   1.2   5.6   9.3  16.7  2000    1
-theta[6]   6.2     0.2 6.7  -8.2   2.2   6.5  10.5  18.5  2000    1
-theta[7]  10.8     0.2 7.0  -1.3   6.1  10.1  15.1  26.8  2000    1
-theta[8]   8.7     0.2 8.2  -7.3   3.9   8.4  12.8  27.2  1446    1
-lp__     -39.5     0.1 2.6 -45.1 -41.2 -39.4 -37.7 -35.1   590    1
-
-Samples were drawn using NUTS(diag_e) at Fri May  5 10:41:43 2017.
-For each parameter, n_eff is a crude measure of effective sample size,
-and Rhat is the potential scale reduction factor on split chains (at 
-convergence, Rhat=1).
-```
-
-
-In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
-the data to be in an R dump file. In the case we have this file, **rstan** provides
-function `read_rdump` to read all the data into an R list.  For example, if we
-have a file named "8schools.rdump" that contains the following text in our
-working directory. 
-
-```R
-J <- 8
-y <- c(28,  8, -3,  7, -1,  1, 18, 12)
-sigma <- c(15, 10, 16, 11,  9, 11, 10, 18)
-```
-
-Then we can read the data from "8schools.rdump" as follows. 
-```R
-schools_dat <- read_rdump('8schools.rdump')
-```
-
-The R dump file actually can be sourced into the global environment using function `source` in R. In this case, we can omit the `data` argument and `stan` will search the calling environment for objects that have the same names as in the data block of 8schools.stan. That is, 
-```R
-source('8schools.rdump') 
-fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
-```
- 
 
 #### Example 2: Rats
 
@@ -218,7 +199,7 @@ x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
 T <- ncol(y)
-rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
+rats_fit <- stan('https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
 #### Example 3: Anything
@@ -236,14 +217,13 @@ For example, using `help(stan)` and `help("stanfit-class")` to check out the hel
 and S4 class `stanfit`.  
 And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
 
-In addition, the [Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)
+In addition, the [Stan User's Mailing list](http://discourse.mc-stan.org/)
 can be used to discuss the use of Stan, post examples or ask questions about (R)Stan. When help is needed,
 it is important to provide enough information such as the following:
-  * model code in Stan modeling language 
+  * properly formatted syntax in the Stan modeling language 
   * data 
   * necessary R code 
-  * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` function
-  * version of the C++ compiler, for example, using `g++ -v` to obtain this if `gcc` is used
+  * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` or `sampling` functions
   * information about R by using function `sessionInfo()` in R 
 
 ### References
