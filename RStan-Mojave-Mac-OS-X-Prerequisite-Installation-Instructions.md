@@ -1,0 +1,17 @@
+This page describes the prerequisite C++ toolchain installation procedure for RStan on the Mojave version Mac OS X. They should also work for pre-Mojave versions of Mac OS X, but in that case we instead recommend a different [installer](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration). Mojave seems to break a lot of things in different ways for different people, so if you run into trouble, ask on https://discourse.mc-stan.org/ .
+
+First,  determine if you already have Xcode installed
+
+* Type __command + space__ to open Spotlight.
+* In the upper right of your screen, where Spotlight opens, enter __xcode__ into the search box.
+* If Xcode does not pop up under "Applications" heading, you do not have Xcode installed.
+    * Open "App Store" application 
+    * Search for 'xcode', choose Xcode, and follow its steps to install Xcode (using all default options is fine for Stan).
+    * Open Xcode once to accept the license agreement (don't forget this step!!)
+* If Xcode does pop up under "Applications", make sure you have the latest version.
+    * Click __command + space__ to open Spotlight.
+    * Enter enter __app store__ into search box for Spotlight in upper right of your screen.
+    * Click on __App Store__ under Applications to open.
+    * In App Store, click on __Updates__ menu item (below blue downarrow).
+    * If Xcode has an update, click to install.
+    * Open Xcode once to accept the license agreement (don't forget this step!!)
