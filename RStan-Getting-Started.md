@@ -31,7 +31,7 @@ to check your C++ toolchain using the pkgbuild package that gets installed when 
 
 Otherwise,
 * If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
-* If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Open that link in a web browser.
+* If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Further information to [download and install rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) may be helpful, but you do NOT ordinarily need to continue to the section titled "Installing RStan from source".
 * If you use a Mac, a link will appear but do not click on it. Instead go here.
 * If you use Linux (including Windows Subsystem for Linux), then go here.
 
@@ -47,10 +47,9 @@ if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 if (!file.exists(M)) file.create(M)
 cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
-    if( grepl("^darwin", R.version$os)) 
-      "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256",
-    if (.Platform$OS.type == "windows")
-      "CXX11FLAGS=-O3 -march=native -mtune=native",
+    if( grepl("^darwin", R.version$os)) "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256" else 
+    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=native -mtune=native" else
+    "CXX14FLAGS += -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
 However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in rare cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. If you ever need to change anything with your C++ toolchain configuration, you can execute
