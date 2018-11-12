@@ -103,7 +103,7 @@ data {
 parameters {
   real mu;                // population treatment effect
   real<lower=0> tau;      // standard deviation in treatment effects
-  vector[J] eta[J];       // unscaled deviation from mu by school
+  vector[J] eta;          // unscaled deviation from mu by school
 }
 transformed parameters {
   vector[J] theta = mu + tau * eta;        // school treatment effects
