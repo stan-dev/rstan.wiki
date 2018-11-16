@@ -2,8 +2,6 @@
 
 <br>
 
-RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website at http://mc-stan.org/
-
 RStan  é a interface para a Stan no [R](http://www.r-project.org/). Para mais informações sobre a Stan e a sua linguagem de modelagem, visite o website em http://mc-stan.org/
 
 ### Versão mais recente: _2.18.2_  &nbsp; <small>(09 de Novembro 2018)</small>
@@ -14,7 +12,7 @@ Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstud
 
 ### Instalação do RStan
 
-Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema via
+Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema via [[usando?]]
 ```R
 remove.packages("rstan")
 if (file.exists(".RData")) file.remove(".RData")
@@ -25,19 +23,20 @@ Na maioria dos casos você pode simplesmente digitar (exatamente dessa forma)
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go here.
 
-No entanto, se você usa o Linux, se `getOption("pkgType")` está configurado para `"source"` ou se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir da fonte ("from source"), vá [aqui]().
+No entanto, se você usa o Linux, se `getOption("pkgType")` está configurado para `"source"` ou se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir da fonte ("from source"), vá  até a página correspondente para cada plataforma: [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac) ou [Linux](Installing-RStan-on-Linux).
 
-### Checking the C++ Toolchain
 
-In RStudio (preferably) or otherwise in R, execute once
+### Conferindo [[checando?não gosto, estrangeirismo, but whatever]] o conjunto ("toolchain") de ferramentas C++.
+
+No RStudio (preferencialmente) ou no R, execute uma vez
 ```R
 pkgbuild::has_build_tools(debug = TRUE)
 ```
-to check your C++ toolchain using the pkgbuild package that gets installed when you install RStan. If this line ultimately returns `TRUE`, then your C++ toolchain is properly installed and you can jump to the next section.
+para se certificar que o seu conjunto de ferramentas C++ (_toolchain_) está usando o pacote **pkgbuild** que é instalado junto com o Rstan.
+Se essa linha de código retorna `TRUE`, então sua _toolchain_ está instalada corretamente e você pode pular para a próxima seção.
 
-Otherwise,
+Caso contrário,
 * If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
 * If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Further information to [download and install rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) may be helpful, but you do NOT ordinarily need to continue to the section titled "Installing RStan from source".
 * If you use a Mac, a link will appear but do not click on it. Instead go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
