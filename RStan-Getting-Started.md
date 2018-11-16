@@ -19,7 +19,7 @@ In most cases, you can simply type (exactly like this)
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go here.
+However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go to the corresponding page for [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac), or [Linux](Installing-RStan-on-Linux).
 
 ### Checking the C++ Toolchain
 
