@@ -45,9 +45,11 @@ Caso contrário,
 
 Se você seguir as instruções acima mas não obtiver sucesso, pode obter ajuda no [Forum da Stan no Discourse](http://discourse.mc-stan.org/) mas por favor se certifique de nos dizer qual o seu sistema operacional, se você utiliza o RStudio e qual o _output_ quando você tenta as instruções acima. 
 
-### Configuration of the C++ Toolchain
+### Configuração do conjunto de ferramentas (_toolchain_) C++ 
 
 This step is optional, but it can result in compiled Stan programs that execute much faster than they otherwise would. Simply paste the following into R once
+
+Esse passo é opcional, mas pode resultar em programas Stan compilados que rodam muito mas rápido do que rodariam de outra forma. Simplesmente cole o código abaixo no R
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
@@ -60,7 +62,7 @@ cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
     "CXX14FLAGS += -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
-However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in rare cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. If you ever need to change anything with your C++ toolchain configuration, you can execute
+No entanto, esteja ciente que mudar o nível de otimização para `O3` pode causar problemas para outros pacotes além do RStan e que, em casos raros, especificar `-march=native -mtune=native` pode fazer com que programas Stan não funcionem. Se vocẽ alguma vez precisar mudar as configurações da sua _toolchain_ C++, pode executar
 ```R
 M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 file.edit(M)
