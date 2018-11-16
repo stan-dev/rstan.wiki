@@ -39,15 +39,12 @@ Se essa linha de código retorna `TRUE`, então sua _toolchain_ está instalada 
 Caso contrário,
 * Se você utiliza Windows e RStudio (recomendado), uma janela  _pop-up_ vai aparecer perguntando se você deseja instalar o Rtools. Clique em Yes/Sim e espere a instalação terminar.
 * Se você utiliza Windows mas não o RStudio, uma menssagem aparecerá no console do R lhe dizendo para instalar o Rtools. Mais informações sobre [baixar e instalar rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) pode ser úteis, mas você normalmente NÃO precisa ir para a seção intitulada "Instalando o RStan a partir da fonte".
-* If you use a Mac, a link will appear but do not click on it. Instead go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
 * Se você utiliza Mac, um link irá aparecer, mas não clique nele. Em vez disso, vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
 * Se você utiliza Linux (incluindo o subsistema Windows para Linux), então vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
 
 Se você seguir as instruções acima mas não obtiver sucesso, pode obter ajuda no [Forum da Stan no Discourse](http://discourse.mc-stan.org/) mas por favor se certifique de nos dizer qual o seu sistema operacional, se você utiliza o RStudio e qual o _output_ quando você tenta as instruções acima. 
 
 ### Configuração do conjunto de ferramentas (_toolchain_) C++ 
-
-This step is optional, but it can result in compiled Stan programs that execute much faster than they otherwise would. Simply paste the following into R once
 
 Esse passo é opcional, mas pode resultar em programas Stan compilados que rodam muito mas rápido do que rodariam de outra forma. Simplesmente cole o código abaixo no R
 
@@ -68,34 +65,32 @@ M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", 
 file.edit(M)
 ```
 
-### How to Use RStan
+### Como utilizar o RStan
 
-The rest of this document assumes that you have already installed RStan by following the instructions  above. 
+O restante deste documento assume que você já instalou o Rstan seguindo as instruções acima.
 
-#### Loading the package
+#### Carregando o pacote
 
-The package name is **rstan** (all lowercase), so we start by executing
+O nome do pacote é **rstan** (minúsculas), então começaremos executando
 ```R
-library("rstan") # observe startup messages
+library("rstan") # observe as mensagens de inicialização
 ```
-As the startup message says, if you are using **rstan** locally on a multicore machine
-and have plenty of RAM to estimate your model in parallel, at this point execute
+Como diz a mensagem de inicialização, se você utiliza o **rstan** localmente numa máquina com múltiplos processadores e tem bastante memória RAM para estimar o seu modelo em paralelo, execute
 ```R
 options(mc.cores = parallel::detectCores())
 ```
-In addition, you should follow the second startup message that says to execute
+Além disso, você deve seguir a segunda mensagem de inicialização que pede que você execute
 ```R
 rstan_options(auto_write = TRUE)
 ```
-which allows you to automatically save a bare version of a compiled Stan program to the hard disk so that it does not need to be recompiled (unless you change it).
-
-Finally, if you use Windows, there will be a third startup message saying to execute
+que  permite que você salve uma versão compilada do seu programa Stan no disco rígido, de forma que este não precise ser compilado novamente (a menos que você o mude).
+Por último, se você utiliza Windows, haverá uma terceira mensagem de inicialização pedindo que execute
 ```R
 Sys.setenv(LOCAL_CPPFLAGS = '-march=native')
 ```
-which is not necessary if you followed the C++ toolchain configuration advice in the previous section.
+que não é necessário se você seguiu os conselhos sobre a _toolchain_ C++  na seção anterior.
 
-#### Example 1: Eight Schools
+#### Exemplo 1: Eight Schools
 
 This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
