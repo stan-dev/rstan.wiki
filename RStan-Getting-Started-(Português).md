@@ -10,24 +10,24 @@ RStan  é a interface para a Stan no [R](http://www.r-project.org/). Para mais i
 
 Quase todas as instruções de instalação abaixo são para a versão do RStan citada acima, que necessita que você tenha o R na versão 3.4.0 ou mais recente. Se necessário, você pode baixar a versão mais recente do R [aqui](https://cloud.r-project.org/bin/).
 
-In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com/products/rstudio/download/preview/) version 1.2.x or later because it has great support for Stan.
-
 Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstudio.com/products/rstudio/download/preview/), versão 1.2.x ou mais recente porque este tem ótimo suporte à Stan. 
 
-### Installation of RStan
+### Instalação do RStan
 
-To be on the safe side, it is sometimes necessary to remove any existing RStan via
+Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema via
 ```R
 remove.packages("rstan")
 if (file.exists(".RData")) file.remove(".RData")
 ```
-Then, restart R.
+Depois disso, reabra o R.
 
-In most cases, you can simply type (exactly like this)
+Na maioria dos casos você pode simplesmente digitar (exatamente dessa forma)
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go here.
+
+No entanto, se você usa o Linux, se `getOption("pkgType")` está configurado para `"source"` ou se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir da fonte ("from source"), vá [aqui]().
 
 ### Checking the C++ Toolchain
 
