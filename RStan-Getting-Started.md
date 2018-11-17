@@ -116,8 +116,8 @@ model {
 ```
 Be sure that your Stan programs ends in a blank line without any characters including spaces and comments.
 
-In this Stan program, we let `theta` be a transformation of `mu` and `eta`
-instead of directly declaring `theta` as parameters, which allows the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). We can prepare the data (which typically is a named list) in R with: 
+In this Stan program, we let `theta` be a transformation of `mu`, `eta`, and `tau`
+instead of declaring `theta` in the `parameters` block, which allows the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). We can prepare the data (which typically is a named list) in R with: 
 
 ```R
 schools_dat <- list(J = 8, 
