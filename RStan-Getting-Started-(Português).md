@@ -4,7 +4,7 @@
 
 RStan  é a interface para a Stan no [R](http://www.r-project.org/). Para mais informações sobre a Stan e a sua linguagem de modelagem, visite o website em http://mc-stan.org/
 
-### Versão mais recente: _2.18.2_  &nbsp; <small>(09 de Novembro 2018)</small>
+### Versão mais recente: _2.18.2_  &nbsp; <small>(09 de Novembro de 2018)</small>
 
 Quase todas as instruções de instalação abaixo são para a versão do RStan citada acima, que necessita que você tenha o R na versão 3.4.0 ou mais recente. Se necessário, você pode baixar a versão mais recente do R [aqui](https://cloud.r-project.org/bin/).
 
@@ -92,81 +92,76 @@ que não é necessário se você seguiu os conselhos sobre a _toolchain_ C++  na
 
 #### Exemplo 1: Eight Schools
 
-This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
-coaching effects from eight schools. For simplicity, we call this example
-"eight schools." 
+Esse é um exempĺo da seção 5.5 de Gelman _et al_ (2003), que estudam os efeitos de programas educacionais sobre a performance dos estudantes no _Scholastic Aptitude Test_ (SAT) em oito escolas. Chamaremos este exemplo de "eight schools". 
 
-We start by writing a Stan program for the model in a text file. If you are using RStudio version 1.2.x or greater, click on File -> New File -> Stan File . Otherwise, open your favorite text editor. Either way, paste in the following and save your work to a file called `8schools.stan` in R's working directory (which can be seen by executing `getwd()`)
+Começaremos escrevendo um programa Stan com o modelo num arquivo de texto. Se você está utilizando o RStudio na versão 1.2.x ou mais recente, clique em Arquivo -> Novo arquivo[[documento? não sei, não tenho uma instalação em PT para testar]] -> Arquivo Stan.
+Se não, abra seu editor de texto favorito.
+De qualquer forma, cole o código abaixo e salve seu trabalho em um arquivo chamado `8schools.stan` no diretório de trabalho [[é esse o nome em português no R?]] (que você pode ver executando `getwd()`).
 
 ```stan
 // saved as 8schools.stan
 data {
-  int<lower=0> J;         // number of schools 
-  real y[J];              // estimated treatment effects
-  real<lower=0> sigma[J]; // standard error of effect estimates 
+  int<lower=0> J;         // número de escolas 
+  real y[J];              // estimativas dos efeitos dos tratamentos
+  real<lower=0> sigma[J]; // erro padrão das estimativas
 }
 parameters {
-  real mu;                // population treatment effect
-  real<lower=0> tau;      // standard deviation in treatment effects
-  vector[J] eta;          // unscaled deviation from mu by school
+  real mu;                // efeito populacional do tratamento
+  real<lower=0> tau;      // desvio padrão dos efeitos do tratamento
+  vector[J] eta;          // desvio de mu por escola (não-normalizado)
 }
 transformed parameters {
-  vector[J] theta = mu + tau * eta;        // school treatment effects
+  vector[J] theta = mu + tau * eta;        // efeitos do tratamento por escola
 }
 model {
-  target += normal_lpdf(eta | 0, 1);       // prior log-density
-  target += normal_lpdf(y | theta, sigma); // log-likelihood
+  target += normal_lpdf(eta | 0, 1);       // log-densidade a priori
+  target += normal_lpdf(y | theta, sigma); // log-verossimilhança
 }
 
 ```
-Be sure that your Stan programs ends in a blank line without any characters including spaces and comments.
+Certifique-se de que seu programa Stan termina com uma linha em branco, sem nenhum caractere, incluindo espaços e comentários. 
 
-In this Stan program, we let `theta` be a transformation of `mu` and `eta`
-instead of directly declaring `theta` as parameters, which allows the sampler will run more efficiently ([see detailed explanation](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)). We can prepare the data (which typically is a named list) in R with: 
+Nesse programa Stan, nós vamos usar `theta` como a transformação [[transformada?]] de mu` e `eta` (no bloco `transformed parameters`) em vez de declarar `theta` diretamente no bloco `parameters`, que permite que o amostrador rode mais eficientemente ([ver explicação detalhada](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)).
+Podemos preparar os dados -- que geralmente são uma lista com nomes (_named list_) -- no R usando:
 
 ```R
 schools_dat <- list(J = 8, 
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
 ```
-And we can get a fit with the following R command. Note that the argument to `file = ` should point to where the file is on your file system unless you have put it in the working directory of R in which case the below will work. 
+E nós podemos obter um ajuste com o seguinte comando R. Note que o argumento  `file = ` deve apontar para onde o arquivo `8schools.stan` está no seu sistema, a menos que você tenha posto no diretório onde está o R, caso em que o comando abaixo deverá funcionar.
 ```R
 
 fit <- stan(file = '8schools.stan', data = schools_dat)
 ```
 
-The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
-`stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
-fitted result so we can use the following code to check out the results in `fit`. 
-`print` provides a summary for the parameter of the model as well
-as the log-posterior with name `lp__` (see the following example output).
-For more methods and details of class `stanfit`, see the help of class `stanfit`. 
+O objeto `fit`, retornado pela função `stan` é um [objeto S4](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) de classe `stanfit`.
+Métodos como `print`, `plot`, e `pairs` estão associados com o resultado ajustado de modo que podemos utilizar o código que se segue para avaliar os resultados em `fit`.
+O método `print` oferece um sumário do parâmetro do modelo e também da densidade log-posteriori sob o nome de `lp__` (ver o _output_ de exemplo que se segue).
+Para mais métodos e detalhes da classe `stanfit`, veha a ajuda da classe `stanfit`. 
 
-In particular, we can use the `extract` function on `stanfit` objects to 
-obtain the samples. `extract` extracts samples from the stanfit
-object as a list of arrays for parameters of interest, or just an array. 
-In addition, S3 functions `as.array`, `as.matrix`, and `as.data.frame` are defined 
-for `stanfit` objects (using `help("as.array.stanfit")` to check
-out the help document in R). 
+Em particular, podemos usar a função `extract` em objetos `stanfit` para obter as amostras.
+O metódo `extract` extrai as amostras de um objeto `stanfit` na forma de uma lista de _arrays_ para os parâmetros de interesse, ou apenas um _array_.
+Além disso, funções S3 `as.array`, `as.matrix`, e `as.data.frame` estão definidas para objetos  `stanfit` (utilize  `help("as.array.stanfit")` para olhar a documentação de ajuda no R).
 
 ```R
 print(fit)
 plot(fit)
 pairs(fit, pars = c("mu", "tau", "lp__"))
 
-la <- extract(fit, permuted = TRUE) # return a list of arrays 
+la <- extract(fit, permuted = TRUE) # retorna uma lista de arrays 
 mu <- la$mu 
 
-### return an array of three dimensions: iterations, chains, parameters 
+### retorna um array de três dimensôes: iterações, cadeias, paramêtros (iterations, chains, parameters)
 a <- extract(fit, permuted = FALSE) 
 
-### use S3 functions on stanfit objects
+### use funções S3 em objetos
 a2 <- as.array(fit)
 m <- as.matrix(fit)
 d <- as.data.frame(fit)
 ```
 
-#### Example 2: Rats
+#### Exemplo 2: Rats
 
 The Rats example is also a popular example. For example, we can find the
 [OpenBUGS](http://www.openbugs.net) version from
