@@ -1,18 +1,18 @@
-(Translation: Luiz Max Carvalho & Marco Inácio)
+(Translation: Luiz Max Carvalho; revision: Marco Inácio)
 
 <br>
 
-RStan  é a interface para a Stan no [R](http://www.r-project.org/). Para mais informações sobre a Stan e a sua linguagem de modelagem, visite o website em http://mc-stan.org/
+RStan é a interface para o Stan no [R](http://www.r-project.org/). Para mais informações sobre o Stan e a sua linguagem de modelagem, visite o website em http://mc-stan.org/
 
 ### Versão mais recente: _2.18.2_  &nbsp; <small>(09 de Novembro de 2018)</small>
 
 Quase todas as instruções de instalação abaixo são para a versão do RStan citada acima, que necessita que você tenha o R na versão 3.4.0 ou mais recente. Se necessário, você pode baixar a versão mais recente do R [aqui](https://cloud.r-project.org/bin/).
 
-Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstudio.com/products/rstudio/download/preview/), versão 1.2.x ou mais recente porque este tem ótimo suporte à Stan. 
+Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstudio.com/products/rstudio/download/preview/), versão 1.2.x ou mais recente dado que este tem ótimo suporte à Stan. 
 
 ### Instalação do RStan
 
-Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema via [[usando?]]
+Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema rodando
 ```R
 remove.packages("rstan")
 if (file.exists(".RData")) file.remove(".RData")
@@ -24,10 +24,10 @@ Na maioria dos casos você pode simplesmente digitar (exatamente dessa forma)
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 
-No entanto, se você usa o Linux, se `getOption("pkgType")` está configurado para `"source"` ou se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir da fonte ("from source"), vá  até a página correspondente para cada plataforma: [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac) ou [Linux](Installing-RStan-on-Linux).
+No entanto, se você usa o Linux, ou se `getOption("pkgType")` está configurado para `"source"`, ou ainda, se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir do código-fonte ("from source"), vá até a página correspondente para cada plataforma: [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac) ou [Linux](Installing-RStan-on-Linux).
 
 
-### Conferindo [[checando?não gosto, estrangeirismo, but whatever]] o conjunto de ferramentas ("toolchain") C++.
+### Conferindo o conjunto de ferramentas ("toolchain") C++.
 
 No RStudio (preferencialmente) ou no R, execute uma vez
 ```R
@@ -38,15 +38,15 @@ Se essa linha de código retorna `TRUE`, então sua _toolchain_ está instalada 
 
 Caso contrário,
 * Se você utiliza Windows e RStudio (recomendado), uma janela  _pop-up_ vai aparecer perguntando se você deseja instalar o Rtools. Clique em Yes/Sim e espere a instalação terminar.
-* Se você utiliza Windows mas não o RStudio, uma menssagem aparecerá no console do R lhe dizendo para instalar o Rtools. Mais informações sobre [baixar e instalar rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) pode ser úteis, mas você normalmente NÃO precisa ir para a seção intitulada "Instalando o RStan a partir da fonte".
+* Se você utiliza Windows mas não o RStudio, uma mensagem aparecerá no console do R dizendo-lhe para instalar o Rtools. Mais informações sobre [baixar e instalar rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) podem ser úteis, mas você normalmente NÃO precisa ir para a seção intitulada "Instalando o RStan a partir da fonte".
 * Se você utiliza Mac, um link irá aparecer, mas não clique nele. Em vez disso, vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
 * Se você utiliza Linux (incluindo o subsistema Windows para Linux), então vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
 
-Se você seguir as instruções acima mas não obtiver sucesso, pode obter ajuda no [Forum da Stan no Discourse](http://discourse.mc-stan.org/) mas por favor se certifique de nos dizer qual o seu sistema operacional, se você utiliza o RStudio e qual o _output_ quando você tenta as instruções acima. 
+Se você seguir as instruções acima mas não obtiver sucesso, pode obter ajuda no [Forum do Stan no Discourse](http://discourse.mc-stan.org/) mas por favor se certifique de mencionar qual o seu sistema operacional e também de informar se você está utilizando ou não o RStudio e qual o _output_ quando você tenta as instruções acima. 
 
 ### Configuração do conjunto de ferramentas (_toolchain_) C++ 
 
-Esse passo é opcional, mas pode resultar em programas Stan compilados que rodam muito mas rápido do que rodariam de outra forma. Simplesmente cole o código abaixo no R
+Esse passo é opcional, mas pode resultar em programas Stan compilados que rodam muito mais rápido do que rodariam de outra forma. Simplesmente cole o código abaixo no R
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
@@ -59,7 +59,7 @@ cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
     "CXX14FLAGS += -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
-No entanto, esteja ciente que mudar o nível de otimização para `O3` pode causar problemas para outros pacotes além do RStan e que, em casos raros, especificar `-march=native -mtune=native` pode fazer com que programas Stan não funcionem. Se vocẽ alguma vez precisar mudar as configurações da sua _toolchain_ C++, pode executar
+No entanto, esteja ciente que mudar o nível de otimização para `O3` pode causar problemas para outros pacotes além do RStan e que, em casos raros, especificar `-march=native -mtune=native` pode fazer com que programas Stan não funcionem. Caso você futuramente venha a mudar as configurações da sua _toolchain_ C++, execute
 ```R
 M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 file.edit(M)
@@ -88,15 +88,15 @@ Por último, se você utiliza Windows, haverá uma terceira mensagem de iniciali
 ```R
 Sys.setenv(LOCAL_CPPFLAGS = '-march=native')
 ```
-que não é necessário se você seguiu os conselhos sobre a _toolchain_ C++  na seção anterior.
+que não é necessário se você seguiu os conselhos sobre a _toolchain_ C++ na seção anterior.
 
 #### Exemplo 1: Eight Schools
 
-Esse é um exempĺo da seção 5.5 de Gelman _et al_ (2003), que estudam os efeitos de programas educacionais sobre a performance dos estudantes no _Scholastic Aptitude Test_ (SAT) em oito escolas. Chamaremos este exemplo de "eight schools". 
+Esse é um exemplo da seção 5.5 de Gelman _et al_ (2003), que estudam os efeitos de programas educacionais sobre a performance dos estudantes no _Scholastic Aptitude Test_ (SAT) em oito escolas. Chamaremos este exemplo de "eight schools". 
 
-Começaremos escrevendo um programa Stan com o modelo num arquivo de texto. Se você está utilizando o RStudio na versão 1.2.x ou mais recente, clique em Arquivo -> Novo arquivo[[documento? não sei, não tenho uma instalação em PT para testar]] -> Arquivo Stan.
+Começaremos escrevendo um programa Stan com o modelo num arquivo de texto. Se você está utilizando o RStudio na versão 1.2.x ou mais recente, clique em Arquivo -> Novo arquivo -> Arquivo Stan.
 Se não, abra seu editor de texto favorito.
-De qualquer forma, cole o código abaixo e salve seu trabalho em um arquivo chamado `8schools.stan` no diretório de trabalho [[é esse o nome em português no R?]] (que você pode ver executando `getwd()`).
+De qualquer forma, cole o código abaixo e salve seu trabalho em um arquivo chamado `8schools.stan` no diretório de trabalho (nota: você pode obter qual o diretório de trabalho atual rodando `getwd()`).
 
 ```stan
 // saved as 8schools.stan
@@ -121,7 +121,7 @@ model {
 ```
 Certifique-se de que seu programa Stan termina com uma linha em branco, sem nenhum caractere, incluindo espaços e comentários. 
 
-Nesse programa Stan, nós vamos usar `theta` como a transformação [[transformada?]] de `mu`, `eta` e `tau` (no bloco `transformed parameters`) em vez de declarar `theta` diretamente no bloco `parameters`, o que permite que o amostrador rode mais eficientemente ([ver explicação detalhada](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)).
+Nesse programa Stan, nós vamos usar `theta` como a "transformada" de `mu`, `eta` e `tau` (no bloco `transformed parameters`) em vez de declarar `theta` diretamente no bloco `parameters`, o que permite que o amostrador rode mais eficientemente ([veja aqui a explicação detalhada](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)).
 Podemos preparar os dados -- que geralmente são uma lista com nomes (_named list_) -- no R usando:
 
 ```R
@@ -138,11 +138,11 @@ fit <- stan(file = '8schools.stan', data = schools_dat)
 O objeto `fit`, retornado pela função `stan` é um [objeto S4](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) de classe `stanfit`.
 Métodos como `print`, `plot`, e `pairs` estão associados com o resultado ajustado de modo que podemos utilizar o código que se segue para avaliar os resultados em `fit`.
 O método `print` oferece um sumário do parâmetro do modelo e também da densidade log-posteriori sob o nome de `lp__` (ver o _output_ de exemplo que se segue).
-Para mais métodos e detalhes da classe `stanfit`, veha a ajuda da classe `stanfit`. 
+Para mais métodos e detalhes da classe `stanfit`, veja a ajuda da classe `stanfit`. 
 
 Em particular, podemos usar a função `extract` em objetos `stanfit` para obter as amostras.
-O metódo `extract` extrai as amostras de um objeto `stanfit` na forma de uma lista de _arrays_ para os parâmetros de interesse, ou apenas um _array_.
-Além disso, funções S3 `as.array`, `as.matrix`, e `as.data.frame` estão definidas para objetos  `stanfit` (utilize  `help("as.array.stanfit")` para olhar a documentação de ajuda no R).
+O método `extract` extrai as amostras de um objeto `stanfit` na forma de uma lista de _arrays_ para os parâmetros de interesse, ou apenas uma _array_.
+Além disso, as funções S3 `as.array`, `as.matrix`, e `as.data.frame` estão definidas para objetos  `stanfit` (utilize  `help("as.array.stanfit")` para olhar a documentação de ajuda no R).
 
 ```R
 print(fit)
@@ -152,7 +152,7 @@ pairs(fit, pars = c("mu", "tau", "lp__"))
 la <- extract(fit, permuted = TRUE) # retorna uma lista de arrays 
 mu <- la$mu 
 
-### retorna um array de três dimensôes: iterações, cadeias, paramêtros (iterations, chains, parameters)
+### retorna um array de três dimensões: iterações, cadeias, parâmetros (iterations, chains, parameters)
 a <- extract(fit, permuted = FALSE) 
 
 ### use funções S3 em objetos
@@ -163,7 +163,7 @@ d <- as.data.frame(fit)
 
 #### Exemplo 2: Rats
 
-O exemplo Rats também é popular. Por exemplo, podemos encontrar a versão [OpenBUGS](http://www.openbugs.net) neste [link](http://www.openbugs.net/Examples/Rats.html), que é originalmente  de Gelfand _et al_ (1990). 
+Outro exemplo popular é o "Rats". Podemos encontrar, por exemplo, a versão [OpenBUGS](http://www.openbugs.net) neste [link](http://www.openbugs.net/Examples/Rats.html), que é originalmente de Gelfand _et al_ (1990). 
 Os dados são sobre o crescimento semanal de 30 ratos por cinco semanas.
 Listamos os dados na tabela abaixo, em que que utilizamos `x` para denotar as datas em que os dados foram coletados. Podemos testar esse exemplo usando os dados em [rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt) e o código Stan para modelo  em [rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan).
 
@@ -196,14 +196,12 @@ rats_fit <- stan('https://raw.githubusercontent.com/stan-dev/example-models/mast
 ```
 
 #### Exemplo 3: Qualquer coisa
-
-You can run many of the BUGS examples and some others that we have created in Stan by executing
 Você pode rodar muitos dos exemplos do BUGS $-$ e outros que nós criamos $-$ no Stan executando 
 ```R
 model <- stan_demo()
 ```
-e escolhendo um modelo de exemplo a partir da lista que aparece. A primeira vez que você chamar `stan_demo()`, o programa irá lhe perguntar se você deseja baixar esses exemplos. Você deve escolher a opção 1 para por esses exemplos no diretório em que o **rstan** foi instalado  de modo que eles possam ser utilizados no futuro sem que você precise baixá-los novamente. 
-O objeto `model` acima é uma instância da classe `stanfit`, então você pode chamar `print`, `plot`, `pairs`, `extract`, etc. nele depois.
+e escolhendo um modelo de exemplo a partir da lista que aparece. A primeira vez que você chamar `stan_demo()`, o programa irá lhe perguntar se você deseja baixar esses exemplos. Você deve escolher a opção 1 para colocar esses exemplos no diretório em que o **rstan** foi instalado  de modo que eles possam ser utilizados no futuro sem que você precise baixá-los novamente. 
+O objeto `model` acima é uma instância da classe `stanfit`, então você pode chamar `print`, `plot`, `pairs`, `extract`, etc no mesmo posteriormente.
 
 ### Mais ajuda
 
@@ -213,7 +211,7 @@ Veja também <a href="http://mc-stan.org/documentation/">Stan's modeling languag
 
 Além disso, a [Lista de email dos usuários de Stan](http://discourse.mc-stan.org/) pode ser utilizada para discutir o uso da Stan, postar exemplos ou perguntar sobre a Stan ou o Rstan.
 Quando precisar de ajuda, é importante que você ofereça informação suficiente, por exemplo:
-  * sintaxe formatada apropriadamente na linguagem de modelagem Stan (utilize "```" para delimitar o seu código  
+  * sintaxe formatada apropriadamente na linguagem de modelagem Stan (utilize "```" para delimitar o seu código)  
   * dados
   * código R necessário 
   * Um _dump_ da mensagem de erro utilizando `verbose=TRUE` e `cores=1` quando chamar as funções `stan` ou `sampling`
