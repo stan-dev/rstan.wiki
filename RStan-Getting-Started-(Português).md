@@ -121,7 +121,7 @@ model {
 ```
 Certifique-se de que seu programa Stan termina com uma linha em branco, sem nenhum caractere, incluindo espaços e comentários. 
 
-Nesse programa Stan, nós vamos usar `theta` como a transformação [[transformada?]] de mu` e `eta` (no bloco `transformed parameters`) em vez de declarar `theta` diretamente no bloco `parameters`, que permite que o amostrador rode mais eficientemente ([ver explicação detalhada](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)).
+Nesse programa Stan, nós vamos usar `theta` como a transformação [[transformada?]] de `mu`, `eta` e `tau` (no bloco `transformed parameters`) em vez de declarar `theta` diretamente no bloco `parameters`, o que permite que o amostrador rode mais eficientemente ([ver explicação detalhada](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)).
 Podemos preparar os dados -- que geralmente são uma lista com nomes (_named list_) -- no R usando:
 
 ```R
@@ -129,7 +129,7 @@ schools_dat <- list(J = 8,
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
 ```
-E nós podemos obter um ajuste com o seguinte comando R. Note que o argumento  `file = ` deve apontar para onde o arquivo `8schools.stan` está no seu sistema, a menos que você tenha posto no diretório onde está o R, caso em que o comando abaixo deverá funcionar.
+E nós podemos obter um ajuste com o seguinte comando R. Note que o argumento  `file = ` deve apontar para onde o arquivo `8schools.stan` está no seu sistema, a menos que você o tenha posto no diretório onde está o R, caso em que o comando abaixo deverá funcionar.
 ```R
 
 fit <- stan(file = '8schools.stan', data = schools_dat)
@@ -163,15 +163,9 @@ d <- as.data.frame(fit)
 
 #### Exemplo 2: Rats
 
-The Rats example is also a popular example. For example, we can find the
-[OpenBUGS](http://www.openbugs.net) version from
-[here](http://www.openbugs.net/Examples/Rats.html), which originally is from
-Gelfand _et al_ (1990). 
-The data are about the growth of 30 rats weekly for five weeks. 
-In the following table, we list the data, in which we use `x` to denote the dates
-the data were collected. We can try this example using the linked data 
-[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)
-and model code [rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan).
+O exemplo Rats também é popular. Por exemplo, podemos encontrar a versão [OpenBUGS](http://www.openbugs.net) neste [link](http://www.openbugs.net/Examples/Rats.html), que é originalmente  de Gelfand _et al_ (1990). 
+Os dados são sobre o crescimento semanal de 30 ratos por cinco semanas.
+Listamos os dados na tabela abaixo, em que que utilizamos `x` para denotar as datas em que os dados foram coletados. Podemos testar esse exemplo usando os dados em [rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt) e o código Stan para modelo  em [rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan).
 
 Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36 
 -----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----
@@ -201,31 +195,31 @@ T <- ncol(y)
 rats_fit <- stan('https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
-#### Example 3: Anything
+#### Exemplo 3: Qualquer coisa
 
 You can run many of the BUGS examples and some others that we have created in Stan by executing
+Você pode rodar muitos dos exemplos do BUGS $-$ e outros que nós criamos $-$ no Stan executando 
 ```R
 model <- stan_demo()
 ```
-and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where **rstan** was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
+e escolhendo um modelo de exemplo a partir da lista que aparece. A primeira vez que você chamar `stan_demo()`, o programa irá lhe perguntar se você deseja baixar esses exemplos. Você deve escolher a opção 1 para por esses exemplos no diretório em que o **rstan** foi instalado  de modo que eles possam ser utilizados no futuro sem que você precise baixá-los novamente. 
+O objeto `model` acima é uma instância da classe `stanfit`, então você pode chamar `print`, `plot`, `pairs`, `extract`, etc. nele depois.
 
-### More Help
+### Mais ajuda
 
-More details about RStan can be found in the documentation including the vignette of package **rstan**. 
-For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
-and S4 class `stanfit`.  
-And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
+Mais detalhes sobre o Rstan podem ser encontrados na documentação, incluindo a _vignette_ do pacote **rstan**.
+Por exemplo, você pode usar `help(stan)` e `help("stanfit-class")` para ver a ajuda para a função `stan` e a classe S4 `stanfit`. 
+Veja também <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> (em inglês) para mais detalhes sobre as rotinas de amostragem, otimização e a linguagem de modelagem Stan. 
 
-In addition, the [Stan User's Mailing list](http://discourse.mc-stan.org/)
-can be used to discuss the use of Stan, post examples or ask questions about (R)Stan. When help is needed,
-it is important to provide enough information such as the following:
-  * properly formatted syntax in the Stan modeling language 
-  * data 
-  * necessary R code 
-  * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` or `sampling` functions
-  * information about R by using function `sessionInfo()` in R 
+Além disso, a [Lista de email dos usuários de Stan](http://discourse.mc-stan.org/) pode ser utilizada para discutir o uso da Stan, postar exemplos ou perguntar sobre a Stan ou o Rstan.
+Quando precisar de ajuda, é importante que você ofereça informação suficiente, por exemplo:
+  * sintaxe formatada apropriadamente na linguagem de modelagem Stan (utilize "```" para delimitar o seu código  
+  * dados
+  * código R necessário 
+  * Um _dump_ da mensagem de erro utilizando `verbose=TRUE` e `cores=1` quando chamar as funções `stan` ou `sampling`
+  * informação sobre o R que você utiliza, com o output da função `sessionInfo()` no R 
 
-### References
+### Referências
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
   * Stan Development Team.  [Stan Modeling Language User's Guide and Reference Manual](http://mc-stan.org/documentation/).  
