@@ -196,7 +196,7 @@ rats_fit <- stan('https://raw.githubusercontent.com/stan-dev/example-models/mast
 ```
 
 #### Exemplo 3: Qualquer coisa
-Você pode rodar muitos dos exemplos do BUGS $-$ e outros que nós criamos $-$ no Stan executando 
+Você pode rodar muitos dos exemplos do BUGS - e outros que nós criamos - no Stan executando 
 ```R
 model <- stan_demo()
 ```
