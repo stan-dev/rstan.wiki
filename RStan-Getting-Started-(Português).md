@@ -8,7 +8,7 @@ RStan é a interface para o Stan no [R](http://www.r-project.org/). Para mais in
 
 Quase todas as instruções de instalação abaixo são para a versão do RStan citada acima, que necessita que você tenha o R na versão 3.4.0 ou mais recente. Se necessário, você pode baixar a versão mais recente do R [aqui](https://cloud.r-project.org/bin/).
 
-Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstudio.com/products/rstudio/download/preview/), versão 1.2.x ou mais recente dado que este tem ótimo suporte à Stan. 
+Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstudio.com/products/rstudio/download/preview/), versão 1.2.x ou mais recente dado que este tem ótimo suporte ao Stan. 
 
 ### Instalação do RStan
 
@@ -209,7 +209,7 @@ Mais detalhes sobre o Rstan podem ser encontrados na documentação, incluindo a
 Por exemplo, você pode usar `help(stan)` e `help("stanfit-class")` para ver a ajuda para a função `stan` e a classe S4 `stanfit`. 
 Veja também <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> (em inglês) para mais detalhes sobre as rotinas de amostragem, otimização e a linguagem de modelagem Stan. 
 
-Além disso, a [Lista de email dos usuários de Stan](http://discourse.mc-stan.org/) pode ser utilizada para discutir o uso da Stan, postar exemplos ou perguntar sobre a Stan ou o Rstan.
+Além disso, a [Lista de email dos usuários de Stan](http://discourse.mc-stan.org/) pode ser utilizada para discutir o uso do Stan, postar exemplos ou perguntar sobre o Stan ou o Rstan.
 Quando precisar de ajuda, é importante que você ofereça informação suficiente, por exemplo:
   * sintaxe formatada apropriadamente na linguagem de modelagem Stan (utilize "```" para delimitar o seu código)  
   * dados
