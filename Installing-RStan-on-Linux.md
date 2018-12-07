@@ -1,10 +1,10 @@
 This page contains instructions for configuring your C++ toolchain on Linux in order to use RStan.
 
-Using RStan requires either `g++` version 4.9 and up or `clang++` version 3.4 and up because they sufficiently support the C++14 standard. Such a compiler is almost always available in your distribution's repositories and is likely already installed systemwide but may not be the default compiler on older systems such as RHEL7.
+Using RStan requires either `g++` version 4.9 and up or `clang++` version 3.4 and up as they support the C++14 standard. Such a compiler is almost always available and is likely already installed system wide but may not be the default compiler on older systems such as RHEL7.
 
 ### Installing from the repository
 
-It may be possible to install RStan in binary form from a repository.
+It is possible to install the a packaged RStan binary from your distributions repository.
 
 Ubuntu users can install a binary version of RStan with
 
@@ -16,7 +16,7 @@ sudo apt-get update
 sudo apt-get install r-cran-rstan
 ```
 
-If using Debian testing or unstable or something derived from it, you may be able to execute (as root)
+Debian users of DebianTesting can use
 ```
 apt-get install r-cran-rstan
 ```
