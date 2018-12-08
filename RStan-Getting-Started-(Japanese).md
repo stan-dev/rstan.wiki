@@ -26,53 +26,47 @@ install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRU
 しかしながら、もしLinuxを使っているか、`getOption("pkgType")`を`"source"`に設定しているか、RがRStanの最新バージョンをソースからインストールしたいか聞いてくる場合には、対応する[Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows), [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac), [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)のページを読んで下さい。
 
 
-### C++コンパイラ
-RtoolsはRとうまく連携できるC++コンパイラを提供します。Rtoolsは主にGNU makeとGNU gccとUNIXライクなプラットフォームで一般的に使われるコマンド群を含みます。
+## C++コンパイラ
+できればRStudioで、またはRコンソールで以下を実行します。
 
-以降ではWindowsの場合に、C++コンパイラをダウンロードしてインストールする方法を説明します。
-
-* Macの場合、[RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions) を見てください。
-* Linuxの場合、使っているディストリビューションのパッケージマネージャーを使ってビルドに必要なものと最近のg++かclang++をインストールしてください。
-
-#### Rtoolsのダウンロード
-Rtoolsを http://cran.r-project.org/bin/windows/Rtools/ からインストールできます。もし、インストールしたRのバージョンが`3.3.x`ならば、Rtools33.exeをダウンロードして実行してください。もし、バージョンが3.2.xかそれより下ならば、Rtools33.exeを使わないで、インストールしたRのバージョンにあったなかで最も新しい「frozen」になっているRtoolsを選んでください。もし、複数のバージョンのRを使いたいならば、複数のバージョンのRtoolsを入れて使うことも可能です。しかし、Stanのプログラムをコンパイルするために何らかの環境変数をいじる必要があるでしょう。
-
-#### Rtoolsのインストール
-Rtoolsをインストールする際に、環境変数`PATH`を編集するステップに注意してください。以下の画像で示したように、このオプションにチェックを入れましょう（何もタイプする必要はありません。ただチェックするだけです）。こうすることで、RからC++コンパイラを使えるようになります。
-
-![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
-
-#### RからRtoolsが使えるか確認する
-* 新しくRを起動します。
-* `Sys.getenv("PATH")`を実行して、環境変数`PATH`にRtoolsが含まれているかチェックします。もし、Rtoolsを`c:\\Rtools`にインストールした場合、以下のような出力が見えるはずです。
-
-```text
-> Sys.getenv('PATH')
-[1] "c:\\\\Rtools\\\\bin;c:\\\\Rtools\\\\gcc-4.6.3\\\\bin;...
+```R
+pkgbuild::has_build_tools(debug = TRUE)
 ```
-上の出力の例では、はじめの方が`c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin`となっています。もし、Rtoolsを`c:\\Rtools`にインストールして、これら2つが出てこなかったら、上の**Rtoolsのインストール**の節に書いてあることにきちんと従ったか確かめてください。もし、うまくいかなかったら、選択肢は二つあります。一つ目はRtoolsを再インストールすることで、もう一つは環境変数`PATH`を手動で編集することです。簡単なので、前者の方をまずはオススメします。
 
-* Rから本当に`g++`を呼び出せるかチェックします。例えば、以下のようにしてRからgccのバージョンを見ることができます。
+この結果の最後で`TRUE`が返ってこれば、C++コンパイラは正しくインストールされているので、次の節まで進んでOKです。
 
-```
-> system('g++ -v')
-Using built-in specs.
-COLLECT_GCC=c:\Rtools\GCC-46~1.3\bin\G__~1.EXE
-COLLECT_LTO_WRAPPER=c:/rtools/gcc-46~1.3/bin/../libexec/gcc/i686-w64-mingw32/4.6.3/lto-wrapper.exe
-Target: i686-w64-mingw32
-Configured with: /data/gannet/ripley/Sources/mingw-test3/src/gcc/configure --host=i686-w64-mingw32 --build=x86_64-linux-gnu --target=i686-w64-mingw32 --with-sysroot=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --prefix=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/mingw32 --with-gmp=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpfr=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --with-mpc=/data/gannet/ripley/Sources/mingw-test3/mingw32mingw32/prereq_install --disable-shared --enable-static --enable-targets=all --enable-languages=c,c++,fortran --enable-libgomp --enable-sjlj-exceptions --enable-fully-dynamic-string --disable-nls --disable-werror --enable-checking=release --disable-win32-registry --disable-rpath --disable-werror CFLAGS='-O2 -mtune=core2 -fomit-frame-pointer' LDFLAGS=
-Thread model: win32
-gcc version 4.6.3 20111208 (prerelease) (GCC)
+そうでない場合は、
 
-> system('where make')
-c:\Rtools\bin\make.exe
-```
+- WindowsとRStudioを使用している場合（推奨）、ポップアップウィンドウが出てきてRtoolsをインストールするか聞いてくるでしょう。Yesをクリックしてインストールが終わるのを待って下さい。
+- WindowsでRStudioを使用していない場合、Rコンソール上でRtoolsのインストールを指示するメッセージが出てくるのでそれに従って下さい。詳しくは[Rtoolsのダウンロードとインストール](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools)が参考になると思いますが、ふつうは"Installing RStan from source"（ソースからのインストール）の節で書かれていることが必要になることはありません。
+- Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
+- Linuxを使っている場合、[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)に従って下さい。
+
+上の指示に従ってもインストールがうまくいかない場合、[Stan Discourse Forum](http://discourse.mc-stan.org/)で聞くか、日本語がよければ[r-wakalang](https://r-wakalang.slack.com/messages/C0G1TD69Y/)というslackのrstanチャンネルで聞くとよいでしょう。その場合、OSの情報、RStudioを使っているか否か、指示に従った結果の出力の情報をあわせて教えて下さい。
+
 
 #### コンパイル設定のカスタマイズ（熟練者だけ）
-以下は必須ではありません。やらなくてもRStanは動くからです。しかし、コンパイル設定のカスタマイズを行うと速度向上が期待できます。
+以下は必須ではありません。やらなくてもRStanは動くからです。しかし、コンパイル設定のカスタマイズを行うと速度向上が期待できます。設定するにはR上で以下を一度だけ実行します。
 
-- Windowsの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#configuration)を見てください。
-- MacかLinuxの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux#configuration)を見てください。
+```R
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!file.exists(dotR)) dir.create(dotR)
+M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
+if (!file.exists(M)) file.create(M)
+cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
+    if( grepl("^darwin", R.version$os)) "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256" else
+    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=native -mtune=native" else
+    "CXX14FLAGS += -fPIC",
+    file = M, sep = "\n", append = TRUE)
+```
+
+しかしながら、最適化レベルを`O3`にすると他のパッケージで問題を起こすことがあります。また、`-march=native -mtune=native`を指定するとStanのプログラムが動かないことがあります。もしC++コンパイラの設定を変えたい場合には、以下を実行してください。
+
+
+```R
+M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
+file.edit(M)
+```
 
 ## RStanの使用方法
 
