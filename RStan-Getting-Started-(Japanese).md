@@ -2,23 +2,29 @@
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
 ## Latest Version: _2.18.2_ <small>(09 Nov 2018)</small>
 
-## 導入
-
-RStanはStanを[R](http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
-
-  * [RStanをインストールする前準備](#rstanをインストールする前準備)
-  * [RStanのインストール方法](#rstanのインストール方法)
-  * [RStanの使用方法](#rstanの使用方法)
-
-Stanやその文法のさらなる情報が欲しい場合は以下の公式Webサイトを見てください:
-
-  * [mc-stan.org](http://mc-stan.org/)
-
-## RStanをインストールする前準備
-
 下の説明のほとんどは最新バージョンのRStanに関するものです。Rのバージョンは3.4.0かそれ以降が必要です。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
 
 あと、ユーザには[RStudio](https://www.rstudio.com/products/rstudio/download/)のバージョン1.2.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
+
+## RStanのインストール
+
+安全のため、以下の手順ですでに存在しているRStanパッケージを削除した方がよい場合があります。
+
+```R
+remove.packages("rstan")
+if (file.exists(".RData")) file.remove(".RData")
+```
+
+それからRを再起動します。
+
+通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
+
+```R
+install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
+```
+
+しかしながら、もしLinuxを使っているか、`getOption("pkgType")`を`"source"`に設定しているか、RがRStanの最新バージョンをソースからインストールしたいか聞いてくる場合には、対応する[Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows), [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac), [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)のページを読んで下さい。
+
 
 ### C++コンパイラ
 RtoolsはRとうまく連携できるC++コンパイラを提供します。Rtoolsは主にGNU makeとGNU gccとUNIXライクなプラットフォームで一般的に使われるコマンド群を含みます。
@@ -67,38 +73,6 @@ c:\Rtools\bin\make.exe
 
 - Windowsの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows#configuration)を見てください。
 - MacかLinuxの場合、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux#configuration)を見てください。
-
-## RStanのインストール方法
-やっとRStanをインストールする準備ができました！以下のステップに順に従うとRStanをインストールできます。
-
-- Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
-- rstanパッケージの最新版とそれが依存しているパッケージを以下のように明示的に指定してCRANからインストールします。
-
-```R
-# もしhttpsを使ったダウンロードに対応していないならば、httpsの「s」を取って実行してください
-install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
-```
-
-`dependencies=TRUE`を省略しないでください。
-
-- Stanがちょうどバージョンアップをしている最中（StanのリリースはされたけどCRANのrstanのバイナリの最新版ができあがっていない状態）の場合には、上記の`install.packages`関数を実行する代わりに[ここ](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods)を読んでインストールする必要があります。
-- それでもうまくいかない場合、ソースからインストールすることを試してもよいかもしれません。
-
-```R
-# 注：以下の「4」をビルドに使いたいコア数に置き換えてください
-Sys.setenv(MAKEFLAGS = "-j4")
-install.packages("rstan", type = "source")
-```
-
-* **Rの再起動** インストールの後はたぶんRの再起動が必要です。 そしてrstanパッケージを呼び出す前に以前のバージョンのRStanによって作られた何らかのオブジェクトが勝手にloadされないか確かめてください。
-
-* Rで以下を実行して、C++が動くか確かめてください。
-```R
-fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
-  return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
-')
-fx( 2L, 5 ) # 10になるはずです
-```
 
 ## RStanの使用方法
 
