@@ -86,7 +86,7 @@ options(mc.cores = parallel::detectCores())
 
 これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
-はじめに、モデルをStanプログラムで書いて`8schools.stan`という名前で保存します。中身は以下の通りです（ファイルは[ここ](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)で見ることができます）。
+はじめに、モデルをStanプログラムで書きます。RStudioを使っている場合は、メニューの[File]-[New File]-[Stan File]をクリックします。そうでない場合には、あなたのお気に入りのエディタを起動してください。そして、以下の内容をファイルに入力して`8schools.stan`という名前でRの作業ディレクトリに保存します。作業ディレクトリは`getwd()`を実行することで確認できます。
 
 ```stan
 data {
@@ -96,24 +96,27 @@ data {
 }
 
 parameters {
-  real mu;
-  real<lower=0> tau;
-  real eta[J];
+  real mu;                // 処置の効果（全体平均）
+  real<lower=0> tau;      // 処置の効果の標準偏差
+  vector[J] eta;          // 学校ごとのスケール前のバラつき
 }
 
 transformed parameters {
-  real theta[J];
-  for (j in 1:J)
-    theta[j] = mu + tau * eta[j];
+  vector[J] theta = mu + tau * eta;        // 学校ごとの処置の効果
 }
 
 model {
-  target += normal_lpdf(eta | 0, 1);
-  target += normal_lpdf(y | theta, sigma);
+  target += normal_lpdf(eta | 0, 1);       // 事前分布の対数密度
+  target += normal_lpdf(y | theta, sigma); // 対数尤度
 }
+
 ```
 
-このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます（詳しい説明は[こちら](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)を参照してください）。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意することができ、
+Stanプログラムの最後は（スペースやコメントなど一切の文字を含まない）空行で終わることに注意して下さい。
+
+このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます（詳しい説明は[こちら](http://mc-stan.org/documentation/case-studies/divergences_and_bias.html)を参照してください）。
+
+そして以下のRコードでデータ（典型的には名前付きリスト）を用意することができます。
 
 ```R
 schools_dat <- list(J = 8,
@@ -121,14 +124,11 @@ schools_dat <- list(J = 8,
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
 ```
 
-以下のRコードでモデルをフィッティングさせることができます。
+以下のRコードでモデルをフィッティングさせることができます。もし、作業ディレクトリにStanプログラムを作成しなかった場合には、引数の`file = `はその場所（ファイルのパス）を指定する必要があります。
 
 ```R
-fit <- stan(file = '8schools.stan', data = schools_dat,
-            iter = 1000, chains = 4)
+fit <- stan(file = '8schools.stan', data = schools_dat)
 ```
-
-`stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。なぜなら、ファイルを使えば`print`文が使えたり、エラーメッセージの中の行番号を参考にすることができるからです。
 
 `stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
@@ -149,56 +149,6 @@ a <- extract(fit, permuted = FALSE)
 a2 <- as.array(fit)
 m <- as.matrix(fit)
 d <- as.data.frame(fit)
-```
-
-```text
-> print(fit, digits = 1)
-Inference for Stan model: 8schools.
-4 chains, each with iter=1000; warmup=500; thin=1;
-post-warmup draws per chain=500, total post-warmup draws=2000.
-
-          mean se_mean  sd  2.5%   25%   50%   75% 97.5% n_eff Rhat
-mu         8.2     0.2 5.4  -1.9   4.8   8.1  11.3  19.3   480    1
-tau        6.8     0.3 6.2   0.3   2.5   5.2   9.2  21.7   425    1
-eta[1]     0.4     0.0 1.0  -1.5  -0.3   0.4   1.0   2.2  2000    1
-eta[2]     0.0     0.0 0.8  -1.7  -0.6   0.0   0.5   1.7  2000    1
-eta[3]    -0.2     0.0 1.0  -2.1  -0.9  -0.2   0.4   1.7  2000    1
-eta[4]    -0.1     0.0 0.9  -1.8  -0.7  -0.1   0.5   1.7  2000    1
-eta[5]    -0.4     0.0 0.9  -2.1  -1.0  -0.4   0.2   1.4  2000    1
-eta[6]    -0.2     0.0 0.9  -1.9  -0.8  -0.2   0.4   1.5  1731    1
-eta[7]     0.3     0.0 0.9  -1.4  -0.2   0.4   0.9   2.0  1507    1
-eta[8]     0.0     0.0 0.9  -1.9  -0.6   0.0   0.7   1.8  1988    1
-theta[1]  11.5     0.3 8.8  -2.4   5.9  10.1  15.6  32.9   977    1
-theta[2]   7.8     0.1 6.2  -4.7   4.1   7.9  11.6  20.3  2000    1
-theta[3]   6.1     0.2 7.7 -11.2   2.1   6.4  10.5  20.2  2000    1
-theta[4]   7.6     0.1 6.5  -4.9   3.8   7.8  11.4  21.3  2000    1
-theta[5]   5.0     0.1 6.6  -9.3   1.2   5.6   9.3  16.7  2000    1
-theta[6]   6.2     0.2 6.7  -8.2   2.2   6.5  10.5  18.5  2000    1
-theta[7]  10.8     0.2 7.0  -1.3   6.1  10.1  15.1  26.8  2000    1
-theta[8]   8.7     0.2 8.2  -7.3   3.9   8.4  12.8  27.2  1446    1
-lp__     -39.5     0.1 2.6 -45.1 -41.2 -39.4 -37.7 -35.1   590    1
-
-Samples were drawn using NUTS(diag_e) at Fri May  5 10:41:43 2017.
-For each parameter, n_eff is a crude measure of effective sample size,
-and Rhat is the potential scale reduction factor on split chains (at
-convergence, Rhat=1).
-```
-
-さらに、BUGS（やJAGS）と同様に、CmdStan（Stanのコマンドラインインターフェース）を使うにはすべてのデータをRのdumpファイルの形式で持っておく必要があります。dumpファイルがある場合、rstanには`read_rdump`という関数があり、これを使って全てのデータを1つのRの名前付きリストとして読み込むことができます。例えば、作業ディレクトリに以下の中身を持つ "8schools.rdump" という名前のファイルがあるとします。
-
-```R
-J <- 8
-y <- c(28,  8, -3,  7, -1,  1, 18, 12)
-sigma <- c(15, 10, 16, 11,  9, 11, 10, 18)
-```
-そうすると以下のように "8schools.rdump" からデータを読み込むことができます。
-```R
-schools_dat <- read_rdump('8schools.rdump')
-```
-dumpファイルはRの`source`関数を使って読み込むこともでき、dumpファイル内の各変数はグローバル環境内のオブジェクトとなります。この場合、Stanを実行する時の`stan`関数の`data`引数を省略することができます。`stan`関数は 8schools.stan のdataブロックにある変数名と同じ名前のオブジェクトを呼び出された環境から探すからです。すなわち、
-```R
-source('8schools.rdump')
-fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
 ```
 
 ### 例 2: Rats
