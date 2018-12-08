@@ -1,8 +1,6 @@
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
-## Latest Version: _2.17.3_ <small>(20 Jan 2018)</small>
-
-下の説明のほとんどはRStanの上記のバージョンに関するものです。
+## Latest Version: _2.18.2_ <small>(09 Nov 2018)</small>
 
 ## 導入
 
@@ -18,20 +16,9 @@ Stanやその文法のさらなる情報が欲しい場合は以下の公式Web�
 
 ## RStanをインストールする前準備
 
-### R
+下の説明のほとんどは最新バージョンのRStanに関するものです。Rのバージョンは3.4.0かそれ以降が必要です。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
 
-Rのバージョンは3.0.2かそれ以降が必要です（Macの場合、もしXcodeをアップグレードしているとRのほか、様々なライブラリの再インストールが必要になるかもしれません）。しかし、RStanは3.2.0より前のバージョンだと何らかの点でうまく動かないことが知られています（ggplot2でのプロットが失敗するでしょう。また、`rstan.package.skeleton`関数が必要なファイルをダウンロードしないなど）。バージョン3.0.2というのは、最新のRが用意できないようなリモートサーバーで作業するために必要なバージョンです。RStanはRの最新の安定板とdevelop版でテストしています。もし、あなたが管理者権限を持っているなら、特にRStanのワークショップに参加する場合、Rの最新版を使わない理由はありません。最新版のRは以下から入手できます。
-
-https://www.r-project.org/
-
-左のメニューの「Download」のところにある「CRAN」をクリックして、それからミラーサイトを選びます（http://cran.rstudio.com/ をオススメします。それは最も近くて信頼できるミラーサイトへリダイレクトしてくれるからです）。それからあなたのOS(Windows・Linux・Mac)にあわせてリンクをクリックします。Windowsだとダウンロードの前に「base」パッケージを選ぶもうひと手間があります。
-
-LinuxとMacの場合はRのコマンドラインとGUIをインストールしましょう。デフォルトの設定のままで大丈夫です。
-
-### RStudio
-必須ではありませんが、ほとんどのユーザには[RStudio](https://www.rstudio.com/products/rstudio/#Desktop)をインストールすることを強くオススメします。.stanファイル（Stanのモデルを書くファイル）に完璧ではありませんが対応しており、（もしRStudioのバージョンが0.99.1259以降なら）Stan 2.10以降の文法にあわせてシンタックスハイライトもされます。
-
-- [Download RStudio](https://www.rstudio.com/products/rstudio/download/)
+あと、ユーザには[RStudio](https://www.rstudio.com/products/rstudio/download/)のバージョン1.2.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
 
 ### C++コンパイラ
 RtoolsはRとうまく連携できるC++コンパイラを提供します。Rtoolsは主にGNU makeとGNU gccとUNIXライクなプラットフォームで一般的に使われるコマンド群を含みます。
