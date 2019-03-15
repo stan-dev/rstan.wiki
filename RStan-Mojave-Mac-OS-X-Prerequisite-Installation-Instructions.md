@@ -17,9 +17,7 @@ First,  determine if you already have Xcode installed
     * Open Xcode once to accept the license agreement (don't forget this step!!)
 
 
-Thanks to the notes [here](https://github.com/rmacoslib/r-macos-rtools/issues/11) by @coatless. 
-
-Run in the command line:
+Thanks to the notes [here](https://github.com/rmacoslib/r-macos-rtools/issues/11) by @coatless for the instructions below. First, run in the command line:
 
 ```
 sudo installer -pkg \
@@ -27,7 +25,7 @@ sudo installer -pkg \
 -target /
 ```
 
-Fix `~/.R/Makevars`:
+Then, fix `~/.R/Makevars`:
 
 ```
 sudo touch ~/.R/Makevars && sudo echo 'CPPFLAGS="-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include"' >> ~/.R/Makevars
