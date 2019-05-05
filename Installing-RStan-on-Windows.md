@@ -1,1 +1,0 @@
-This page has been linked in the Stan forum by bgoodri several times in the past year but it seems to be gone now.
