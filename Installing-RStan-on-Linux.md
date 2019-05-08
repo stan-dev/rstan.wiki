@@ -57,4 +57,9 @@ remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan
 ```
 to install the development version of RStan from GitHub.
 
+### Special Note: CentOS 7.0
+
+When installing rstan from source on CentOS 7, even if you have a compatible gcc compiler installed, you may have an error like
+```R
+
 * Then proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
