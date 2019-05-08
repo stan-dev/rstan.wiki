@@ -61,5 +61,13 @@ to install the development version of RStan from GitHub.
 
 When installing rstan from source on CentOS 7, even if you have a compatible gcc compiler installed, you may have an error like
 ```R
+rstan /lib64/libstdc++.so.6: version 'GLIBCXX_3.4.20' not found (required by 
+/usr/lib64/R/library/rstan/libs/rstan.so)
+```
+This is a known issue on CentOS, and can often be worked around by ensuring that the LD_LIBRARY_PATH is set properly. To do this as a one-time fix, run
+```R
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
+```
+before launching R and running one of the above commands. 
 
 * Then proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
