@@ -64,10 +64,14 @@ When installing rstan from source on CentOS 7, even if you have a compatible gcc
 rstan /lib64/libstdc++.so.6: version 'GLIBCXX_3.4.20' not found (required by 
 /usr/lib64/R/library/rstan/libs/rstan.so)
 ```
-This is a known issue on CentOS, and can often be worked around by ensuring that the LD_LIBRARY_PATH is set properly. To do this as a one-time fix, run
+pop up and terminate your install (or, after the install, your library load). This is a known issue on CentOS, and can often be worked around by ensuring that the LD_LIBRARY_PATH is set properly. To do this as a one-time fix, run
 ```R
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
 ```
-before launching R and running one of the above commands. 
+before launching R and running one of the above commands. This can be setup as a permanent fix in the usual fashion. If you are using RStudio Server and want rstan to work for all your users, you can set the LD_LIBRARY_PATH in /etc/rstudio/rsession.conf, as
+```R
+rsession-ld-library-path=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
+```
+which will ensure each session launched has appropriate access.
 
 * Then proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan)
