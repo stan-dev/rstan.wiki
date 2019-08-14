@@ -1,6 +1,6 @@
 RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website at http://mc-stan.org/
 
-### Latest Version: _2.18.2_  &nbsp; <small>(09 Nov 2018)</small>
+### Latest Version: _2.19.2_  &nbsp; <small>(July 2019)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. If necessary you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
