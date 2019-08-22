@@ -41,6 +41,7 @@ At this point, you can proceed to [How to Use RStan](RStan-Getting-Started#how-t
 
 ```R
 remove.packages("rstan")
+remove.packages("StanHeaders")
 if (file.exists(".RData")) file.remove(".RData")
 ```
 and then restart R and set the desired number of cores to use during installation
