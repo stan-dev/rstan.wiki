@@ -4,17 +4,18 @@ Using RStan requires either `g++` version 4.9 and up or `clang++` version 3.4 an
 
 ### Installing from the repository
 
-It is possible to install the a packaged RStan binary from your distributions repository.
+It is possible to install a packaged (pre-built) RStan binary from your distribution's repositories.
 
-Ubuntu users can install a binary version of RStan with
+Ubuntu users on R>=3.5.0 can install a binary version of RStan with
 
 ```
-# Add marutter's c2d4u repository, (and rrutter for CRAN builds too)
-sudo add-apt-repository -y "ppa:marutter/rrutter"
-sudo add-apt-repository -y "ppa:marutter/c2d4u"
-sudo apt-get update
-sudo apt-get install r-cran-rstan
+# Add Michael Rutter's c2d4u3.5 PPA (and rrutter3.5 for CRAN builds too)
+sudo add-apt-repository -y "ppa:marutter/rrutter3.5"
+sudo add-apt-repository -y "ppa:marutter/c2d4u3.5"
+sudo apt update
+sudo apt install r-cran-rstan
 ```
+Ubuntu users on R 3.4.* or older should drop the "3.5" part of the above PPA's (e.g. use c2d4u instead of c2d4u3.5). More details [here](https://rubuntu.netlify.com/post/2018-05-25-announcing-c2d4u3-5/).
 
 Debian users of DebianTesting can use
 ```
