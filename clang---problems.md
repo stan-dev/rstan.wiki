@@ -62,7 +62,7 @@ The 8 schools model should work, although it will seem slow if compiled with cla
 
 ```
 schools_data <- list(
-  J = 8,
+  J = 8L,
   y = c(28,  8, -3,  7, -1,  1, 18, 12),
   sigma = c(15, 10, 16, 11,  9, 11, 10, 18)
 )
