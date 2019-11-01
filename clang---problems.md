@@ -5,7 +5,39 @@
 
 ### g++
 
-Everything is fine
+Everything looks fine, although utilizing the undefined behavior sanitizer yields things like
+
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/core/operator_addition.hpp:17:37: runtime error: member access within address 0x56268cecef48 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef48: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  f0 18 ae 58 07 0f fb bf  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/scal/fun/exp.hpp:14:58: runtime error: member access within address 0x56268cecef48 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef48: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  f0 18 ae 58 07 0f fb bf  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/core/operator_multiplication.hpp:17:25: runtime error: member access within address 0x56268cecef60 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef60: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  56 08 c0 39 24 f4 f5 3f  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/core/operator_addition.hpp:17:25: runtime error: member access within address 0x56268cecef30 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef30: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  ae f2 21 32 69 c1 f8 3f  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/scal/fun/value_of_rec.hpp:17:58: runtime error: member access within address 0x56268cecef60 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef60: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  56 08 c0 39 24 f4 f5 3f  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+> /home/ben/r-devel/library/StanHeaders/include/stan/math/rev/scal/fun/value_of.hpp:23:54: runtime error: member access within address 0x56268cecef60 which does not point to an object of type 'stan::math::vari'
+> 0x56268cecef60: note: object is of type 'stan::math::vari'
+>  00 00 00 00  b8 4b 9c 6c d5 7f 00 00  56 08 c0 39 24 f4 f5 3f  00 00 00 00 00 00 00 00  b8 4b 9c 6c
+>               ^~~~~~~~~~~~~~~~~~~~~~~
+>               vptr for 'stan::math::vari'
+
 
 ### clang++
 
