@@ -1,6 +1,7 @@
 # RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
-## Latest Version: _2.18.2_ <small>(09 Nov 2018)</small>
+RStanはStanを[R](https://www.r-project.org)から使うためのインターフェースです。Stanについてもっと知りたい場合はStanのWebサイトを見てください。http://mc-stan.org/
+## Latest Version: _2.19.2_ <small>(2019年7月)</small>
 
 下の説明のほとんどは最新バージョンのRStanに関するものです。Rのバージョンは3.4.0かそれ以降が必要です。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
 
