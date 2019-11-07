@@ -6,7 +6,7 @@ Catalina does not seem to handle exceptions properly. This does not seem to be a
 * Stan behaves differently depending on which type of exception is thrown
 * The occurrence of an exception during MCMC, ADVI, or optimization is probabilistic but likely, even in well-written Stan programs
 
-This wiki page attempts to document what works as what does not work.
+This wiki page attempts to document what works as well as what does not work. But basically, on Catalina, neither runtime Stan programs nor R packages that come with compiled Stan programs work, unless all loaded packages with C++ (even those unrelated to Stan) are compiled from source using `clang++` from XCode.
 
 # Test Program
 
@@ -59,7 +59,8 @@ invisible(lapply(paths, function(path) {
   if (!file.exists(path))
     return(FALSE)
   
-  output <- system(paste("otool -L", shQuote(path), "| grep libc++ || true"), intern = TRUE)
+  output <- system(paste("otool -L", shQuote(path), "| grep libc++ || true"),
+                   intern = TRUE)
   if (length(output) == 0)
     return(FALSE)
   
@@ -75,6 +76,8 @@ For each dynamically loaded library, tt will say something like
 or
 
 > **/Library/Frameworks/R.framework/Versions/3.6/Resources/lib/libc++.1.dylib** (compatibility version 1.0.0, current version 1.0.0)
+
+The above test program seems not to work if there are multiple versions of libc++.1.dylib dynamically loaded into R.
 
 # Potential solutions
 
