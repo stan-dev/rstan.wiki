@@ -6,7 +6,11 @@ Catalina does not seem to handle exceptions properly. This does not seem to be a
 * Stan behaves differently depending on which type of exception is thrown
 * The occurrence of an exception during MCMC, ADVI, or optimization is probabilistic but likely, even in well-written Stan programs
 
-This wiki page attempts to document what works as well as what does not work. But basically, on Catalina, neither runtime Stan programs nor R packages that come with compiled Stan programs work, unless all loaded packages with C++ (even those unrelated to Stan) are compiled from source using `clang++` from XCode.
+It is not clear whether this is a bug in the Catalina operating system, the XCode that comes with Catalina, the binary build of R from CRAN, or Rcpp. It is possibly related to this open Rcpp issue
+
+https://github.com/RcppCore/Rcpp/issues/972
+
+This wiki page attempts to document what works as well as what does not work. But basically, on Catalina, neither runtime Stan programs nor R packages that come with compiled Stan programs work, unless all loaded packages with C++ (even those unrelated to Stan) are compiled from source using `clang++` from XCode. The same would apply to any package using `Rcpp::sourceCpp` or `inline::cxxfunction` at runtime.
 
 # Test Program
 
@@ -136,3 +140,11 @@ where <libcxx-install-prefix> is something like /usr/local/clang[456789]/ . When
 ## Statically linking
 
 No one has tried this yet, and it is discouraged by Apple in some cases, but it may be possible to statically link the correct version of a C++ library.
+
+## Patching rethrow_located.hpp
+
+It is possible we could modify
+
+https://github.com/stan-dev/stan/blob/develop/src/stan/lang/rethrow_located.hpp#L105
+
+to continue, irrespective of the exception type.
