@@ -103,16 +103,11 @@ fix_Mac <- function(sm) {
   if (length(CLANG_DIR) == 0L) stop("no clang from CRAN found")
   LIBCPP <- file.path(CLANG_DIR, "lib", "libc++.1.dylib")
   if (!file.exists(LIBCPP)) stop("no unique libc++.1?.dylib found")
-  Rv <- R.version
-  GOOD <- file.path("/Library", "Frameworks", "R.framework", "Versions", 
-                     paste(Rv$major, substr(Rv$minor, 1, 1), sep = "."), 
-                     "Resources", "lib", "libc++.1.dylib")
-  if (!file.exists(GOOD)) stop(paste(GOOD, "not found"))
   cmd <- paste(
     "install_name_tool",
     "-change",
+    "/usr/lib/libc++.1.dylib
     LIBCPP,
-    GOOD,
     dso_last_path
   )
   system(cmd)
