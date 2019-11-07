@@ -10,7 +10,7 @@ It is not clear whether this is a bug in the Catalina operating system, the XCod
 
 https://github.com/RcppCore/Rcpp/issues/972
 
-This wiki page attempts to document what works as well as what does not work. But basically, on Catalina, neither runtime Stan programs nor R packages that come with compiled Stan programs work, unless all loaded packages with C++ (even those unrelated to Stan) are compiled from source using `clang++` from XCode. The same would apply to any package using `Rcpp::sourceCpp` or `inline::cxxfunction` at runtime.
+This wiki page attempts to document what works as well as what does not work. In short, the section on [Avoiding the C++ system libraries](#Avoiding-the-C++-system-libraries). Otherwise, on Catalina, neither runtime Stan programs nor R packages that come with compiled Stan programs work, unless all loaded packages with C++ (even those unrelated to Stan) are compiled from source using `clang++` from XCode. The same would apply to any package using `Rcpp::sourceCpp` or `inline::cxxfunction` at runtime.
 
 # Test Program
 
@@ -85,6 +85,26 @@ The above test program seems not to work if there are multiple versions of libc+
 
 # Potential solutions
 
+## Avoiding the system C++ libraries
+
+According to https://libcxx.llvm.org/docs/UsingLibcxx.html , the system version of libc++ can be avoided with something like
+
+```
+clang++ -std=c++11 -stdlib=libc++ -nostdinc++ \
+          -I<libcxx-install-prefix>/include/c++/v1 \
+          -L<libcxx-install-prefix>/lib \
+          -Wl,-rpath,<libcxx-install-prefix>/lib \
+          test.cpp
+```
+where `<libcxx-install-prefix>` is the root of the directory where `clang` is installed. In our case, it appears as if putting
+
+```
+CXX14 = /usr/local/clang7/bin/clang++ -stdlib=libc++ -nostdinc++ -I/usr/local/clang7/include/c++/v1
+SHLIB_CXX14LD = /usr/local/clang7/bin/clang++ -L/usr/local/clang7/lib
+```
+
+into `~/.R/Makevars` allows Stan to work.
+
 ## `install_name_tool`
 
 When we first encountered this problem back in 2017
@@ -118,19 +138,6 @@ fix_Mac <- function(sm) {
 ```
 
 Here is a [link](https://discourse.mc-stan.org/uploads/short-url/bRl1UeM4FSeB0Qj3QL5RoDGavGu.txt) to a complete session that attempts to use `install_name_tool` with the above test program.
-
-## Avoiding the system C++ libraries
-
-According to https://libcxx.llvm.org/docs/UsingLibcxx.html , the system version of libc++ can be avoided with something like
-
-```
-clang++ -std=c++11 -stdlib=libc++ -nostdinc++ \
-          -I<libcxx-install-prefix>/include/c++/v1 \
-          -L<libcxx-install-prefix>/lib \
-          -Wl,-rpath,<libcxx-install-prefix>/lib \
-          test.cpp
-```
-where <libcxx-install-prefix> is something like /usr/local/clang[456789]/ . When putting something like that into src/Makevars of a package, it is possible to compile correctly but the linker still uses /usr/lib/libc++.1.dylib even when the environmental variable DYLD_LIBRARY_PATH is set to /usr/local/clang[456789]/lib .
 
 ## Statically linking
 
