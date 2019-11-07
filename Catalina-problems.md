@@ -115,6 +115,8 @@ fix_Mac <- function(sm) {
 }
 ```
 
+Here is a [link](https://discourse.mc-stan.org/uploads/short-url/bRl1UeM4FSeB0Qj3QL5RoDGavGu.txt) to a complete session that attempts to use `install_name_tool` with the above test program.
+
 ## Avoiding the system C++ libraries
 
 According to https://libcxx.llvm.org/docs/UsingLibcxx.html , the system version of libc++ can be avoided with something like
