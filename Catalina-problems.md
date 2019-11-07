@@ -100,7 +100,7 @@ where `<libcxx-install-prefix>` is the root of the directory where `clang` is in
 
 ```
 CXX14 = /usr/local/clang7/bin/clang++ -stdlib=libc++ -nostdinc++ -I/usr/local/clang7/include/c++/v1
-SHLIB_CXX14LD = /usr/local/clang7/bin/clang++ -L/usr/local/clang7/lib
+SHLIB_CXX14LD = /usr/local/clang7/bin/clang++ -L$(R_HOME)/lib/libc++.1.dylib
 ```
 
 into `~/.R/Makevars` allows Stan to work.
