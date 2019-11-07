@@ -106,7 +106,7 @@ fix_Mac <- function(sm) {
   cmd <- paste(
     "install_name_tool",
     "-change",
-    "/usr/lib/libc++.1.dylib
+    "/usr/lib/libc++.1.dylib",
     LIBCPP,
     dso_last_path
   )
