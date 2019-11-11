@@ -1,40 +1,16 @@
-In most cases, this page is not necessary. It is only necessary if you need to install RStan from source, which requires some additional configuration to the C++ toolchain provided by Rtools.
+In most cases, this page is not necessary. It is only necessary if you need to install RStan from source or are developing a package that comes with Stan programs, which requires some additional configuration to the C++ toolchain provided by Rtools.
 
 #### Download and Install Rtools
 
-Download Rtools35.exe (even if you are using R 3.4.x) from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of Rtools installed, you should uninstall it first. We recommend that you accept all the default options as illustrated by the following screenshots. **Note that it is NOT necessary to change the path anymore.**
+If you have not done so already, call
 
-1. Choose a language. 
+```R
+pkgbuild::has_build_tools(debug = TRUE)
+```
 
-We recommend English since that is what the screenshots below are in
+which will offer to install the correct version of Rtools if you do not already have it.
 
-[[/screenshots/01-Language.png|Language]]
-
-2. Scroll through this information, 
-
-[[/screenshots/02-Information.png|Information]]
-
-3. Choose a directory. 
-
-We recommend accepting the default C:\Rtools (note capitalization)
-
-[[/screenshots/03-Directory.png|Directory]]
-
-4. Select option. We recommend accepting the default 
-
-"Tools for building R packages from source"
-
-[[/screenshots/04-Options.png|Options]]
-
-5. Do not add rtools to system PATH but do save the version information in the registry. 
-
-[[/screenshots/05-Tasks.png|Tasks]] 
-
-6. Verify your selections and click Install. 
-
-You will have to wait a few minutes for it to finish.
-
-[[/screenshots/08-Install.png|Install]]
+If you want to install Rtools manually, download Rtools35.exe (even if you are using R 3.4.x) from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of Rtools installed, you should uninstall it first. We recommend that you accept all the default options. **Note that it is NOT necessary to change the path anymore.**
  
 ## Configuration
 
@@ -46,7 +22,7 @@ M <- file.path(dotR, "Makevars.win")
 if (!file.exists(M)) file.create(M)
 cat("\nCXX14FLAGS=-O3 -march=native",
     "CXX14 = $(BINPREF)g++ -m$(WIN) -std=c++1y",
-    "CXX11FLAGS=-O3 -march=native",
+    "CXX11FLAGS=-O3 -march=corei7",
     file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 (CXX1*FLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the default optimization level of 2.
