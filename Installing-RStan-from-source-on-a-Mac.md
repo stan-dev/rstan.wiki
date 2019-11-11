@@ -2,7 +2,7 @@ This page contains instructions for configuring your C++ toolchain on a Mac in o
 
 ### Prerequisite:  C++ toolchain and configuration
 
-We recommend using the [**macOS R toolchain installer**](https://github.com/coatless/r-macos-rtools#how-do-i-use-the-installer). However, if you have the Mojave version of the MacOS operating system, you need to use the Bash script [here](https://thecoatlessprofessor.com/programming/r-compiler-tools-for-rcpp-on-macos/).
+We recommend using the [**macOS R toolchain installer**](https://github.com/coatless/r-macos-rtools#how-do-i-use-the-installer).
 
 ### Optional: Installing RStan from source
 
