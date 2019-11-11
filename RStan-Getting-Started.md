@@ -81,7 +81,7 @@ which allows you to automatically save a bare version of a compiled Stan program
 
 Finally, if you use Windows, there will be a third startup message saying to execute
 ```R
-Sys.setenv(LOCAL_CPPFLAGS = '-march=native')
+Sys.setenv(LOCAL_CPPFLAGS = '-march=corei7')
 ```
 which is not necessary if you followed the C++ toolchain configuration advice in the previous section.
 
