@@ -57,7 +57,7 @@ M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Mak
 if (!file.exists(M)) file.create(M)
 cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
     if( grepl("^darwin", R.version$os)) "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256" else
-    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=native -mtune=native" else
+    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=corei7 -mtune=corei7" else
     "CXX14FLAGS += -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
@@ -77,12 +77,21 @@ file.edit(M)
 ```R
 library(rstan) # スタートアップのメッセージが表示される
 ```
-スタートアップのメッセージにあるように、もしマルチコアでメモリも十分にあるローカルマシンでrstanを使って並列で推定計算を実行させたい場合には、以下を実行します。
+起動時のメッセージにあるように、もしマルチコアでメモリも十分にあるローカルマシンでrstanを使って並列で推定計算を実行させたい場合には、以下を実行します。
 ```R
-rstan_options(auto_write = TRUE)
 options(mc.cores = parallel::detectCores())
 ```
-これらのoptionはそれぞれ、再コンパイルをしなくてすむようにコンパイル後のStanプログラムをハードディスクに保存すること、複数のマルコフ連鎖を並列で実行することを指定しています。
+起動時の2番目のメッセージに従って
+```R
+rstan_options(auto_write = TRUE)
+```
+を実行すると、（プログラムが変わらない限り）再コンパイルをしなくてすむように、コンパイル後のStanプログラムをハードディスクに保存します。
+
+最後にWindowsの場合には、起動時の3番目のメッセージに従って次を実行するとよいでしょう。
+```R
+Sys.setenv(LOCAL_CPPFLAGS = '-march=corei7')
+```
+もし前節でコンパイル設定のカスタマイズを行っている場合には、この実行は必要ありません。
 
 ### 例 1: Eight Schools
 
