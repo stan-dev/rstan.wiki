@@ -70,7 +70,7 @@ pop up and terminate your install (or, after the install, your library load). Th
 ```R
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
 ```
-before launching R and running one of the above commands. This can be setup as a permanent fix in the usual fashion. If you are using RStudio Server and want rstan to work for all your users, you can set the LD_LIBRARY_PATH in /etc/rstudio/rsession.conf, as
+before launching R and running one of the above commands. This can be setup as a permanent fix in the usual fashion. If you are using RStudio Server and want rstan to work for all your users, you can set the LD_LIBRARY_PATH in /etc/rstudio/rserver.conf, as
 ```R
 rsession-ld-library-path=/usr/local/lib:/usr/lib:/usr/local/lib64:/usr/lib64
 ```
