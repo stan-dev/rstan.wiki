@@ -27,13 +27,14 @@ In RStudio (preferably) or otherwise in R, execute once
 ```R
 pkgbuild::has_build_tools(debug = TRUE)
 ```
-to check your C++ toolchain using the pkgbuild package that gets installed when you install RStan. If this line ultimately returns `TRUE`, then your C++ toolchain is properly installed and you can jump to the next section.
+to check your C++ toolchain using the pkgbuild package that gets installed when you install RStan. If this line ultimately returns `TRUE`, then your C++ toolchain is properly installed and you can jump to the next section,
+unless you have the Catalina version of the Mac OSX operating system (see 3 below).
 
 Otherwise,
-* If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
-* If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Further information to [download and install rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) may be helpful, but you do NOT ordinarily need to continue to the section titled "Installing RStan from source".
-* If you use a Mac, a link will appear but do not click on it. Instead go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
-* If you use Linux (including Windows Subsystem for Linux), then go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
+1. If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools. Click Yes and wait until the installation is finished.
+2. If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Further information to [download and install rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) may be helpful, but you do NOT ordinarily need to continue to the section titled "Installing RStan from source".
+3. If you use a Mac, a link will appear but do not click on it. Instead go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
+4. If you use Linux (including Windows Subsystem for Linux), then go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
 
 If you follow the above instructions but are not successful you can get help from the [Stan Discourse Forum](http://discourse.mc-stan.org/) but be sure to tell us what your operating system is, whether you use RStudio, and what is the output when you try the above.
 
