@@ -6,6 +6,8 @@ Almost all install instructions below are for the aforementioned version of RSta
 
 In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com/products/rstudio/download/preview/) version 1.2.x or later because it has great support for Stan.
 
+**If you are running a Mac with Catalina on it, you need to follow [these installation instructions](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac) to manually configure the C++ toolchain and then install rstan from source.**
+
 ### Installation of RStan
 
 To be on the safe side, it is sometimes necessary to remove any existing RStan via
