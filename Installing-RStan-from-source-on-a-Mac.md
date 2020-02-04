@@ -2,7 +2,7 @@ This page contains instructions for configuring your C++ toolchain on a Mac in o
 
 ### Prerequisite:  C++ toolchain and configuration
 
-We recommend using the [**macOS R toolchain installer**](https://github.com/coatless/r-macos-rtools#how-do-i-use-the-installer) for _pre-Catalina_ versions of the operating system. **If you have Catalina**, then you need to follow these [instructions](https://thecoatlessprofessor.com/programming/cpp/r-compiler-tools-for-rcpp-on-macos/) starting from "Manual Install Guide" to download and configure your C++ toolchain.
+We recommend using the [**macOS R toolchain installer**](https://github.com/coatless/r-macos-rtools#how-do-i-use-the-installer) for _pre-Catalina_ versions of the operating system. **If you have Catalina**, then you need to open it by pressing CTRL+right-click and then clicking Open in order to bypass the security settings that took effect on Macs with Catalina on January 1, 2020.
 
 ### Optional: Installing RStan from source
 
