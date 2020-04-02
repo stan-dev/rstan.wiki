@@ -15,7 +15,7 @@ if (file.exists(".RData")) file.remove(".RData")
 ```
 Then, restart R.
 
-In most cases, you can simply type (exactly like this)
+If you are using the Catalina version of the Mac Operating System, go to [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac). Otherwise, you can usually simply type (exactly like this)
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
