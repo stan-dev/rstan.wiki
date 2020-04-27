@@ -91,10 +91,10 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
-We start by writing a Stan program for the model in a text file. If you are using RStudio version 1.2.x or greater, click on File -> New File -> Stan File . Otherwise, open your favorite text editor. Either way, paste in the following and save your work to a file called `8schools.stan` in R's working directory (which can be seen by executing `getwd()`)
+We start by writing a Stan program for the model in a text file. If you are using RStudio version 1.2.x or greater, click on File -> New File -> Stan File . Otherwise, open your favorite text editor. Either way, paste in the following and save your work to a file called `schools.stan` in R's working directory (which can be seen by executing `getwd()`)
 
 ```stan
-// saved as 8schools.stan
+// saved as schools.stan
 data {
   int<lower=0> J;         // number of schools 
   real y[J];              // estimated treatment effects
@@ -127,7 +127,7 @@ schools_dat <- list(J = 8,
 And we can get a fit with the following R command. Note that the argument to `file = ` should point to where the file is on your file system unless you have put it in the working directory of R in which case the below will work. 
 ```R
 
-fit <- stan(file = '8schools.stan', data = schools_dat)
+fit <- stan(file = 'schools.stan', data = schools_dat)
 ```
 
 The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
