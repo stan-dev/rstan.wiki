@@ -1,4 +1,4 @@
-(Translation: Luiz Max Carvalho; revision: Marco Inácio)
+(Translation: Luiz Max Carvalho; revision: Marco Inácio, Daniel Marcelino)
 
 <br>
 
@@ -12,7 +12,7 @@ Além disso, recomendamos fortemente que você use o [RStudio](https://www.rstud
 
 ### Instalação do RStan
 
-Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema rodando
+Por precaução, muitas vezes é necessário remover qualquer Rstan existente no sistema executando o comando a seguir:
 ```R
 remove.packages("rstan")
 if (file.exists(".RData")) file.remove(".RData")
