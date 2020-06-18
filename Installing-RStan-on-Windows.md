@@ -1,0 +1,1 @@
+Initiation à Rstan et prise en main pour la modélisation statistique : exemple de la régression linéaire simple.
