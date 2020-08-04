@@ -2,9 +2,6 @@ RStan is the [R](http://www.r-project.org/) interface to Stan. For more informat
 
 ### Latest Version: _2.21.1_  &nbsp; <small>(July 2020)</small>
 
-**Note for Windows users:** please make sure you have RTools installed (see [Checking the C++ Toolchain](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started/_edit#checking-the-c-toolchain), below) but otherwise please use the instructions at https://discourse.mc-stan.org/t/rstan-on-windows/16673 instead of the instructions on this page until further notice. 
-
-
 Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. If necessary you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
 In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com) version 1.2.x or later because it has great support for Stan.
