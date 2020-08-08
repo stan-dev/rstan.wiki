@@ -46,17 +46,17 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 if (!file.exists(M)) file.create(M)
-cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
-    if( grepl("^darwin", R.version$os)) "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256" else 
-    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=corei7 -mtune=corei7" else
+cat(if( grepl("^darwin", R.version$os)) "\nCXX14FLAGS=-O3 -march=native -mtune=native -arch x86_64 -ftemplate-depth-256" else 
+    if (.Platform$OS.type == "windows") "\nCXX14FLAGS=-O3 -mtune=native -mmmx -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2" else
     "CXX14FLAGS += -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
-However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in rare cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. If you ever need to change anything with your C++ toolchain configuration, you can execute
+However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in some cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. In particular `-march=native` is now known to cause problems in Windows. If you ever need to change anything with your C++ toolchain configuration, you can execute
 ```R
 M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 file.edit(M)
 ```
+or edit the text file directly in `~/.R`. On Windows this location is often `C:/Users/USERNAME/Documents/.R`. Finally, on Windows it should not currently be necessary to specify any compiler flags at all, so if you are having problems, you can remove your `Makevars.win` file entirely.
 
 ### How to Use RStan
 
@@ -77,13 +77,9 @@ In addition, you should follow the second startup message that says to execute
 ```R
 rstan_options(auto_write = TRUE)
 ```
-which allows you to automatically save a bare version of a compiled Stan program to the hard disk so that it does not need to be recompiled (unless you change it).
+which allows you to automatically save a bare version of a compiled Stan program to the hard disk so that it does not need to be recompiled (unless you change it). You will need to run these commands each time you load the **rstan** library.
 
-Finally, if you use Windows, there will be a third startup message saying to execute
-```R
-Sys.setenv(LOCAL_CPPFLAGS = '-march=corei7')
-```
-which is not necessary if you followed the C++ toolchain configuration advice in the previous section.
+Finally, if you use Windows, there will be a third startup message saying not to use `--march=native` compiler flag. You can ignore this warning if you followed the steps above and your `Makevars.win` file does not contain this flag.
 
 #### Example 1: Eight Schools
 
