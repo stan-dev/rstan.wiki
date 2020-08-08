@@ -127,7 +127,7 @@ fit <- stan(file = 'schools.stan', data = schools_dat)
 ```
 
 The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
-`stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
+`stanfit`. On Windows you may get a warning about `g++` not being found but this appears to be harmless. Methods such as `print`, `plot`, and `pairs` are associated with the
 fitted result so we can use the following code to check out the results in `fit`. 
 `print` provides a summary for the parameter of the model as well
 as the log-posterior with name `lp__` (see the following example output).
