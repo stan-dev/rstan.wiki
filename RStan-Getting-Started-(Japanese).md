@@ -2,11 +2,11 @@
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
 
 RStanはStanを[R](https://www.r-project.org)から使うためのインターフェースです。Stanについてもっと知りたい場合はStanのWebサイトを見てください。http://mc-stan.org/
-## Latest Version: _2.19.2_ <small>(2019年7月)</small>
+## Latest Version: _2.21.1_ <small>(2020年7月)</small>
 
 下の説明のほとんどは最新バージョンのRStanに関するものです。Rのバージョンは3.4.0かそれ以降が必要です。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
 
-あと、ユーザには[RStudio](https://www.rstudio.com/products/rstudio/download/)のバージョン1.2.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
+あと、ユーザには[RStudio](https://www.rstudio.com/)のバージョン1.2.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
 
 ## RStanのインストール
 
@@ -19,7 +19,7 @@ if (file.exists(".RData")) file.remove(".RData")
 
 それからRを再起動します。
 
-通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
+もしMacのCatalinaを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
 
 ```R
 install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
@@ -29,20 +29,18 @@ install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRU
 
 
 ## C++コンパイラ
-できればRStudioで、またはRコンソールで以下を実行します。
+C++コンパイラがインストールされているかチェックするために、できればRStudio上で、またはRコンソール上で以下を実行します。
 
 ```R
 pkgbuild::has_build_tools(debug = TRUE)
 ```
 
-この結果の最後で`TRUE`が返ってこれば、C++コンパイラは正しくインストールされているので、次の節まで進んでOKです。
+それから、
 
-そうでない場合は、
-
-- WindowsとRStudioを使用している場合（推奨）、ポップアップウィンドウが出てきてRtoolsをインストールするか聞いてくるでしょう。Yesをクリックしてインストールが終わるのを待って下さい。
-- WindowsでRStudioを使用していない場合、Rコンソール上でRtoolsのインストールを指示するメッセージが出てくるのでそれに従って下さい。詳しくは[Rtoolsのダウンロードとインストール](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools)が参考になると思いますが、ふつうは"Installing RStan from source"（ソースからのインストール）の節で書かれていることが必要になることはありません。
-- Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
-- Linuxを使っている場合、[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)に従って下さい。
+1. WindowsとRStudioを使用している場合（推奨）、もしRtoolsがない場合にはポップアップウィンドウが出てきてRtoolsをインストールするか聞いてくるでしょう。Yesをクリックして1分ぐらいインストールが終わるのを待って下さい。
+2. WindowsでRStudioを使用していない場合、Rコンソール上でRtoolsのインストールを指示するメッセージが出てくるのでそれに従って下さい。詳しくは[Rtoolsのダウンロードとインストール](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools)が参考になると思いますが、ふつうは"Installing RStan from source"（ソースからのインストール）の節で書かれていることが必要になることはありません。
+3. Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
+4. Linuxを使っている場合、[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)に従って下さい。
 
 上の指示に従ってもインストールがうまくいかない場合、[Stan Discourse Forum](http://discourse.mc-stan.org/)で聞くか、日本語がよければ[r-wakalang](https://r-wakalang.slack.com/messages/C0G1TD69Y/)というslackのrstanチャンネルで聞くとよいでしょう。その場合、OSの情報、RStudioを使っているか否か、指示に従った結果の出力の情報をあわせて教えて下さい。
 
@@ -55,20 +53,21 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 if (!file.exists(M)) file.create(M)
-cat("\nCXX14FLAGS=-O3 -march=native -mtune=native",
-    if( grepl("^darwin", R.version$os)) "CXX14FLAGS += -arch x86_64 -ftemplate-depth-256" else
-    if (.Platform$OS.type == "windows") "CXX11FLAGS=-O3 -march=corei7 -mtune=corei7" else
-    "CXX14FLAGS += -fPIC",
+cat(if( grepl("^darwin", R.version$os)) "\nCXX14FLAGS=-O3 -march=native -mtune=native -arch x86_64 -ftemplate-depth-256" else 
+    if (.Platform$OS.type == "windows") "\nCXX14FLAGS=-O3 -mtune=native -mmmx -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2" else
+    "CXX14FLAGS = -fPIC",
     file = M, sep = "\n", append = TRUE)
 ```
 
-しかしながら、最適化レベルを`O3`にすると他のパッケージで問題を起こすことがあります。また、`-march=native -mtune=native`を指定するとStanのプログラムが動かないことがあります。もしC++コンパイラの設定を変えたい場合には、以下を実行してください。
+しかしながら、最適化レベルを`O3`にすると他のパッケージで問題を起こすことがあります。また、`-march=native -mtune=native`を指定するとStanのプログラムが動かないことがあります。特にWindowsでは`-march=native`が問題を起こすことが知られています。もしC++コンパイラの設定を変えたい場合には、以下を実行してください。
 
 
 ```R
 M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 file.edit(M)
 ```
+
+もしくは、`~/.R`以下にあるテキストファイルを直接編集しましょう。Windowsでは、この場所はたいてい`C:/Users/USERNAME/Documents/.R`です。最後に、Windowsでは今のところコンパイラフラグを指定する必要はないはずなので、問題がある場合は`Makevars.win`ファイルを完全に削除してください。
 
 ## RStanの使用方法
 
