@@ -72,9 +72,9 @@ file.edit(M)
 ## RStanの使用方法
 
 ### rstanのload
-パッケージ名は「rstan」（すべて小文字）です、だから `library(rstan)` でrstanをloadする必要があります。
+パッケージ名は「rstan」（すべて小文字）です、だから `library(rstan)` でrstanパッケージを読み込む必要があります。
 ```R
-library(rstan) # スタートアップのメッセージが表示される
+library(rstan) # 起動時のメッセージが表示される
 ```
 起動時のメッセージにあるように、もしマルチコアでメモリも十分にあるローカルマシンでrstanを使って並列で推定計算を実行させたい場合には、以下を実行します。
 ```R
@@ -84,19 +84,15 @@ options(mc.cores = parallel::detectCores())
 ```R
 rstan_options(auto_write = TRUE)
 ```
-を実行すると、（プログラムが変わらない限り）再コンパイルをしなくてすむように、コンパイル後のStanプログラムをハードディスクに保存します。
+を実行すると、（プログラムが変わらない限り）再コンパイルをしなくてすむように、コンパイル後のStanプログラムをハードディスクに保存します。これらのコマンドは`rstan`パッケージを読み込むたびに実行する必要があるでしょう。
 
-最後にWindowsの場合には、起動時の3番目のメッセージに従って次を実行するとよいでしょう。
-```R
-Sys.setenv(LOCAL_CPPFLAGS = '-march=corei7')
-```
-もし前節でコンパイル設定のカスタマイズを行っている場合には、この実行は必要ありません。
+最後に、Windowsでは起動時の3番目のメッセージが表示され、`--march=native`というコンパイラフラグを使わないように言ってくるでしょう。前述のステップに従っていて`Makevars.win`ファイルがこのフラグを含んでいない場合、このメッセージを無視してかまいません。
 
 ### 例 1: Eight Schools
 
 これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
-はじめに、モデルをStanプログラムで書きます。RStudioを使っている場合は、メニューの[File]-[New File]-[Stan File]をクリックします。そうでない場合には、あなたのお気に入りのエディタを起動してください。そして、以下の内容をファイルに入力して`8schools.stan`という名前でRの作業ディレクトリに保存します。作業ディレクトリは`getwd()`を実行することで確認できます。
+はじめに、モデルをStanプログラムで書きます。RStudioを使っている場合は、メニューの[File]-[New File]-[Stan File]をクリックします。そうでない場合には、あなたのお気に入りのエディタを起動してください。そして、以下の内容をファイルに入力して`schools.stan`という名前でRの作業ディレクトリに保存します。作業ディレクトリは`getwd()`を実行することで確認できます。
 
 ```stan
 data {
@@ -137,10 +133,10 @@ schools_dat <- list(J = 8,
 以下のRコードでモデルをフィッティングさせることができます。もし、作業ディレクトリにStanプログラムを作成しなかった場合には、引数の`file = `はその場所（ファイルのパス）を指定する必要があります。
 
 ```R
-fit <- stan(file = '8schools.stan', data = schools_dat)
+fit <- stan(file = 'schools.stan', data = schools_dat)
 ```
 
-`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。実行の際にWindowsでは`g++`が見つからない旨の警告が表示されるかもしれませんが、無害だと思います。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
 特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`・`as.matrix`・`as.data.frame`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
