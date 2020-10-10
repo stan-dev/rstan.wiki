@@ -6,6 +6,14 @@ Almost all install instructions below are for the aforementioned version of RSta
 
 In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com) version 1.2.x or later because it has great support for Stan.
 
+### Configuring C++ Toolchain
+
+Prior to installing RStan, you need to configure your R installation to be able to compile C++ code. Follow the link below for your respective operating system for more instructions:
+
+ - [Windows - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Windows---Configuring-C---Toolchain)
+ - [Mac - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac)
+ - [Linux - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)
+
 ### Installation of RStan
 
 To be on the safe side, it is sometimes necessary to remove any existing RStan via
@@ -19,44 +27,29 @@ If you are using the Catalina version of the Mac Operating System, go to [here](
 ```R
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-However, if you use Linux or if `getOption("pkgType")` has been set to `"source"` or if R asks you whether you want to install the latest version of RStan from source, then go to the corresponding page for [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac), or [Linux](Installing-RStan-on-Linux).
 
-### Checking the C++ Toolchain
+Before moving to the next section verify that the following packages are at or above the indicated version:
 
-In RStudio (preferably) or otherwise in R, execute once
+ - ```rstan```: 2.21.2
+ - ```StanHeaders```: 2.21.0-6
+ - ```inline```: 0.3.16
+
+### Verify Installation
+
+To verify your installation, you can run the RStan example/test model:
 ```R
-pkgbuild::has_build_tools(debug = TRUE)
+library(rstan)
+example(stan_model,run.dontrun = TRUE)
 ```
-to check your C++ toolchain using the pkgbuild package that gets installed when you install RStan.
 
-Then,
-1. If you use Windows and RStudio (recommended), a pop-up will appear asking if you want to install Rtools, if you do not already have it. Click Yes and wait about a minute until the installation is finished.
-2. If you use Windows but not RStudio, a message will appear in the R console telling you to install Rtools. Further information to [download and install rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) may be helpful, but you do NOT ordinarily need to continue to the section titled "Installing RStan from source".
-3. If you use a Mac, a link will appear but do not click on it. Instead go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
-4. If you use Linux (including Windows Subsystem for Linux), then go [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
-
-If you follow the above instructions but are not successful you can get help from the [Stan Discourse Forum](http://discourse.mc-stan.org/) but be sure to tell us what your operating system is, whether you use RStudio, and what is the output when you try the above.
-
-### Configuration of the C++ Toolchain
-
-This step is optional, but it can result in compiled Stan programs that execute much faster than they otherwise would. Simply paste the following into R once
-
+The model should then compile and sample. You may also see the warning:
 ```R
-dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
-if (!file.exists(M)) file.create(M)
-cat(if( grepl("^darwin", R.version$os)) "\nCXX14FLAGS=-O3 -march=native -mtune=native -arch x86_64 -ftemplate-depth-256" else 
-    if (.Platform$OS.type == "windows") "\nCXX14FLAGS=-O3 -mtune=native -mmmx -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2" else
-    "CXX14FLAGS = -fPIC",
-    file = M, sep = "\n", append = TRUE)
+Warning message:
+In system(paste(CXX, ARGS), ignore.stdout = TRUE, ignore.stderr = TRUE) :
+  'C:/rtools40/usr/mingw_/bin/g++' not found
 ```
-However, be advised that setting the optimization level to `O3` may cause problems for packages besides RStan and that, in some cases, specifying `-march=native -mtune=native` may cause Stan programs to not work. In particular `-march=native` is now known to cause problems in Windows. If you ever need to change anything with your C++ toolchain configuration, you can execute
-```R
-M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
-file.edit(M)
-```
-or edit the text file directly in `~/.R`. On Windows this location is often `C:/Users/USERNAME/Documents/.R`. Finally, on Windows it should not currently be necessary to specify any compiler flags at all, so if you are having problems, you can remove your `Makevars.win` file entirely.
+
+This is safe to ignore and will be removed in the next RStan release.
 
 ### How to Use RStan
 
