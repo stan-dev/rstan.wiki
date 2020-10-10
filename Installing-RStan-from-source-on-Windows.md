@@ -56,7 +56,7 @@ Sys.getenv("BINPREF")
 
 ## RTools4 Installation
 
-The first step is to install RTools4 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/
+The next step is to install RTools4 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/
 
 Make sure that you follow the instructions that put RTools on the path. Repeated here for clarity:
 ```
