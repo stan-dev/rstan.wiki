@@ -1,1 +1,0 @@
-Préparation à la formation dispensée par Amani Bienvenu.
