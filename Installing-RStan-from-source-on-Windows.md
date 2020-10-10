@@ -1,31 +1,78 @@
-In most cases, this page is not necessary. It is only necessary if you need to install RStan from source or are developing a package that comes with Stan programs, which requires some additional configuration to the C++ toolchain provided by Rtools.
+# R 3.6
 
-#### Download and Install Rtools
+## Install RTools
 
-If you have not done so already, call
+The first step is to RTools3.5 from CRAN, also linked here: https://cran.r-project.org/bin/windows/Rtools/history.html
 
-```R
-pkgbuild::has_build_tools(debug = TRUE)
+Next, we need to configure R to be able to find the installed toolchain. To do this, we need to add the RTools directory to the system PATH variable and set the BINPREF variable to point to the right compilers. We'll use the ```pkgbuild``` package to find the RTools installation directory (this is an RStan dependency, and so would have been installed regardless):
+```
+install.packages("pkgbuild")
+
+rt_path = pkgbuild::rtools_path()
+rt_bin = paste0(substr(rt_path,1,nchar(rt_path)-4),"/mingw_$(WIN)/bin/")
+writeLines(paste0('PATH="',rt_path,';${PATH}"'), con = "~/.Renviron")
+writeLines(paste0('Sys.setenv(BINPREF = "',rt_bin,'")'), con = "~/.Rprofile")
 ```
 
-which will offer to install the correct version of Rtools if you do not already have it.
-
-If you want to install Rtools manually, download Rtools35.exe (even if you are using R 3.4.x) from http://cran.r-project.org/bin/windows/Rtools/. If you have a previous version of Rtools installed, you should uninstall it first. We recommend that you accept all the default options. **Note that it is NOT necessary to change the path anymore.**
- 
-## Configuration
-
-The code below should work to create or edit a personal Makevars [file](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation) programmatically from R:
-```R
-dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, "Makevars.win")
-if (!file.exists(M)) file.create(M)
-cat("\nCXX14FLAGS=-O3 -march=corei7 -mtune=corei7",
-    "CXX14 = $(BINPREF)g++ -m$(WIN) -std=c++1y",
-    "CXX11FLAGS=-O3 -march=corei7 -mtune=corei7",
-    file = M, sep = "\n", append = TRUE)
+Then restart R and verify that the toolchain has been found by installing an R package from source:
 ```
-Be advised that setting the optimization level to 3 (CXX1*FLAGS=-O3) may prevent some other R packages from installing from source if they are only tested with the default optimization level of 2.
+install.packages("jsonlite",type="source")
+```
+
+# R4.0 
+
+## Remove old RStan configuration
+
+If you had previously installed RStan under 3.6 you may have some configuration files left over that will cause issues under R4.0.
+
+The first thing to check is whether the ```BINPREF``` environment variable is pointing to the old RTools installation by running ```Sys.getenv("BINPREF")```.
+
+You can skip to the next section if your output looks like the following:
+```
+Sys.getenv("BINPREF")
+[1] ""
+```
+
+However, if your output looks like:
+```
+Sys.getenv("BINPREF")
+[1] "C:/Rtools/mingw_$(WIN)/bin/"
+```
+Then you need to check whether your ```.Rprofile``` file has been configured to set this variable on R startup. If you run the following command and get the output:
+```
+readLines("~/.Rprofile")
+[1] "Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")"
+```
+
+Then you need to delete your ```.Rprofile``` file. You can get the location of this file by running:
+```
+file.path(Sys.getenv("HOME"), ".Rprofile")
+```
+Delete that file and then restart R. If ```BINPREF``` is no longer set, then you should get the following output:
+```
+Sys.getenv("BINPREF")
+[1] ""
+```
+
+## RTools4 Installation
+
+The first step is to install RTools4 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/
+
+Make sure that you follow the instructions that put RTools on the path. Repeated here for clarity:
+```
+writeLines('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', con = "~/.Renviron")
+```
+
+Then restart R and verify that RTools is being found via:
+```
+Sys.which("make")
+## "C:\\rtools40\\usr\\bin\\make.exe"
+```
+
+And that you can install packages from source:
+```
+install.packages("jsonlite", type = "source")
+```
 
 # Installing RStan from source
 
