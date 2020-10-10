@@ -7,7 +7,20 @@ We recommend using the [**macOS R toolchain installer**](https://github.com/coat
 ```R
 install.packages("Rcpp", repos = "https://rcppcore.github.io/drat")
 ```
+
+You can then enable some compiler optimizations to improve the estimation speed of the model:
+
+```R
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!file.exists(dotR)) dir.create(dotR)
+M <- file.path(dotR, "Makevars")
+if (!file.exists(M)) file.create(M)
+cat("\nCXX14FLAGS += -O3 -mtune=native -arch x86_64 -ftemplate-depth-256",
+    file = M, sep = "\n", append = FALSE)
+```
+
 and then install RStan from source as explained below.
+
 
 ### Optional: Installing RStan from source
 
