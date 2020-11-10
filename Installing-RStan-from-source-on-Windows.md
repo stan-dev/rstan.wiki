@@ -8,7 +8,7 @@ Next, we need to configure R to be able to find the installed toolchain. To do t
 ```
 install.packages("pkgbuild")
 
-rt_path = pkgbuild::rtools_path()
+rt_path = gsub("\\","/",pkgbuild::rtools_path(),fixed=T)
 rt_bin = paste0(substr(rt_path,1,nchar(rt_path)-4),"/mingw_$(WIN)/bin/")
 writeLines(paste0('PATH="',rt_path,';${PATH}"'), con = "~/.Renviron")
 writeLines(paste0('Sys.setenv(BINPREF = "',rt_bin,'")'), con = "~/.Rprofile")
