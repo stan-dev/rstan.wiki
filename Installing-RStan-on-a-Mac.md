@@ -19,7 +19,9 @@ cat("\nCXX14FLAGS += -O3 -mtune=native -arch x86_64 -ftemplate-depth-256",
     file = M, sep = "\n", append = FALSE)
 ```
 
-and then install RStan from source as explained below.
+If you have Catalina or later then you can now continue to install the RStan binary
+with the instructions at [Installation of RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#installation-of-rstan).
+Otherwise see below to install RStan from source.
 
 
 ### Optional: Installing RStan from source
