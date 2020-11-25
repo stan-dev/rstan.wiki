@@ -14,8 +14,9 @@ RStan 是以 [R](http://www.r-project.org/) 作為操作界面以此來執行Sta
 
 首先，根據您所使用的作業系統並參考下列連結安裝Rstan：
 
-  * [Mac 或 Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Mac-or-Linux)
+  * [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac)
   * [Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Windows)
+  * [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)
 
 假如您已經依上述連結安裝但卻無法安裝成功，您可以到Stan的論壇發表討論您所遇到問題：
 
