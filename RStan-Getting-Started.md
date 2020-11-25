@@ -11,7 +11,7 @@ In addition, we strongly recommend that you use [RStudio](https://www.rstudio.co
 Prior to installing RStan, you need to configure your R installation to be able to compile C++ code. Follow the link below for your respective operating system for more instructions:
 
  - [Windows - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows)
- - [Mac - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac)
+ - [Mac - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac)
  - [Linux - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)
 
 ### Installation of RStan
