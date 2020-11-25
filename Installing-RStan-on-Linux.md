@@ -36,7 +36,7 @@ cat("\nCXX14FLAGS=-O3 -march=native -mtune=native -fPIC",
 ```
 Note that your compiler may have a version number postfix, such as `g++-7` or `clang++-6.0`.
 
-As of version 2.21, RStan depends on the ```V8``` R package. For Linux, this means that you need have the ```libv8``` library installed on your system. There are instructions for installing this library on a variety of distributions on the ``V8``` Github: https://github.com/jeroen/V8.
+As of version 2.21, RStan depends on the ```V8``` R package. For Linux, this means that you need have the ```libv8``` library installed on your system. There are instructions for installing this library on a variety of distributions on the ```V8``` Github: https://github.com/jeroen/V8.
 
 If, however, you are not able to install the ```libv8``` library on your particular system, you can request that a static build be downloaded during the R package installation. This is done via:
 ```
