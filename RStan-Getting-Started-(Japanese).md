@@ -19,13 +19,13 @@ if (file.exists(".RData")) file.remove(".RData")
 
 それからRを再起動します。
 
-もしMacのCatalinaを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
+もしMacのCatalinaを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
 
 ```R
 install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
 ```
 
-しかしながら、もしLinuxを使っているか、`getOption("pkgType")`を`"source"`に設定しているか、RがRStanの最新バージョンをソースからインストールしたいか聞いてくる場合には、対応する[Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows), [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac), [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)のページを読んで下さい。
+しかしながら、もしLinuxを使っているか、`getOption("pkgType")`を`"source"`に設定しているか、RがRStanの最新バージョンをソースからインストールしたいか聞いてくる場合には、対応する[Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows), [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac), [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)のページを読んで下さい。
 
 
 ## C++コンパイラ
@@ -39,7 +39,7 @@ pkgbuild::has_build_tools(debug = TRUE)
 
 1. WindowsとRStudioを使用している場合（推奨）、もしRtoolsがない場合にはポップアップウィンドウが出てきてRtoolsをインストールするか聞いてくるでしょう。Yesをクリックして1分ぐらいインストールが終わるのを待って下さい。
 2. WindowsでRStudioを使用していない場合、Rコンソール上でRtoolsのインストールを指示するメッセージが出てくるのでそれに従って下さい。詳しくは[Rtoolsのダウンロードとインストール](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools)が参考になると思いますが、ふつうは"Installing RStan from source"（ソースからのインストール）の節で書かれていることが必要になることはありません。
-3. Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
+3. Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
 4. Linuxを使っている場合、[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)に従って下さい。
 
 上の指示に従ってもインストールがうまくいかない場合、[Stan Discourse Forum](http://discourse.mc-stan.org/)で聞くか、日本語がよければ[r-wakalang](https://r-wakalang.slack.com/messages/C0G1TD69Y/)というslackのrstanチャンネルで聞くとよいでしょう。その場合、OSの情報、RStudioを使っているか否か、指示に従った結果の出力の情報をあわせて教えて下さい。
