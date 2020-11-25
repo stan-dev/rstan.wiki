@@ -39,7 +39,7 @@ Se essa linha de código retorna `TRUE`, então sua _toolchain_ está instalada 
 Caso contrário,
 * Se você utiliza Windows e RStudio (recomendado), uma janela  _pop-up_ vai aparecer perguntando se você deseja instalar o Rtools. Clique em Yes/Sim e espere a instalação terminar.
 * Se você utiliza Windows mas não o RStudio, uma mensagem aparecerá no console do R dizendo-lhe para instalar o Rtools. Mais informações sobre [baixar e instalar rtools](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools) podem ser úteis, mas você normalmente NÃO precisa ir para a seção intitulada "Instalando o RStan a partir da fonte".
-* Se você utiliza Mac, um link irá aparecer, mas não clique nele. Em vez disso, vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-a-Mac#prerequisite--c-toolchain-and-configuration)
+* Se você utiliza Mac, um link irá aparecer, mas não clique nele. Em vez disso, vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac#prerequisite--c-toolchain-and-configuration)
 * Se você utiliza Linux (incluindo o subsistema Windows para Linux), então vá [aqui](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux).
 
 Se você seguir as instruções acima mas não obtiver sucesso, pode obter ajuda no [Forum do Stan no Discourse](http://discourse.mc-stan.org/) mas por favor se certifique de mencionar qual o seu sistema operacional e também de informar se você está utilizando ou não o RStudio e qual o _output_ quando você tenta as instruções acima. 
