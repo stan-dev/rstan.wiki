@@ -24,7 +24,7 @@ Na maioria dos casos você pode simplesmente digitar (exatamente dessa forma)
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 
-No entanto, se você usa o Linux, ou se `getOption("pkgType")` está configurado para `"source"`, ou ainda, se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir do código-fonte ("from source"), vá até a página correspondente para cada plataforma: [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-from-source-on-a-Mac) ou [Linux](Installing-RStan-on-Linux).
+No entanto, se você usa o Linux, ou se `getOption("pkgType")` está configurado para `"source"`, ou ainda, se o R perguntar se você deseja instalar a versão mais recente do Rstan a partir do código-fonte ("from source"), vá até a página correspondente para cada plataforma: [Windows](Installing-RStan-from-source-on-Windows), [Mac](Installing-RStan-on-a-Mac) ou [Linux](Installing-RStan-on-Linux).
 
 
 ### Conferindo o conjunto de ferramentas ("toolchain") C++.
