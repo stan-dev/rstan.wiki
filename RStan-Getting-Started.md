@@ -2,9 +2,9 @@ RStan is the [R](http://www.r-project.org/) interface to Stan. For more informat
 
 ### Latest Version: _2.21.1_  &nbsp; <small>(July 2020)</small>
 
-Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. If necessary you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
+Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. However, using R version 4.0.0 or later is strongly recommended. If necessary, you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
-In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com) version 1.2.x or later because it has great support for Stan.
+In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com) version 1.4.x or later because it has great support for Stan.
 
 ### Configuring C++ Toolchain
 
@@ -23,23 +23,17 @@ if (file.exists(".RData")) file.remove(".RData")
 ```
 Then, restart R.
 
-If you are using a pre Catalina version of the Mac Operating System, go to [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac#optional-installing-rstan-from-source). Otherwise, you can usually simply type (exactly like this)
+If you are using R version 3.x on a Mac, go to [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac#optional-installing-rstan-from-source). Otherwise, you can usually simply type (exactly like this)
 ```R
+Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1) # only necessary for Linux without the nodejs library / headers
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
-
-Before moving to the next section verify that the following packages are at or above the indicated version:
-
- - ```rstan```: 2.21.2
- - ```StanHeaders```: 2.21.0-6
- - ```inline```: 0.3.16
 
 ### Verify Installation
 
 To verify your installation, you can run the RStan example/test model:
 ```R
-library(rstan)
-example(stan_model,run.dontrun = TRUE)
+example(stan_model, package = "rstan", run.dontrun = TRUE)
 ```
 
 The model should then compile and sample. You may also see the warning:
