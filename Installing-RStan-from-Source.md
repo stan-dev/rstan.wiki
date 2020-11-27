@@ -68,7 +68,6 @@ to install the development version of RStan from GitHub.
 
 First, ensure that you have configured your system to be able to compile C++ by following the instructions in [Linux - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C-Toolchain-for-Linux).
 
-
 You are now ready to install RStan from source. Execute in R
 ```R
 remove.packages("rstan")
