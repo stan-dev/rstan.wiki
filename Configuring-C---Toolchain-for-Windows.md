@@ -74,5 +74,5 @@ And that you can install packages from source:
 install.packages("jsonlite", type = "source")
 ```
 
-If you wish to install RStan from source, then go to [her](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-Source#windows). Otherwise, return to the [Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) page to install RStan normally.
+If you wish to install RStan from source, then go to [here](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-Source#windows). Otherwise, return to the [Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) page to install RStan normally.
 
