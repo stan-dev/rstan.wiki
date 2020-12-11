@@ -80,7 +80,7 @@ Now that the c++ toolchain has been configured, you can enable some compiler opt
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, "Makevars")
+M <- file.path(dotR, "Makevars.win")
 if (!file.exists(M)) file.create(M)
 cat("\n CXX14FLAGS += -mtune=native -O3 -mmmx -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2",
     file = M, sep = "\n", append = FALSE)
