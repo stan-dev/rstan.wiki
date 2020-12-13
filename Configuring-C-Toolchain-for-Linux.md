@@ -44,4 +44,4 @@ Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1)
 install.packages("V8")
 ```
 
-At this point, you can proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan) if you have installed the binary version of it or otherwise build it from source.
+At this point, you can proceed to [How to Use RStan](RStan-Getting-Started#how-to-use-rstan) if you have installed the binary version of it or otherwise [build it from source](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-Source#linux).
