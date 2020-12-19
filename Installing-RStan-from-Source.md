@@ -18,7 +18,7 @@ install.packages("rstan", type = "source")
 
 Or to install the development version of RStan from GitHub:
 ```R
-remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", build_opts = "")
+remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan")
 ```
 
 Finally, you can test that your installation is working by running:
@@ -59,8 +59,7 @@ install.packages("rstan", type = "source")
 ```
 to install the CRAN version of RStan from source or
 ```R
-remotes::install_github("stan-dev/rstan", ref = "develop", 
-                        subdir = "rstan/rstan", build_opts = "")
+remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan")
 ```
 to install the development version of RStan from GitHub.
 
@@ -84,7 +83,7 @@ install.packages("rstan", type = "source")
 ```
 to install the CRAN version of RStan from source or
 ```R
-remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", build_opts = "")
+remotes::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan")
 ```
 to install the development version of RStan from GitHub.
 
