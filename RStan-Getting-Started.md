@@ -45,6 +45,20 @@ In system(paste(CXX, ARGS), ignore.stdout = TRUE, ignore.stderr = TRUE) :
 
 This is safe to ignore and will be removed in the next RStan release.
 
+If the example model fails with the error:
+```R
+Error in compileCode(f, code, language = language, verbose = verbose) : 
+  C:/rtools40/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.3.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:/Program Files/R/R-4.0.3/library/rstan/lib/x64/libStanServices.a(stan_fit.o):stan_fit.cpp:(.rdata$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1]+0x0): multiple definition of `boost::math::detail::bessel_j0<long double>(long double)::P1'; file1da012a9cf.o:file1da012a9cf.cpp:(.data$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1]+0x0): first defined hereC:/rtools40/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.3.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:/Program Files/R/R-4.0.3/library/rstan/lib/x64/libStanServices.a(stan_fit.o):stan_fit.cpp:(.rdata$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2QC[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2QC]+0x0): multiple definition of `boost::math::detail::bessel_j0<long double>(long double)::QC'; file1da012a9cf.o:file1da012a9cf.cpp:(.data$_ZZN5boos
+```
+
+Then restart R and reinstall ```rstan``` and ```StanHeaders``` from source:
+```R
+# Compile packages using all cores
+Sys.setenv(MAKEFLAGS = paste0("-j",parallel::detectCores()))
+
+install.packages(c("StanHeaders","rstan"),type="source")
+```
+
 ### How to Use RStan
 
 The rest of this document assumes that you have already installed RStan by following the instructions  above. 
