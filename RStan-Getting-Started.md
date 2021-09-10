@@ -195,7 +195,7 @@ x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
 T <- ncol(y)
-rats_fit <- stan('https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
+rats_fit <- stan(file='https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan', data = list(N=N, T=T, y=y, x=x, xbar=xbar))
 ```
 
 #### Example 3: Anything
