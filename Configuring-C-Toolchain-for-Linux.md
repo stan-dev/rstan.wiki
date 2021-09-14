@@ -9,13 +9,12 @@ It is possible to install a packaged (pre-built) RStan binary from your distribu
 Ubuntu users on R>=3.5.0 can install a binary version of RStan with
 
 ```
-# Add Michael Rutter's c2d4u3.5 PPA (and rrutter3.5 for CRAN builds too)
-sudo add-apt-repository -y "ppa:marutter/rrutter3.5"
-sudo add-apt-repository -y "ppa:marutter/c2d4u3.5"
+# Add Michael Rutter's c2d4u4.0 PPA (and rrutter4.0 for CRAN builds too)
+sudo add-apt-repository ppa:marutter/rrutter4.0
+sudo add-apt-repository ppa:c2d4u.team/c2d4u4.0+
 sudo apt update
 sudo apt install r-cran-rstan
 ```
-Ubuntu users on R 3.4.* or older should drop the "3.5" part of the above PPA's (e.g. use c2d4u instead of c2d4u3.5). More details [here](https://rubuntu.netlify.com/post/2018-05-25-announcing-c2d4u3-5/).
 
 Debian users of DebianTesting can use
 ```
