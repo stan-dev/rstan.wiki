@@ -2,11 +2,13 @@ This page contains instructions for configuring your C++ toolchain on Linux in o
 
 Using RStan requires either `g++` version 4.9 and up or `clang++` version 3.4 and up as they support the C++14 standard. Such a compiler is almost always available and is likely already installed system wide but may not be the default compiler on older systems such as RHEL7.
 
-### Installing from the repository
+## 
+
+### Ubuntu LTS (16.04, 18.04, 20.04)
 
 It is possible to install a packaged (pre-built) RStan binary from your distribution's repositories.
 
-Ubuntu users on R>=3.5.0 can install a binary version of RStan with
+Ubuntu LTS users on R>=4.0 can install a binary version of RStan with
 
 ```
 # Add Michael Rutter's c2d4u4.0 PPA (and rrutter4.0 for CRAN builds too)
@@ -14,6 +16,18 @@ sudo add-apt-repository ppa:marutter/rrutter4.0
 sudo add-apt-repository ppa:c2d4u.team/c2d4u4.0+
 sudo apt update
 sudo apt install r-cran-rstan
+```
+### Ubuntu Non-LTS
+
+Non-LTS users will need to install the R packages from source. First, the required system packages need to be installed:
+```
+sudo apt-get install r-base r-base-dev libcurl4-openssl-dev 
+```
+
+Then in R, install the package:
+```
+Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1)
+install.packages("rstan")
 ```
 
 Debian users of DebianTesting can use
