@@ -1,6 +1,19 @@
 RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website at http://mc-stan.org/
 
-### Latest Version: _2.21.1_  &nbsp; <small>(July 2020)</small>
+### Latest Development Version: _2.26.x_   (unreleased)
+
+To install the latest development version of RStan use 
+
+```r
+# run the next line if you already have rstan installed
+# remove.packages(c("StanHeaders", "rstan"))
+
+install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
+```
+
+This version is not yet officially released, but it provides access to a more recent version of the Stan language than the latest official RStan release. See the Configuring C++ Toolchain and Verifying Installation sections below to make sure you have the necessary setup for compiling Stan programs. 
+
+### Latest Released Version: _2.21.1_  &nbsp; <small>(July 2020)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. However, using R version 4.0.0 or later is strongly recommended. If necessary, you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
@@ -14,7 +27,7 @@ Prior to installing RStan, you need to configure your R installation to be able 
  - [Mac - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C---Toolchain-for-Mac)
  - [Linux - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C-Toolchain-for-Linux)
 
-### Installation of RStan
+### Installing RStan
 
 To be on the safe side, it is sometimes necessary to remove any existing RStan via
 ```R
@@ -29,7 +42,7 @@ Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1) # only necessary for Linux without the nod
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 
-### Verify Installation
+### Verifying Installation
 
 To verify your installation, you can run the RStan example/test model:
 ```R
