@@ -1,22 +1,23 @@
-# R 3.6
+# R 4.2
 
-## Install RTools
+## RTools42 Installation
 
-The first step is to install RTools3.5 from CRAN, also linked here: https://cran.r-project.org/bin/windows/Rtools/history.html
+Install RTools42 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/rtools42/rtools.html
 
-Next, we need to configure R to be able to find the installed toolchain. To do this, we need to add the RTools directory to the system PATH variable and set the BINPREF variable to point to the right compilers. We'll use the ```pkgbuild``` package to find the RTools installation directory (this is an RStan dependency, and so would have been installed regardless):
-```R
-install.packages("pkgbuild")
+## RStan Compatibility
 
-rt_path = gsub("\\","/",pkgbuild::rtools_path(),fixed=T)
-rt_bin = paste0(substr(rt_path,1,nchar(rt_path)-4),"/mingw_$(WIN)/bin/")
-writeLines(paste0('PATH="',rt_path,';${PATH}"'), con = "~/.Renviron")
-writeLines(paste0('Sys.setenv(BINPREF = "',rt_bin,'")'), con = "~/.Rprofile")
+The version of RStan currently available on CRAN is not compatible with R4.2, and displays errors like the following:
+```
+Error in compileCode(f, code, language = language, verbose = verbose) : 
+  C:\rtools42\x86_64-w64-mingw32.static.posix\bin/ld.exe: file327c377a3dae.o:file327c377a3dae.cpp:(.text$_ZN3tbb8internal26task_scheduler_observer_v3D0Ev[_ZN3tbb8internal26task_scheduler_observer_v3D0Ev]+0x1d): undefined reference to `tbb::internal::task_scheduler_observer_v3::observe(bool)'C:\rtools42\x86_64-w64-mingw32.static.posix\bin/ld.exe: file327c377a3dae.o:file327c377a3dae.cpp:(.text$_ZN3tbb10interface623task_scheduler_observerD1Ev[_ZN3tbb10interface623task_scheduler_observerD1Ev]+0x1d): undefined reference to `tbb::internal::task_scheduler_observer_v3::observe(bool)'C:\rtools42\x86_64-w64-mingw32.static.posix\bin/ld.exe: file327c377a3dae.o:file327c377a3dae.cpp:(.text$_ZN3tbb10interface623task_scheduler_observerD1Ev[_ZN3tbb10interface623task_scheduler_observerD1Ev]+0x3a): undefined reference to `tbb::internal::task_scheduler_observer_v3::observe(bool)'C:\rtools42\x86_64-w64-mingw32.static.posix\bin/ld.exe: file327c377a3dae.o:file327c377a3dae.cpp:(.text$_ZN3tbb10interface
+Error in sink(type = "output") : invalid connection
 ```
 
-Then restart R and verify that the toolchain has been found by installing an R package from source:
-```R
-install.packages("jsonlite",type="source")
+Instead, you will need to install the preview of `rstan` 2.26 using:
+
+```r
+install.packages("StanHeaders", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
+install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
 ```
 
 # R4.0 
@@ -56,7 +57,7 @@ Sys.getenv("BINPREF")
 
 ## RTools4 Installation
 
-The next step is to install RTools4 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/
+The next step is to install RTools4 following the instructions here: https://cran.r-project.org/bin/windows/Rtools/rtools40.html
 
 Make sure that you follow the instructions that put RTools on the path. Repeated here for clarity:
 ```R
@@ -73,6 +74,29 @@ And that you can install packages from source:
 ```R
 install.packages("jsonlite", type = "source")
 ```
+
+# R 3.6
+
+## Install RTools
+
+The first step is to install RTools3.5 from CRAN, also linked here: https://cran.r-project.org/bin/windows/Rtools/history.html
+
+Next, we need to configure R to be able to find the installed toolchain. To do this, we need to add the RTools directory to the system PATH variable and set the BINPREF variable to point to the right compilers. We'll use the ```pkgbuild``` package to find the RTools installation directory (this is an RStan dependency, and so would have been installed regardless):
+```R
+install.packages("pkgbuild")
+
+rt_path = gsub("\\","/",pkgbuild::rtools_path(),fixed=T)
+rt_bin = paste0(substr(rt_path,1,nchar(rt_path)-4),"/mingw_$(WIN)/bin/")
+writeLines(paste0('PATH="',rt_path,';${PATH}"'), con = "~/.Renviron")
+writeLines(paste0('Sys.setenv(BINPREF = "',rt_bin,'")'), con = "~/.Rprofile")
+```
+
+Then restart R and verify that the toolchain has been found by installing an R package from source:
+```R
+install.packages("jsonlite",type="source")
+```
+
+
 
 ## Makevars Configuration
 
