@@ -243,6 +243,6 @@ it is important to provide enough information such as the following:
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
   * [BUGS](http://www.mrc-bsu.cam.ac.uk/bugs/)
-  * [OpenBUGS](http://www.openbugs.net/w/FrontPage)
+  * [OpenBUGS](https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/)
   * [JAGS](http://mcmc-jags.sourceforge.net/)
   * [Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html)
