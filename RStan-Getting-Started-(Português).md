@@ -224,7 +224,7 @@ Quando precisar de ajuda, é importante que você ofereça informação suficien
   * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
-  * [BUGS](http://www.mrc-bsu.cam.ac.uk/bugs/)
-  * [OpenBUGS](http://www.openbugs.net/w/FrontPage)
+  * [BUGS](https://www.mrc-bsu.cam.ac.uk/software/bugs/)
+  * [OpenBUGS](https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/)
   * [JAGS](http://mcmc-jags.sourceforge.net/)
   * [Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html)
