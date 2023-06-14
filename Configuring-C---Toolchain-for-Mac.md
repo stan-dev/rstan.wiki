@@ -1,6 +1,6 @@
 This page contains instructions for configuring your C++ toolchain on a Mac in order to use RStan.
 
-We very strongly recommend installing R version 4.0.0 or later. You can use the [** macrtools**](https://mac.thecoatlessprofessor.com/macrtools/) package to setup the necessary C++ toolchain. 
+We very strongly recommend installing R version 4.0.0 or later. You can use the [**macrtools**](https://mac.thecoatlessprofessor.com/macrtools/) package to setup the necessary C++ toolchain. 
 
 You can then enable some compiler optimizations to improve the estimation speed of the model:
 
