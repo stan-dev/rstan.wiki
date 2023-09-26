@@ -13,9 +13,9 @@ install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption
 
 This version is not yet officially released, but it provides access to a more recent version of the Stan language than the latest official RStan release. See the Configuring C++ Toolchain and Verifying Installation sections below to make sure you have the necessary setup for compiling Stan programs (you can ignore the Installing RStan section below). 
 
-### Latest Released Version: _2.21.1_  &nbsp; <small>(July 2020)</small>
+### Latest Released Version: _2.26.3_  &nbsp; <small>(September 2023)</small>
 
-Almost all install instructions below are for the aforementioned version of RStan, which requires that you have R version 3.4.0 or later. However, using R version 4.0.0 or later is strongly recommended. If necessary, you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
+Using R version 4.2.0 or later is strongly recommended. If necessary, you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
 In addition, we strongly recommend that you use [RStudio](https://www.rstudio.com) version 1.4.x or later because it has great support for Stan.
 
@@ -50,31 +50,11 @@ example(stan_model, package = "rstan", run.dontrun = TRUE)
 ```
 
 The model should then compile and sample. You may also see the warning:
-```R
-Warning message:
-In system(paste(CXX, ARGS), ignore.stdout = TRUE, ignore.stderr = TRUE) :
-  'C:/rtools40/usr/mingw_/bin/g++' not found
-```
 
-This is safe to ignore and will be removed in the next RStan release.
-
-If the example model fails with the error:
-```R
-Error in compileCode(f, code, language = language, verbose = verbose) : 
-  C:/rtools40/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.3.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:/Program Files/R/R-4.0.3/library/rstan/lib/x64/libStanServices.a(stan_fit.o):stan_fit.cpp:(.rdata$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1]+0x0): multiple definition of `boost::math::detail::bessel_j0<long double>(long double)::P1'; file1da012a9cf.o:file1da012a9cf.cpp:(.data$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2P1]+0x0): first defined hereC:/rtools40/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.3.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:/Program Files/R/R-4.0.3/library/rstan/lib/x64/libStanServices.a(stan_fit.o):stan_fit.cpp:(.rdata$_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2QC[_ZZN5boost4math6detail9bessel_j0IeEET_S3_E2QC]+0x0): multiple definition of `boost::math::detail::bessel_j0<long double>(long double)::QC'; file1da012a9cf.o:file1da012a9cf.cpp:(.data$_ZZN5boos
-```
-
-Then restart R and reinstall ```rstan``` and ```StanHeaders``` from source:
-```R
-# Compile packages using all cores
-Sys.setenv(MAKEFLAGS = paste0("-j",parallel::detectCores()))
-
-install.packages(c("StanHeaders","rstan"),type="source")
-```
 
 ### How to Use RStan
 
-The rest of this document assumes that you have already installed RStan by following the instructions  above. 
+The rest of this document assumes that you have already installed RStan by following the instructions above. 
 
 #### Loading the package
 
@@ -107,8 +87,8 @@ We start by writing a Stan program for the model in a text file. If you are usin
 // saved as schools.stan
 data {
   int<lower=0> J;         // number of schools 
-  real y[J];              // estimated treatment effects
-  real<lower=0> sigma[J]; // standard error of effect estimates 
+  array[J] real y;              // estimated treatment effects
+  array[J] real<lower=0> sigma; // standard error of effect estimates 
 }
 parameters {
   real mu;                // population treatment effect
@@ -141,7 +121,7 @@ fit <- stan(file = 'schools.stan', data = schools_dat)
 ```
 
 The object `fit`, returned from function `stan` is an [S4 object](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html) of class
-`stanfit`. On Windows you may get a warning about `g++` not being found but this appears to be harmless. Methods such as `print`, `plot`, and `pairs` are associated with the
+`stanfit`.  Methods such as `print`, `plot`, and `pairs` are associated with the
 fitted result so we can use the following code to check out the results in `fit`. 
 `print` provides a summary for the parameter of the model as well
 as the log-posterior with name `lp__` (see the following example output).
