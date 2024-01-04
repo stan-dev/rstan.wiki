@@ -17,7 +17,7 @@ RStanの最新の開発版をインストールするには、以下を実行し
 install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
 ```
 
-このバージョンは公式ではリリースされていないものの、CRANの最新バージョンよりも新しいStan言語にアクセスできる。Stanコードをコンパイルするのに必要な環境を持っているか確認するには、 「C++コンパイラ」と「インストールの確認」の節を見てください（下の「RStanのインストール」の節はスキップしてください）。
+このバージョンは公式ではリリースされていないものの、CRANの最新バージョンよりも新しいStan言語にアクセスできます。Stanコードをコンパイルするのに必要な環境を持っているか確認するには、「C++コンパイラ」と「インストールの確認」の節を見てください（下の「RStanのインストール」の節はスキップしてください）。
 
 ## C++コンパイラ
 RStanのインストールの前に、RからC++コードをコンパイルできるようにする必要があります。OSに応じて以下のリンクに従ってください。
@@ -42,7 +42,7 @@ if (file.exists(".RData")) file.remove(".RData")
 もしMac上でR 3.xを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-Source#mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
 
 ```
-Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1) # nodejsライブラリ/ヘッダーなしのLinuxのときだけ必要
+Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1) # Linuxでnodejsライブラリがないときだけ必要
 install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 
@@ -86,33 +86,6 @@ data {
   int<lower=0> J;               // 学校の数
   array[J] real y;              // 推定されている教育の効果
   array[J] real<lower=0> sigma; // 教育の効果の標準誤差
-}
-
-parameters {
-  real mu;                // 処置の効果（全体平均）
-  real<lower=0> tau;      // 処置の効果の標準偏差
-  vector[J] eta;          // 学校ごとのスケール前のバラつき
-}
-
-transformed parameters {
-  vector[J] theta = mu + tau * eta;        // 学校ごとの処置の効果
-}
-
-model {
-  target += normal_lpdf(eta | 0, 1);       // 事前分布の対数密度
-  target += normal_lpdf(y | theta, sigma); // 対数尤度
-}
-
-```
-
-####（訳注）古い配列の記法
-以下の`array`を使わない配列の記法は、恐らく次のバージョンのRStanで使用できなくなります。
-
-```stan
-data {
-  int<lower=0> J;         // 学校の数
-  real y[J];              // 推定されている教育の効果
-  real<lower=0> sigma[J]; // 教育の効果の標準誤差
 }
 
 parameters {
