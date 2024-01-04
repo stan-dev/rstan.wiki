@@ -1,12 +1,32 @@
 # RStanをはじめよう
-この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部構成を改変しています。
+この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。一部改変しています。
 
 RStanはStanを[R](https://www.r-project.org)から使うためのインターフェースです。Stanについてもっと知りたい場合はStanのWebサイトを見てください。http://mc-stan.org/
-## Latest Version: _2.21.1_ <small>(2020年7月)</small>
 
-下の説明のほとんどは最新バージョンのRStanに関するものです。Rのバージョンは3.4.0かそれ以降が必要です。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
+## CRANの最新バージョン: _2.32.3_ <small>(2023年10月)</small>
+Rのバージョンは4.2.0かそれ以降を強く推奨します。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
+あと、ユーザには[RStudio](https://www.rstudio.com/)のバージョン1.4.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
 
-あと、ユーザには[RStudio](https://www.rstudio.com/)のバージョン1.2.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
+## 未リリースの最新バージョン: _2.32.x_
+RStanの最新の開発版をインストールするには、以下を実行します。
+
+```
+# もしすでにrstanをインストールしているならば次の行を実行してください
+# remove.packages(c("StanHeaders", "rstan"))
+
+install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
+```
+
+このバージョンは公式ではリリースされていないものの、CRANの最新バージョンよりも新しいStan言語にアクセスできる。Stanコードをコンパイルするのに必要な環境を持っているか確認するには、 「C++コンパイラ」と「インストールの確認」の節を見てください（下の「RStanのインストール」の節はスキップしてください）。
+
+## C++コンパイラ
+RStanのインストールの前に、RからC++コードをコンパイルできるようにする必要があります。OSに応じて以下のリンクに従ってください。
+
+- [Windows - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C---Toolchain-for-Windows)
+- [Mac - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C---Toolchain-for-Mac)
+- [Linux - Configuring C++ Toolchain](https://github.com/stan-dev/rstan/wiki/Configuring-C-Toolchain-for-Linux)
+
+（訳注）上記のリンク先までは訳していなくてすみません。基本的に最新のRを使うと問題が少ないです。Windowsなら最新のRtoolsをインストールするだけで大丈夫です。Macなら[macrtools](https://mac.thecoatlessprofessor.com/macrtools/)パッケージを使います。上の指示に従ってもインストールがうまくいかない場合、[Stan Discourse Forum](http://discourse.mc-stan.org/)で聞くか、日本語がよければ[r-wakalang](https://r-wakalang.slack.com/messages/C0G1TD69Y/)というslackのrstanチャンネルで聞くとアドバイスがもらえるかもしれません。その場合、OSの情報、RStudioを使っているか否か、指示に従った結果の出力の情報をあわせて教えて下さい。
 
 ## RStanのインストール
 
@@ -19,55 +39,22 @@ if (file.exists(".RData")) file.remove(".RData")
 
 それからRを再起動します。
 
-もしMacのCatalinaを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
+もしMac上でR 3.xを使っているなら、[ここ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-Source#mac)を見てください。それ以外の場合、通常、以下を実行することでインストールできます（正確にこのまま入力してください）。
 
-```R
-install.packages('rstan', repos='https://cloud.r-project.org/', dependencies=TRUE)
+```
+Sys.setenv(DOWNLOAD_STATIC_LIBV8 = 1) # nodejsライブラリ/ヘッダーなしのLinuxのときだけ必要
+install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 
-しかしながら、もしLinuxを使っているか、`getOption("pkgType")`を`"source"`に設定しているか、RがRStanの最新バージョンをソースからインストールしたいか聞いてくる場合には、対応する[Windows](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows), [Mac](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac), [Linux](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)のページを読んで下さい。
+## インストールの確認
 
+無事インストールできたか確認するには、以下のRコードでRStanのexample/testモデルを実行します。
 
-## C++コンパイラ
-C++コンパイラがインストールされているかチェックするために、できればRStudio上で、またはRコンソール上で以下を実行します。
-
-```R
-pkgbuild::has_build_tools(debug = TRUE)
+```
+example(stan_model, package = "rstan", run.dontrun = TRUE)
 ```
 
-それから、
-
-1. WindowsとRStudioを使用している場合（推奨）、もしRtoolsがない場合にはポップアップウィンドウが出てきてRtoolsをインストールするか聞いてくるでしょう。Yesをクリックして1分ぐらいインストールが終わるのを待って下さい。
-2. WindowsでRStudioを使用していない場合、Rコンソール上でRtoolsのインストールを指示するメッセージが出てくるのでそれに従って下さい。詳しくは[Rtoolsのダウンロードとインストール](https://github.com/stan-dev/rstan/wiki/Installing-RStan-from-source-on-Windows#download-and-install-rtools)が参考になると思いますが、ふつうは"Installing RStan from source"（ソースからのインストール）の節で書かれていることが必要になることはありません。
-3. Macを使っている場合、リンクが出てくるかもしれません。しかし、それをクリックしないで[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-a-Mac#prerequisite--c-toolchain-and-configuration)に従って下さい。
-4. Linuxを使っている場合、[これ](https://github.com/stan-dev/rstan/wiki/Installing-RStan-on-Linux)に従って下さい。
-
-上の指示に従ってもインストールがうまくいかない場合、[Stan Discourse Forum](http://discourse.mc-stan.org/)で聞くか、日本語がよければ[r-wakalang](https://r-wakalang.slack.com/messages/C0G1TD69Y/)というslackのrstanチャンネルで聞くとよいでしょう。その場合、OSの情報、RStudioを使っているか否か、指示に従った結果の出力の情報をあわせて教えて下さい。
-
-
-#### コンパイル設定のカスタマイズ（熟練者だけ）
-以下は必須ではありません。やらなくてもRStanは動くからです。しかし、コンパイル設定のカスタマイズを行うと速度向上が期待できます。設定するにはR上で以下を一度だけ実行します。
-
-```R
-dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!file.exists(dotR)) dir.create(dotR)
-M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
-if (!file.exists(M)) file.create(M)
-cat(if( grepl("^darwin", R.version$os)) "\nCXX14FLAGS=-O3 -march=native -mtune=native -arch x86_64 -ftemplate-depth-256" else 
-    if (.Platform$OS.type == "windows") "\nCXX14FLAGS=-O3 -mtune=native -mmmx -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2" else
-    "CXX14FLAGS = -fPIC",
-    file = M, sep = "\n", append = TRUE)
-```
-
-しかしながら、最適化レベルを`O3`にすると他のパッケージで問題を起こすことがあります。また、`-march=native -mtune=native`を指定するとStanのプログラムが動かないことがあります。特にWindowsでは`-march=native`が問題を起こすことが知られています。もしC++コンパイラの設定を変えたい場合には、以下を実行してください。
-
-
-```R
-M <- file.path(Sys.getenv("HOME"), ".R", ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
-file.edit(M)
-```
-
-もしくは、`~/.R`以下にあるテキストファイルを直接編集しましょう。Windowsでは、この場所はたいてい`C:/Users/USERNAME/Documents/.R`です。最後に、Windowsでは今のところコンパイラフラグを指定する必要はないはずなので、問題がある場合は`Makevars.win`ファイルを完全に削除してください。
+モデルがコンパイルされてサンプリングが開始されるはずです。
 
 ## RStanの使用方法
 
@@ -86,13 +73,40 @@ rstan_options(auto_write = TRUE)
 ```
 を実行すると、（プログラムが変わらない限り）再コンパイルをしなくてすむように、コンパイル後のStanプログラムをハードディスクに保存します。これらのコマンドは`rstan`パッケージを読み込むたびに実行する必要があるでしょう。
 
-最後に、Windowsでは起動時の3番目のメッセージが表示され、`--march=native`というコンパイラフラグを使わないように言ってくるでしょう。前述のステップに従っていて`Makevars.win`ファイルがこのフラグを含んでいない場合、このメッセージを無視してかまいません。
+最後に、Windowsでは起動時の3番目のメッセージが表示され、`--march=native`というコンパイラフラグを使わないように言ってくるでしょう。これまでのステップに従っていて`Makevars.win`ファイルがこのフラグを含んでいない場合、このメッセージを無視してかまいません。
 
 ### 例 1: Eight Schools
 
 これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
 はじめに、モデルをStanプログラムで書きます。RStudioを使っている場合は、メニューの[File]-[New File]-[Stan File]をクリックします。そうでない場合には、あなたのお気に入りのエディタを起動してください。そして、以下の内容をファイルに入力して`schools.stan`という名前でRの作業ディレクトリに保存します。作業ディレクトリは`getwd()`を実行することで確認できます。
+
+```stan
+data {
+  int<lower=0> J;               // 学校の数
+  array[J] real y;              // 推定されている教育の効果
+  array[J] real<lower=0> sigma; // 教育の効果の標準誤差
+}
+
+parameters {
+  real mu;                // 処置の効果（全体平均）
+  real<lower=0> tau;      // 処置の効果の標準偏差
+  vector[J] eta;          // 学校ごとのスケール前のバラつき
+}
+
+transformed parameters {
+  vector[J] theta = mu + tau * eta;        // 学校ごとの処置の効果
+}
+
+model {
+  target += normal_lpdf(eta | 0, 1);       // 事前分布の対数密度
+  target += normal_lpdf(y | theta, sigma); // 対数尤度
+}
+
+```
+
+####（訳注）古い配列の記法
+以下の`array`を使わない配列の記法は、恐らく次のバージョンのRStanで使用できなくなります。
 
 ```stan
 data {
@@ -136,7 +150,7 @@ schools_dat <- list(J = 8,
 fit <- stan(file = 'schools.stan', data = schools_dat)
 ```
 
-`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。実行の際にWindowsでは`g++`が見つからない旨の警告が表示されるかもしれませんが、無害だと思います。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスの[S4オブジェクト](https://cran.r-project.org/package=rstan/vignettes/stanfit-objects.html)です。`print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
 特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`・`as.matrix`・`as.data.frame`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
@@ -186,7 +200,7 @@ x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
 T <- ncol(y)
-rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
+rats_fit <- stan(file='https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan', data = list(N=N, T=T, y=y, x=x, xbar=xbar))
 ```
 
 ### 例 3: 何でも！
