@@ -3,18 +3,18 @@
 
 RStanはStanを[R](https://www.r-project.org)から使うためのインターフェースです。Stanについてもっと知りたい場合はStanのWebサイトを見てください。http://mc-stan.org/
 
-## CRANの最新バージョン: _2.32.3_ <small>(2023年10月)</small>
+## CRANの最新バージョン: _2.32.x_ <small>(2025年3月)</small>
 Rのバージョンは4.2.0かそれ以降を強く推奨します。必要あれば、[ここ](https://www.r-project.org/)から最新版のRをインストールできます。
 あと、ユーザには[RStudio](https://www.rstudio.com/)のバージョン1.4.x以降の使用を強くオススメします。なぜならStanのコーディングを強力に支援する機能があるからです。
 
-## 未リリースの最新バージョン: _2.32.x_
+## 未リリースの最新バージョン: _2.35.x_
 RStanの最新の開発版をインストールするには、以下を実行します。
 
 ```
 # もしすでにrstanをインストールしているならば次の行を実行してください
 # remove.packages(c("StanHeaders", "rstan"))
 
-install.packages("rstan", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
+install.packages("rstan", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
 ```
 
 このバージョンは公式ではリリースされていないものの、CRANの最新バージョンよりも新しいStan言語にアクセスできます。Stanコードをコンパイルするのに必要な環境を持っているか確認するには、「C++コンパイラ」と「インストールの確認」の節を見てください（下の「RStanのインストール」の節はスキップしてください）。
