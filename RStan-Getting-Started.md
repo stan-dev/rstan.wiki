@@ -1,6 +1,6 @@
 RStan is the [R](http://www.r-project.org/) interface to Stan. For more information on Stan and its modeling language visit the Stan website at http://mc-stan.org/
 
-### Latest Development Version: _2.35.x_   (unreleased)
+### Latest Development Version: _2.39.x_   (unreleased)
 
 To install the latest development version of RStan use 
 
@@ -13,7 +13,7 @@ install.packages("rstan", repos = c('https://stan-dev.r-universe.dev', getOption
 
 This version is not yet officially released, but it provides access to a more recent version of the Stan language than the latest official RStan release. See the Configuring C++ Toolchain and Verifying Installation sections below to make sure you have the necessary setup for compiling Stan programs (you can ignore the Installing RStan section below). 
 
-### Latest Released Version: _2.26.3_  &nbsp; <small>(September 2023)</small>
+### Latest Released Version: _2.32.7_  &nbsp; <small>(March 2025)</small>
 
 Using R version 4.2.0 or later is strongly recommended. If necessary, you can install the latest version of R from [here](https://cloud.r-project.org/bin/).
 
